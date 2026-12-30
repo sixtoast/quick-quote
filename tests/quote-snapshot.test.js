@@ -160,3 +160,19 @@ test("stores and restores VAT details with the saved quote", () => {
   assert.equal(restored.vatEnabled, true);
   assert.equal(restored.vatRate, 15);
 });
+
+
+test("stores a linked customer ID and contact snapshot", () => {
+  const quote = createQuoteSnapshot({
+    business: { biz: "Bakes" },
+    draft: { client: "Sam" },
+    customer: { id: "customer-sam", name: "Sam", phone: "071 123", email: "sam@example.co.za", address: "Tsakane" },
+    calculation,
+    now: new Date("2026-12-30T10:00:00.000Z"),
+    id: "linked-customer-123"
+  });
+  assert.deepEqual(quote.customer, {
+    id: "customer-sam", name: "Sam", phone: "071 123", email: "sam@example.co.za", address: "Tsakane"
+  });
+  assert.equal(restoreQuoteDraft(quote).customerId, "customer-sam");
+});
