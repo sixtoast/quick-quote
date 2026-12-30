@@ -7,7 +7,7 @@ A lightweight quoting and gross-profit estimation tool for small businesses.
 The current modular application shell is a single-page HTML application. It supports:
 
 - Business categories and editable product/service prices
-- Quote building with quantities, extras, discounts and deposits
+- Quote building with quantities, extras, discounts, deposits and optional configurable VAT
 - Basic gross-profit estimates and target-margin pricing
 - Budget negotiation checks
 - Quote preview, WhatsApp sharing, clipboard copy and PDF export
@@ -17,7 +17,7 @@ The current modular application shell is a single-page HTML application. It supp
 
 The modular application now has an HTML entry page, separate state/pricing/quote/service/UI modules and automated tests. The original supplied HTML remains the behavioural reference, but its exact file still needs to be committed under `legacy/`. Browser and mobile regression testing is not yet complete.
 
-**Important current limitations:** saved quotes with versioned snapshots can be reopened and edited in place; older legacy records cannot be reconstructed because they do not contain item-level data. Data is stored in browser localStorage; cost estimates do not include all business overheads; and there is no account or cloud-sync system.
+**Important current limitations:** saved quotes with versioned snapshots can be reopened and edited in place; older legacy records cannot be reconstructed because they do not contain item-level data. VAT is an optional configurable estimate and must be checked against the business's VAT registration and applicable tax treatment before use; this app does not generate a tax-compliant VAT invoice. Data is stored in browser localStorage; cost estimates do not include all business overheads; and there is no account or cloud-sync system.
 
 ## Development principles
 
