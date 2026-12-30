@@ -59,7 +59,24 @@ const calculate = () => calculateQuote({
   discount: draft.disc,
   vatRate: business.vatEnabled ? business.vatRate : 0
 });
-const persist = () => app.persist();
+const persist = () => {
+  const result = app.persist();
+  const warning = documentRef.getElementById("storageStatus");
+  if (warning) {
+    if (result.saved) {
+      warning.hidden = true;
+      warning.textContent = "";
+      warning.dataset.state = "";
+    } else {
+      warning.hidden = false;
+      warning.dataset.state = "error";
+      warning.textContent = result.reason === "quota"
+        ? "Changes are not saved: this device's browser storage is full. Export a backup before clearing any data."
+        : "Changes are not saved: browser storage is unavailable. Check browser privacy settings and export a backup if possible.";
+    }
+  }
+  return result;
+};
 const setMessage = value => { $("msg").textContent = value; };
 
 function renderSetup() {
