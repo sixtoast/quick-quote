@@ -19,21 +19,21 @@ test("service worker precaches both website routes and uses the matching offline
   const worker = await read("../sw.js");
   const html = await read("../index.html");
   const app = await read("../app.html");
-  assert.match(html, /rel="icon"/);
-  assert.match(app, /rel="manifest" href="\\.\\/manifest\\.webmanifest"/);
-  assert.match(worker, /cache\\.addAll\\(APP_SHELL\\)/);
-  assert.match(worker, /fetch\\(request\\)\\.catch/);
-  assert.match(worker, /url\\.pathname\\.endsWith\\("\\/app\\.html"\\)/);
-  assert.match(worker, /cache\\.match\\(fallback\\)/);
-  assert.match(worker, /quick-quote-shell-/);
-  assert.match(worker, /request\\.method !== "GET"/);
+  assert.ok(html.includes('href="./src/styles/marketing.css"'));
+  assert.ok(app.includes('rel="manifest" href="./manifest.webmanifest"'));
+  assert.ok(worker.includes("cache.addAll(APP_SHELL)"));
+  assert.ok(worker.includes("fetch(request).catch"));
+  assert.ok(worker.includes('url.pathname.endsWith("/app.html")'));
+  assert.ok(worker.includes("cache.match(fallback)"));
+  assert.ok(worker.includes("quick-quote-shell-"));
+  assert.ok(worker.includes('request.method !== "GET"'));
 });
 
 test("workspace registers the service worker and reports connectivity changes", async () => {
   const main = await read("../src/main.js");
   const app = await read("../app.html");
-  assert.match(app, /id="connectionStatus"/);
-  assert.match(main, /serviceWorker\\.register\\("\\.\\/sw\\.js"\\)/);
-  assert.match(main, /addEventListener\\("offline", updateConnectionStatus\\)/);
-  assert.match(main, /addEventListener\\("online", updateConnectionStatus\\)/);
+  assert.ok(app.includes('id="connectionStatus"'));
+  assert.ok(main.includes('serviceWorker.register("./sw.js")'));
+  assert.ok(main.includes('addEventListener("offline", updateConnectionStatus)'));
+  assert.ok(main.includes('addEventListener("online", updateConnectionStatus)'));
 });
