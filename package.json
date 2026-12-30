@@ -7,7 +7,8 @@
   "scripts": {
     "test": "node --test",
     "test:watch": "node --test --watch",
-    "check": "for file in $(find src -name '*.js' -type f); do node --check \"$file\" || exit 1; done"
+    "check": "for file in $(find src -name '*.js' -type f); do node --check \"$file\" || exit 1; done",
+    "test:browser": "node tests/browser-smoke.mjs"
   },
   "engines": {
     "node": ">=20"
