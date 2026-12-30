@@ -11,13 +11,13 @@ The current modular application shell is a single-page HTML application. It supp
 - Basic gross-profit estimates and target-margin pricing
 - Budget negotiation checks
 - Quote preview, WhatsApp sharing, clipboard copy and PDF export
-- A browser-local saved-quote list with versioned quote snapshots and basic win-rate summary
+- A browser-local saved-quote list with versioned quote snapshots, in-place editing and basic win-rate summary
 
 ## Project status
 
 The modular application now has an HTML entry page, separate state/pricing/quote/service/UI modules and automated tests. The original supplied HTML remains the behavioural reference, but its exact file still needs to be committed under `legacy/`. Browser and mobile regression testing is not yet complete.
 
-**Important current limitations:** saved quotes now retain a complete versioned snapshot, but reopening/editing saved quotes is not yet implemented; data is stored in browser localStorage; cost estimates do not include all business overheads; and there is no account or cloud-sync system.
+**Important current limitations:** saved quotes with versioned snapshots can be reopened and edited in place; older legacy records cannot be reconstructed because they do not contain item-level data. Data is stored in browser localStorage; cost estimates do not include all business overheads; and there is no account or cloud-sync system.
 
 ## Development principles
 
