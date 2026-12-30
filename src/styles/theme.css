@@ -193,7 +193,7 @@ input[type=range] { min-height: 0; padding: 0; accent-color: var(--forest-2); }
   place-items: center;
   border-radius: 8px;
   background: color-mix(in srgb, var(--c) 13%, white);
-  color: var(--c);
+  color: var(--ink);
   font-size: 14px;
   font-style: normal;
 }
