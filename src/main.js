@@ -27,7 +27,8 @@ let browserStorage = null;
 try { browserStorage = globalThis.localStorage; } catch { /* Storage can be disabled by the browser. */ }
 const app = createAppState(browserStorage);
 const business = app.business;
-const draft = app.quote;\nlet activeEditingQuoteId = null;
+const draft = app.quote;
+let activeEditingQuoteId = null;
 business.ready = Boolean(business.ready);
 business.contact ??= "";
 business.quotes ??= [];
