@@ -4,7 +4,7 @@ A lightweight quoting and gross-profit estimation tool for small businesses.
 
 ## Current product
 
-The original prototype is a single-page HTML application. It supports:
+The current modular application shell is a single-page HTML application. It supports:
 
 - Business categories and editable product/service prices
 - Quote building with quantities, extras, discounts and deposits
@@ -15,7 +15,7 @@ The original prototype is a single-page HTML application. It supports:
 
 ## Project status
 
-The existing HTML prototype is the baseline. The first engineering phase is to preserve its behaviour while separating the code into maintainable modules and adding tests.
+The modular application now has an HTML entry page, separate state/pricing/quote/service/UI modules and automated tests. The original supplied HTML remains the behavioural reference, but its exact file still needs to be committed under `legacy/`. Browser and mobile regression testing is not yet complete.
 
 **Important current limitations:** saved quotes do not retain their complete line-item details; data is stored in browser localStorage; cost estimates do not include all business overheads; and there is no account or cloud-sync system.
 
@@ -34,4 +34,4 @@ See [docs/architecture.md](docs/architecture.md) and [docs/roadmap.md](docs/road
 
 ## Running
 
-The initial prototype is static HTML and can be opened directly in a browser. The refactored application tooling will be documented once the build setup is selected.
+Run the modular app from the repository root with a local static server (ES modules should be served over HTTP):\n\n```sh\npython3 -m http.server 8000\n```\n\nThen open `http://localhost:8000`. You can also run the automated checks with:\n\n```sh\nnpm run check\nnpm test\n```\n\nNo bundler or third-party runtime package is required. The Google Fonts stylesheet is optional; system fonts are used as fallbacks.
