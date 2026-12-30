@@ -49,6 +49,7 @@ try {
     await context.addInitScript(data => localStorage.setItem("quote2", JSON.stringify(data)), business);
     const page = await context.newPage();
     await page.goto("http://127.0.0.1:4173/app.html");
+    await page.getByRole("button", { name: /Settings/ }).click();
     await page.locator("#biz").waitFor();
     assert.equal(await page.locator("#biz").inputValue(), business.biz);
     await page.getByRole("button", { name: /Overview/ }).click();
