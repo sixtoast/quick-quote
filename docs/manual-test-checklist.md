@@ -52,3 +52,16 @@ automated Node tests do not replace these interaction and visual checks.
 - [ ] No browser console errors occur during the full workflow.
 - [ ] Keyboard navigation and visible focus are usable.
 - [ ] Reduced-motion preference is respected.
+
+
+## PWA and offline behaviour
+
+- [ ] Serve over HTTPS or localhost and confirm the service worker installs without console errors.
+- [ ] Confirm the browser offers installation and the installed app opens in standalone mode where supported.
+- [ ] Load Quick Quote once online, then enable airplane mode and reload the app.
+- [ ] Confirm the app shell, styles and JavaScript load offline.
+- [ ] Confirm the header changes to Offline and back to Online when connectivity changes.
+- [ ] Create/edit a quote offline, reload, and confirm localStorage data remains available.
+- [ ] Confirm WhatsApp sharing and Google Fonts are unavailable or degrade gracefully offline.
+- [ ] Update the app version and confirm the old service-worker cache is replaced.
+- [ ] Test install prompt, icon rendering and offline launch on current Android Chrome and iOS Safari.
