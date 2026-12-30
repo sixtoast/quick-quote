@@ -34,6 +34,11 @@
 - [ ] Distinguish gross margin, markup and net profit estimates.
 
 ## Phase 4: Product infrastructure
+- [x] Add a web app manifest and scalable app icon for installation.
+- [x] Cache the static application shell for offline reopening.
+- [x] Show online/offline connection state in the app header.
+- [ ] Verify installation and offline behaviour on real Android and iOS devices.
+- [ ] Add explicit draft recovery/backup and user-controlled data export.
 - [ ] Validate demand before building accounts and cloud sync.
 - [ ] Select a backend only after requirements and cost are understood.
 - [ ] Add authentication, backup and cross-device sync.
