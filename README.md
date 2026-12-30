@@ -11,7 +11,8 @@ The current modular application shell is a single-page HTML application. It supp
 - Basic gross-profit estimates and target-margin pricing
 - Budget negotiation checks
 - Quote preview, WhatsApp sharing, clipboard copy, PDF export and optional EFT payment instructions
-- A browser-local saved-quote list with versioned quote snapshots, in-place editing and basic win-rate summary\n- An installable PWA manifest and cached offline application shell, with an online/offline indicator
+- A browser-local saved-quote list with versioned quote snapshots, in-place editing and basic win-rate summary
+- A customer directory with contact details, search, linked quote history and paid/quoted totals\n- An installable PWA manifest and cached offline application shell, with an online/offline indicator
 
 ## Project status
 
