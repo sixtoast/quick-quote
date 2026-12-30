@@ -3,14 +3,14 @@
 **Status:** Working draft — not approved for publication  
 **Effective date:** [INSERT DATE AFTER APPROVAL]  
 **Trading name:** Digital Grove (unregistered business name; not a registered company)  
-**Provider:** [FULL LEGAL NAMES OF BOTH FOUNDERS, TRADING AS DIGITAL GROVE]  
+**Provider:** [FULL LEGAL NAME(S) OF THE PERSON(S) LEGALLY PROVIDING THE SERVICE, TRADING UNDER THE DIGITAL GROVE BRAND]  
 **Contact:** [SUPPORT EMAIL AND PHYSICAL ADDRESS]
 
 > Do not publish until bracketed details and product-specific commercial terms are completed, the live product is verified, and a South African attorney has reviewed this document. This draft is not legal advice and does not establish legal compliance.
 
 ## 1. About Quick Quote
 
-Quick Quote is a tool designed to help users prepare quotations and estimate certain pricing and gross-profit figures. It is operated by two individual founders trading under the working name Digital Grove, which is not currently a registered company. The founders' full legal names and contact details must be inserted before the service is offered publicly. Do not present Digital Grove as a registered company.
+Quick Quote is a tool designed to help users prepare quotations and estimate certain pricing and gross-profit figures. It is operated by two individual founders trading under the working name Digital Grove, which is not currently a registered company. The relevant founder(s)' full legal names and contact details must be inserted before the service is offered publicly. Digital Grove is the public-facing brand / trading name and must not be presented as a registered company. The founders intend a 50/50 ownership arrangement, but must confirm the correct contracting-party and business-structure wording with a South African attorney.
 
 ## 2. Acceptance and eligibility
 
@@ -78,7 +78,7 @@ Support email: [EMAIL]
 
 ## Publication blockers
 
-- Insert both founders' full legal names and confirm the legally appropriate contracting-party description for an unregistered venture trading as Digital Grove.
+- Insert the full legal name(s) of the actual contracting provider(s) and confirm the legally appropriate description for the unregistered venture trading under Digital Grove.
 - Complete provider address, support and legal contact details.
 - Confirm eligibility, acceptable-use and user-content requirements.
 - Verify local-storage and sharing behaviour against production.
