@@ -21,7 +21,7 @@
 - [x] Add unit tests for totals, discounts, target margins, budget checks, quote formatting, deposit formatting and storage failure handling.
 - [x] Store complete, versioned quote snapshots, including business/customer details, line items, unit costs, pricing inputs, totals, deposit and validity dates.
 - [x] Add stable quote IDs and human-readable references to new quote snapshots.
-- [ ] Support reopening and editing saved quotes.
+- [x] Support reopening and editing versioned saved quotes in place while preserving their identity and status.
 - [ ] Add explicit schema versioning and migrations.
 
 ## Phase 3: Better small-business workflows
