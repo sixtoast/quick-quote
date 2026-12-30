@@ -3,7 +3,8 @@
 **Status:** Working draft — not approved for publication  
 **Proposed jurisdiction:** South Africa  
 **Effective date:** [INSERT DATE AFTER APPROVAL]  
-**Responsible party:** [FULL LEGAL NAME / REGISTERED BUSINESS NAME]  
+**Trading name:** Digital Grove (unregistered business name; not a registered company)  
+**Responsible party:** [FULL LEGAL NAMES OF BOTH FOUNDERS, TRADING AS DIGITAL GROVE]  
 **Contact:** [PRIVACY EMAIL] · [POSTAL / PHYSICAL ADDRESS]  
 **Information Officer:** [NAME AND CONTACT DETAILS]
 
@@ -11,7 +12,7 @@
 
 ## 1. Who we are
 
-Quick Quote is a quoting and gross-profit estimation tool intended to help small businesses prepare and manage quotations. The responsible party for personal information processed through the service is the entity identified above. The operator must confirm whether it acts as the responsible party, an operator for business customers, or both in different contexts.
+Quick Quote is a quoting and gross-profit estimation tool intended to help small businesses prepare and manage quotations. Digital Grove is the working trading name used by two individual founders. It is not currently a registered company. The founders must insert their full legal names and confirm with a South African attorney how they should be identified as the responsible party for each processing activity. A trading name alone does not identify the natural persons legally responsible. The founders must also confirm whether they act as responsible party, operator for business customers, or both in different contexts.
 
 ## 2. Information this version may process
 
@@ -71,7 +72,7 @@ Material changes to data practices will be reflected in an updated policy with a
 
 ## 12. Contact
 
-Responsible party: [FULL LEGAL NAME]  
+Responsible party: [FULL LEGAL NAMES OF BOTH FOUNDERS, TRADING AS DIGITAL GROVE]  
 Privacy / Information Officer email: [EMAIL]  
 Postal / physical address: [ADDRESS]  
 Information Officer details and registration status: [VERIFY AND INSERT]
@@ -80,7 +81,8 @@ Information Officer details and registration status: [VERIFY AND INSERT]
 
 ## Publication blockers
 
-- Confirm legal entity / responsible party and contact details.
+- Insert both founders' full legal names and confirm the correct responsible-party description for an unregistered venture trading as Digital Grove; do not describe Digital Grove as a registered company.
+- Confirm the business address and privacy contact details.
 - Verify the deployed code and hosting configuration; confirm local-only storage claim.
 - Inventory cookies, localStorage, IndexedDB, service-worker caches, logs, analytics and all providers.
 - Document purposes, lawful bases, retention, security safeguards and operator agreements.
