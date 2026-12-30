@@ -36,6 +36,24 @@ export function renderCustomerList({
       createElement(document, "b", formatMoney(history.paid)),
       createElement(document, "span", "Paid")
     );
+    const historyDetails = createElement(document, "details", null, "customer-history");
+    const historySummary = createElement(document, "summary", "View quote history (" + history.count + ")");
+    const historyList = createElement(document, "div", null, "customer-history-list");
+    history.quotes.forEach(quote => {
+      const row = createElement(document, "div", null, "customer-history-row");
+      const description = createElement(document, "div", null, "customer-history-description");
+      description.append(
+        createElement(document, "b", quote.reference || "Saved quote"),
+        createElement(document, "small", (quote.date || "") + " · " + (quote.status || "Sent"))
+      );
+      row.append(description, createElement(document, "b", formatMoney(quote.total)));
+      historyList.append(row);
+    });
+    if (!history.count) {
+      historyList.append(createElement(document, "small", "No quotes have been saved for this customer yet."));
+    }
+    historyDetails.append(historySummary, historyList);
+
     const actions = createElement(document, "div", null, "row customer-actions");
     const select = createElement(document, "button", "Create quote", "main alt");
     select.addEventListener("click", () => onSelect(customer));
@@ -50,7 +68,7 @@ export function renderCustomerList({
       }
     });
     actions.append(select, edit, remove);
-    card.append(info, metrics, actions);
+    card.append(info, metrics, historyDetails, actions);
     container.append(card);
   });
   return container;
