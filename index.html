@@ -3,118 +3,155 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#14261F">
-  <meta name="description" content="Create small-business quotes, check your gross profit and share them with customers.">
-  <title>Quick Quote</title>
+  <meta name="theme-color" content="#f5f3ed">
+  <meta name="description" content="Create clear customer quotes, understand your gross profit and share professional quotes in seconds.">
+  <title>Quick Quote | Create a quote</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=DM+Serif+Display&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./src/styles/reset.css">
   <link rel="stylesheet" href="./src/styles/base.css">
   <link rel="stylesheet" href="./src/styles/theme.css">
   <script type="module" src="./src/main.js"></script>
 </head>
 <body>
-  <main>
-    <header>
-      <div>
-        <p id="today"></p>
-        <h1>Quick Quote</h1>
-        <p>Price it, check your profit, send it.</p>
+  <div class="app-shell">
+    <header class="app-header">
+      <a class="brand-lockup" href="#" aria-label="Quick Quote home">
+        <span class="brand-mark" aria-hidden="true">q.</span>
+        <span class="brand-name">quickquote<span> / studio</span></span>
+      </a>
+      <nav aria-label="Main navigation" class="top-nav">
+        <button type="button" data-go="setup"><span>01</span> Prices</button>
+        <button type="button" data-go="build"><span>02</span> Quote</button>
+        <button type="button" data-go="list"><span>03</span> Saved</button>
+      </nav>
+      <div class="header-context">
+        <span class="date-label" id="today"></span>
+        <span class="secure-note"><span aria-hidden="true"></span> Saved on this device</span>
+        <span id="badge" aria-hidden="true"></span>
       </div>
-      <span id="badge" aria-hidden="true"></span>
     </header>
 
-    <section id="setup">
-      <p><b>Step 1 of 3: Your business and prices</b></p>
-      <h2>What's your business?</h2>
-      <div class="chips" id="types"></div>
-      <label for="biz">Business name</label>
-      <input id="biz" autocomplete="organization">
-      <label for="contact">Phone or email on your quotes (optional)</label>
-      <input id="contact" autocomplete="email">
-      <h2>Your prices</h2>
-      <small>Selling price is what you charge. Cost is what it costs you to make one.</small>
-      <div id="edit"></div>
-      <button class="main alt" id="add" type="button">Add an item</button>
-      <button class="main" id="next" type="button">Next: make a quote</button>
-      <small>These items belong to the business type chosen above. Saved only in this browser. The starting prices are made-up examples.</small>
-    </section>
+    <main class="app-main">
+      <section id="setup" class="workspace-panel">
+        <div class="page-intro">
+          <p class="eyebrow">YOUR BUSINESS / 01</p>
+          <h1>Set your prices.</h1>
+          <p class="section-lede">Build a simple catalogue of the work you offer. Your costs stay private, so you can quote with confidence.</p>
+        </div>
+        <div class="step-track" aria-label="Step 1 of 3"><span class="active"></span><span></span><span></span></div>
 
-    <section id="build" hidden>
-      <p><b>Step 2 of 3: Make the quote</b></p>
-      <h2>Who is it for?</h2>
-      <input id="client" aria-label="Client name" placeholder="Client name" autocomplete="off">
-      <h2>Tap + to add items</h2>
-      <div id="items"></div>
-      <details class="card">
-        <summary>Add something not on my list</summary>
-        <label for="cn">What is it?</label>
-        <input id="cn">
-        <label for="cp">You charge (R)</label>
-        <input id="cp" type="number" min="0" inputmode="decimal">
-        <label for="cc">It costs you (R)</label>
-        <input id="cc" type="number" min="0" inputmode="decimal">
-        <button class="main alt" id="cadd" type="button">Add it</button>
-      </details>
-      <label for="extra">Transport or other extra (R)</label>
-      <input id="extra" type="number" min="0" inputmode="decimal">
-      <label for="disc">Discount (R)</label>
-      <input id="disc" type="number" min="0" inputmode="decimal">
-      <label for="dep">Ask for a deposit</label>
-      <select id="dep">
-        <option value="0">No deposit</option>
-        <option value="25">25%</option>
-        <option value="50">50%</option>
-      </select>
-      <h2>Play with your price</h2>
-      <small>Only you see your profit. Gross profit takes off only the costs you entered and your extras, not your time, electricity or other expenses you left out.</small>
-      <details class="card">
-        <summary>I want more profit</summary>
-        <label for="goal">Profit goal: <span id="goalv">35</span>%</label>
-        <input id="goal" type="range" min="10" max="70" step="5" value="35">
-        <p id="goalmsg"></p>
-        <button class="alt" id="apply" type="button">Use this price</button>
-      </details>
-      <details class="card">
-        <summary>Client says it's too expensive</summary>
-        <label for="budget">Their budget (R)</label>
-        <input id="budget" type="number" min="0" inputmode="decimal">
-        <p id="budmsg">Type their budget to see if you still make money.</p>
-        <button class="alt" id="usebud" type="button" hidden>Discount to their budget</button>
-      </details>
-      <div id="live" aria-live="polite">
-        <div class="row"><span>Client pays</span><span class="total" id="total"></span></div>
-        <div id="meter"><div id="fill"></div></div>
-        <div id="profit"></div>
-        <button class="main" id="toSend" type="button">Preview quote</button>
-      </div>
-    </section>
+        <div class="form-block">
+          <div class="block-heading"><div><p class="eyebrow">BUSINESS DETAILS</p><h2>What kind of work do you do?</h2></div></div>
+          <div class="chips" id="types"></div>
+          <div class="field-grid">
+            <div class="field"><label for="biz">Business name</label><input id="biz" autocomplete="organization" placeholder="e.g. Thando's Cakes"></div>
+            <div class="field"><label for="contact">Phone or email <span>(optional)</span></label><input id="contact" autocomplete="email" placeholder="Details shown on your quote"></div>
+          </div>
+        </div>
 
-    <section id="send" hidden>
-      <h2>Your quote</h2>
-      <div class="card" id="preview"></div>
-      <a class="btn main" id="wa" target="_blank" rel="noopener noreferrer">Send on WhatsApp</a>
-      <button class="main alt" id="pdf" type="button">Get PDF</button>
-      <button class="main alt" id="copy" type="button">Copy quote</button>
-      <button class="main alt" id="save" type="button">Save to my quotes</button>
-      <p id="msg" role="status" aria-live="polite"></p>
-    </section>
+        <div class="form-block price-block">
+          <div class="block-heading">
+            <div><p class="eyebrow">YOUR CATALOGUE</p><h2>What do you charge?</h2></div>
+            <span class="helper-tag">ZAR · R</span>
+          </div>
+          <p class="supporting-copy">Selling price is what you charge. Cost is what it costs you to provide each item.</p>
+          <div id="edit"></div>
+          <button class="text-action" id="add" type="button"><span aria-hidden="true">＋</span> Add another item</button>
+        </div>
+        <div class="section-actions">
+          <small>Starting prices are examples. You can change them at any time.</small>
+          <button class="main" id="next" type="button">Continue to your quote <span aria-hidden="true">→</span></button>
+        </div>
+      </section>
 
-    <section id="list" hidden>
-      <p><b>Step 3 of 3: Your saved quotes</b></p>
-      <h2>My quotes</h2>
-      <div class="hero" id="hero"></div>
-      <div class="stats" id="stats"></div>
-      <div id="quotes"></div>
-      <button class="main" id="again" type="button">Make another quote</button>
-    </section>
-  </main>
+      <section id="build" class="workspace-panel" hidden>
+        <div class="page-intro section-heading">
+          <div><p class="eyebrow">NEW QUOTE / 02</p><h1>Put a price to the work.</h1><p class="section-lede">Choose what your customer needs. Your total and estimated gross profit update as you go.</p></div>
+          <span class="step-count">QUOTE <b>01</b></span>
+        </div>
+        <div class="step-track" aria-label="Step 2 of 3"><span class="active"></span><span class="active"></span><span></span></div>
 
-  <nav aria-label="Main navigation">
-    <button type="button" data-go="setup">1. Prices</button>
-    <button type="button" data-go="build">2. Quote</button>
-    <button type="button" data-go="list">3. Saved</button>
-  </nav>
+        <div class="form-block">
+          <div class="block-heading"><div><p class="eyebrow">THE CUSTOMER</p><h2>Who is this quote for?</h2></div></div>
+          <div class="field"><label for="client">Customer name</label><input id="client" aria-label="Client name" placeholder="Enter customer name" autocomplete="off"></div>
+        </div>
+
+        <div class="form-block">
+          <div class="block-heading"><div><p class="eyebrow">YOUR PRICE LIST</p><h2>Select the items.</h2></div><span class="helper-tag">TAP + TO ADD</span></div>
+          <div id="items"></div>
+          <details class="card extra-item">
+            <summary><span class="plus-icon">＋</span> Add a one-off item or service</summary>
+            <div class="field"><label for="cn">Item or service name</label><input id="cn" placeholder="What are you providing?"></div>
+            <div class="field-grid">
+              <div class="field"><label for="cp">You charge (R)</label><input id="cp" type="number" min="0" inputmode="decimal" placeholder="0.00"></div>
+              <div class="field"><label for="cc">Your cost (R)</label><input id="cc" type="number" min="0" inputmode="decimal" placeholder="0.00"></div>
+            </div>
+            <button class="main alt" id="cadd" type="button">Add to this quote</button>
+          </details>
+        </div>
+
+        <div class="form-block">
+          <div class="block-heading"><div><p class="eyebrow">ADJUSTMENTS</p><h2>Fine-tune the quote.</h2></div></div>
+          <div class="field-grid">
+            <div class="field"><label for="extra">Transport or extras (R)</label><input id="extra" type="number" min="0" inputmode="decimal" placeholder="0.00"></div>
+            <div class="field"><label for="disc">Discount (R)</label><input id="disc" type="number" min="0" inputmode="decimal" placeholder="0.00"></div>
+          </div>
+          <div class="field"><label for="dep">Deposit requested</label><select id="dep"><option value="0">No deposit</option><option value="25">25%</option><option value="50">50%</option></select></div>
+        </div>
+
+        <div class="form-block tools-block">
+          <p class="eyebrow">PRIVATE PRICING TOOLS</p>
+          <details class="card"><summary>I have a profit goal</summary><div class="field"><label for="goal">Gross profit goal: <b><span id="goalv">35</span>%</b></label><input id="goal" type="range" min="10" max="70" step="5" value="35"><p id="goalmsg" class="supporting-copy"></p><button class="main alt" id="apply" type="button">Use suggested price</button></div></details>
+          <details class="card"><summary>My customer has a budget</summary><div class="field"><label for="budget">Their budget (R)</label><input id="budget" type="number" min="0" inputmode="decimal" placeholder="Enter their budget"><p id="budmsg" class="supporting-copy">Add items, then enter their budget.</p><button class="main alt" id="usebud" type="button" hidden>Adjust quote to budget</button></div></details>
+        </div>
+
+        <aside id="live" aria-live="polite">
+          <p class="eyebrow">QUOTE SUMMARY</p>
+          <div class="live-top"><span class="live-label">Customer pays</span><span class="total" id="total"></span></div>
+          <div id="meter"><div id="fill"></div></div>
+          <div id="profit"></div>
+          <button class="main" id="toSend" type="button">Review your quote <span aria-hidden="true">→</span></button>
+          <p class="summary-footnote">Your estimated profit is private. Only the quote total and agreed details are shared.</p>
+        </aside>
+      </section>
+
+      <section id="send" class="workspace-panel" hidden>
+        <div class="page-intro">
+          <p class="eyebrow">FINAL CHECK / 03</p>
+          <h1>Make it official.</h1>
+          <p class="section-lede">Review the details, then share your quote in the way that works for you.</p>
+        </div>
+        <div class="step-track" aria-label="Step 3 of 3"><span class="active"></span><span class="active"></span><span class="active"></span></div>
+        <div class="quote-paper">
+          <div class="paper-heading"><span>QUOTE PREVIEW</span><span>QUICKQUOTE</span></div>
+          <div id="preview"></div>
+          <p class="paper-footnote">Thank you for considering our business.</p>
+        </div>
+        <div class="send-actions">
+          <a class="btn main" id="wa" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">↗</span> Send with WhatsApp</a>
+          <button class="main alt" id="pdf" type="button">↓ Download PDF</button>
+          <button class="main alt" id="copy" type="button">Copy quote text</button>
+          <button class="main alt" id="save" type="button">Save to my quotes</button>
+        </div>
+        <p id="msg" role="status" aria-live="polite"></p>
+      </section>
+
+      <section id="list" class="workspace-panel" hidden>
+        <div class="page-intro">
+          <p class="eyebrow">YOUR BUSINESS / OVERVIEW</p>
+          <h1>Keep work moving.</h1>
+          <p class="section-lede">A simple record of the quotes you've created and how they're progressing.</p>
+        </div>
+        <div class="step-track" aria-label="Your saved quotes"><span class="active"></span><span class="active"></span><span class="active"></span></div>
+        <div class="stats" id="stats"></div>
+        <div class="hero" id="hero"></div>
+        <div class="block-heading"><div><p class="eyebrow">QUOTE HISTORY</p><h2>Your saved quotes.</h2></div></div>
+        <div id="quotes"></div>
+        <button class="main" id="again" type="button">＋ Create another quote</button>
+      </section>
+    </main>
+  </div>
 </body>
 </html>
