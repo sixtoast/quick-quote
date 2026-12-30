@@ -30,6 +30,7 @@ export function renderQuoteItems({
     const plus = createElement(document, "button", "+");
 
     input.type = "number";
+    input.autocomplete = "off";
     input.min = "0";
     input.inputMode = "numeric";
     input.value = String(quantity);
