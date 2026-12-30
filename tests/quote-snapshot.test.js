@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { createQuoteSnapshot, QUOTE_SNAPSHOT_VERSION } from "../src/quotes/quote-manager.js";
+import { createQuoteSnapshot, QUOTE_SNAPSHOT_VERSION, restoreQuoteDraft, replaceQuoteSnapshot } from "../src/quotes/quote-manager.js";
 
 const calculation = {
   lines: [
@@ -72,4 +72,58 @@ test("snapshot data is independent of later draft and calculation changes", () =
 test("rejects snapshots without a valid calculation", () => {
   assert.throws(() => createQuoteSnapshot({}), TypeError);
   assert.throws(() => createQuoteSnapshot({ calculation: { lines: "no" } }), TypeError);
+});
+
+
+test("restores an editable draft from a saved snapshot", () => {
+  const saved = createQuoteSnapshot({
+    business: { biz: "Bakes by Sam" },
+    draft: { client: "Ava", dep: 50, mark: 1.5, extra: "30", disc: "10" },
+    calculation: {
+      ...calculation,
+      lines: [{ name: "Cake", quantity: 2, unitPrice: 120, unitCost: 45, lineTotal: 240 }]
+    },
+    now: new Date("2026-12-30T10:00:00.000Z"),
+    id: "restore-test-123456"
+  });
+  const draft = restoreQuoteDraft(saved);
+  assert.equal(draft.client, "Ava");
+  assert.equal(draft.dep, 50);
+  assert.equal(draft.mark, 1.5);
+  assert.equal(draft.extra, "30");
+  assert.equal(draft.disc, "10");
+  assert.deepEqual(draft.qty, [2]);
+  assert.deepEqual(draft.custom, [{ n: "Cake", p: 80, c: 45 }]);
+});
+
+test("replaces a saved quote in place while preserving identity and status", () => {
+  const original = createQuoteSnapshot({
+    business: { biz: "Bakes" },
+    draft: { client: "Ava", dep: 25, mark: 1 },
+    calculation,
+    now: new Date("2026-12-30T10:00:00.000Z"),
+    id: "update-test-123456"
+  });
+  original.status = "Accepted";
+  const quotes = [original];
+  const revised = createQuoteSnapshot({
+    business: { biz: "Bakes" },
+    draft: { client: "Ava updated", dep: 50, mark: 1.2 },
+    calculation: { ...calculation, total: 310 },
+    now: new Date("2026-12-31T10:00:00.000Z"),
+    id: original.id
+  });
+  assert.equal(replaceQuoteSnapshot(quotes, original.id, revised), true);
+  assert.equal(quotes.length, 1);
+  assert.equal(quotes[0].id, original.id);
+  assert.equal(quotes[0].reference, original.reference);
+  assert.equal(quotes[0].status, "Accepted");
+  assert.equal(quotes[0].createdAt, original.createdAt);
+  assert.equal(quotes[0].total, 310);
+  assert.equal(quotes[0].client, "Ava updated");
+  assert.equal(replaceQuoteSnapshot(quotes, "missing", revised), false);
+});
+
+test("does not restore legacy quote records without snapshot data", () => {
+  assert.throws(() => restoreQuoteDraft({ client: "Old", total: 100 }), TypeError);
 });
