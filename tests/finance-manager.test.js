@@ -30,5 +30,10 @@ test("reports cash received and expenses by transaction month", () => {
   assert.equal(report.expenses, 75);
   assert.equal(report.cashDifference, 125);
   assert.equal(report.outstanding, 200);
-  assert.deepEqual(report.expenseBreakdown, { Travel: 50, Stock: 25 });\n  const negative = summariseMonth({ month: "2026-12", quotes: [], expenses: [{ date: "2026-12-01", amount: 12 }] });\n  assert.equal(negative.cashDifference, -12);
+  assert.deepEqual(report.expenseBreakdown, { Travel: 50, Stock: 25 });
+  const negative = summariseMonth({
+    month: "2026-12", quotes: [],
+    expenses: [{ date: "2026-12-01", amount: 12 }]
+  });
+  assert.equal(negative.cashDifference, -12);
 });
