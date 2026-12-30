@@ -2,6 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { BUSINESS_PRESENTATION, BUSINESS_TYPES, createBusinessCatalog } from "../src/data/business-templates.js";
 import { VALID_QUOTE_STATUSES, summariseQuotes } from "../src/quotes/quote-manager.js";
+import { APP_SCREENS } from "../src/ui/navigation.js";
 
 test("every business type has a matching presentation entry", () => {
   assert.deepEqual(Object.keys(BUSINESS_PRESENTATION).sort(), [...BUSINESS_TYPES].sort());
@@ -21,4 +22,8 @@ test("saved quote statuses and summary metrics match the original interface", ()
   assert.deepEqual(summariseQuotes([]), {
     count: 0, quotedTotal: 0, wonTotal: 0, winRatePercent: 0
   });
+});
+
+test("navigation includes the customer directory screen", () => {
+  assert.deepEqual(APP_SCREENS, ["setup", "build", "send", "list", "customers"]);
 });

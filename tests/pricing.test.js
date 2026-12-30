@@ -77,3 +77,50 @@ test("target total rounds up and rejects invalid margin values", () => {
     RangeError
   );
 });
+
+
+test("adds configurable VAT to the customer total without counting it as gross profit", () => {
+  const result = calculateQuote({
+    items: [{ n: "Service", p: 100, c: 40 }],
+    quantities: [1],
+    extras: 20,
+    discount: 10,
+    vatRate: 15
+  });
+  assert.equal(result.preVatTotal, 110);
+  assert.equal(result.vatRate, 15);
+  assert.equal(result.vatAmount, 16.5);
+  assert.equal(result.total, 126.5);
+  assert.equal(result.grossProfit, 50);
+  assert.equal(result.grossMarginPercent, (50 / 90) * 100);
+});
+
+test("does not add VAT when disabled and clamps invalid VAT rates", () => {
+  const base = calculateQuote({
+    items: [{ n: "Item", p: 100, c: 20 }],
+    quantities: [1]
+  });
+  assert.equal(base.total, 100);
+  assert.equal(base.vatAmount, 0);
+  const capped = calculateQuote({
+    items: [{ n: "Item", p: 100, c: 20 }],
+    quantities: [1],
+    vatRate: 150
+  });
+  assert.equal(capped.vatRate, 100);
+  assert.equal(capped.total, 200);
+});
+
+
+test("assesses budget profitability before VAT while checking the full customer total", () => {
+  const result = assessBudget({
+    budget: 115,
+    extras: 0,
+    itemCost: 105,
+    quotedTotal: 126.5,
+    vatRate: 15
+  });
+  assert.equal(result.fitsQuote, false);
+  assert.equal(result.profitable, false);
+  assert.equal(result.grossProfit, -5);
+});

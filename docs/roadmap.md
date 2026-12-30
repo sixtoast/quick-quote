@@ -19,19 +19,33 @@
 
 ## Phase 2: Reliability and data integrity
 - [x] Add unit tests for totals, discounts, target margins, budget checks, quote formatting, deposit formatting and storage failure handling.
-- [ ] Store complete quote snapshots, including line items and financial inputs.
-- [ ] Add stable quote reference IDs.
-- [ ] Support reopening and editing saved quotes.
+- [x] Store complete, versioned quote snapshots, including business/customer details, line items, unit costs, pricing inputs, totals, deposit and validity dates.
+- [x] Add stable quote IDs and human-readable references to new quote snapshots.
+- [x] Support reopening and editing versioned saved quotes in place while preserving their identity and status.
 - [ ] Add explicit schema versioning and migrations.
 
 ## Phase 3: Better small-business workflows
-- [ ] Customer records and quote history.
+- [x] Customer records with contact details, search, editing and deletion.
+- [x] Link saved quotes to customer records and show per-customer quote totals and paid totals.
+- [x] Record full and partial payments against saved quotes, with payment method and history.
+- [x] Calculate received, outstanding and overdue balances; set payment due dates.
+- [x] Generate WhatsApp payment reminders for customers with a saved phone number (manual send).
+- [ ] Scheduled/background payment reminders and automated notifications.
 - [ ] Quote expiry and additional statuses.
-- [ ] Business profile, logo, payment details and terms.
+- [x] Add business contact/address/VAT-number profile and optional EFT details to quote outputs.
+- [ ] Business logo and custom terms.
+- [x] Add optional configurable VAT to quote totals and customer-facing breakdowns (not a tax-compliance feature).
 - [ ] Separate direct costs, labour, overheads and tax treatment.
 - [ ] Distinguish gross margin, markup and net profit estimates.
 
 ## Phase 4: Product infrastructure
+- [x] Add a web app manifest and scalable app icon for installation.
+- [x] Cache the static application shell for offline reopening.
+- [x] Show online/offline connection state in the app header.
+- [ ] Verify installation and offline behaviour on real Android and iOS devices.
+- [x] Add versioned JSON business backup and explicit restore with confirmation.
+- [x] Export quote, customer, payment and expense records as CSV.
+- [x] Add expense tracking and monthly cash-in/cash-out reporting (not a formal P&L).
 - [ ] Validate demand before building accounts and cloud sync.
 - [ ] Select a backend only after requirements and cost are understood.
 - [ ] Add authentication, backup and cross-device sync.

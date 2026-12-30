@@ -45,3 +45,54 @@ test("formats the same quote details as a WhatsApp message", () => {
   assert.match(message, /2 x R100 = R200/);
   assert.match(message, /\*TOTAL: R215\*/);
 });
+
+
+test("shows VAT as a separate line in customer-facing quote details", () => {
+  const details = createQuoteDetails({
+    business: { biz: "Bakes" },
+    draft: { client: "Sam" },
+    calculation: {
+      ...calculation,
+      preVatTotal: 200,
+      vatRate: 15,
+      vatAmount: 30,
+      total: 230
+    },
+    now: new Date("2026-12-30T12:00:00Z")
+  });
+  assert.deepEqual(details.adjustments, [["VAT (15%)", "R30"]]);
+  assert.equal(details.total, "R230");
+  assert.match(formatWhatsAppMessage(details), /VAT \(15%\): R30/);
+  assert.match(formatWhatsAppMessage(details), /\*TOTAL: R230\*/);
+});
+
+
+test("includes configured South African business and EFT details in customer messages", () => {
+  const details = createQuoteDetails({
+    business: {
+      biz: "Studio",
+      phone: "+27 11 555 0100",
+      email: "hello@example.co.za",
+      address: "Tsakane, Gauteng",
+      vatNumber: "4123456789",
+      bankDetails: {
+        bankName: "Example Bank",
+        accountName: "Studio CC",
+        accountNumber: "1234567890",
+        branchCode: "123456",
+        accountType: "Business current",
+        paymentReference: "Use your quote reference"
+      }
+    },
+    draft: { client: "Sam" },
+    calculation,
+    now: new Date("2026-12-30T12:00:00Z")
+  });
+  assert.equal(details.contact, "+27 11 555 0100 · hello@example.co.za");
+  assert.equal(details.address, "Tsakane, Gauteng");
+  const message = formatWhatsAppMessage(details);
+  assert.match(message, /VAT number: 4123456789/);
+  assert.match(message, /Account number: 1234567890/);
+  assert.match(message, /Branch code: 123456/);
+  assert.match(message, /Reference: Use your quote reference/);
+});

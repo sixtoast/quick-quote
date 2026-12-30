@@ -31,10 +31,23 @@ export function createQuoteDetails({ business = {}, draft = {}, calculation, now
 
   if (extras) adjustments.push(["Transport / extras", formatRand(extras)]);
   if (discount) adjustments.push(["Discount", "-" + formatRand(discount)]);
+  const vatRate = Number(calculation.vatRate) || 0;
+  const vatAmount = Number(calculation.vatAmount) || 0;
+  if (vatRate > 0 && vatAmount > 0) adjustments.push(["VAT (" + vatRate + "%)", formatRand(vatAmount)]);
 
   return {
     business: business.biz || "My Business",
-    contact: String(business.contact || "").trim(),
+    contact: [business.phone, business.email].filter(Boolean).join(" · ") || String(business.contact || "").trim(),
+    address: String(business.address || "").trim(),
+    vatNumber: String(business.vatNumber || "").trim(),
+    payment: {
+      bankName: String(business.bankDetails?.bankName || "").trim(),
+      accountName: String(business.bankDetails?.accountName || "").trim(),
+      accountNumber: String(business.bankDetails?.accountNumber || "").trim(),
+      branchCode: String(business.bankDetails?.branchCode || "").trim(),
+      accountType: String(business.bankDetails?.accountType || "").trim(),
+      paymentReference: String(business.bankDetails?.paymentReference || "").trim()
+    },
     client: draft.client || "Client",
     date: formatDate(now),
     validUntil: formatDate(validUntil),
@@ -45,6 +58,8 @@ export function createQuoteDetails({ business = {}, draft = {}, calculation, now
       amount: formatRand(line.lineTotal)
     })),
     subtotal: formatRand(calculation.subtotal),
+    vatRate,
+    vatAmount: formatRand(vatAmount),
     adjustments,
     total: formatRand(calculation.total),
     depositPercent: Number(draft.dep) || 0,
@@ -56,6 +71,8 @@ export function formatWhatsAppMessage(details) {
   return [
     "*" + details.business + "*",
     details.contact || null,
+    details.address || null,
+    details.vatNumber ? "VAT number: " + details.vatNumber : null,
     "",
     "*Quote for " + details.client + "*",
     details.date,
@@ -72,6 +89,18 @@ export function formatWhatsAppMessage(details) {
     details.depositPercent
       ? "Deposit to book (" + details.depositPercent + "%): " + details.deposit
       : null,
+    ...(Object.values(details.payment || {}).some(Boolean)
+      ? [
+          "",
+          "*EFT PAYMENT DETAILS*",
+          details.payment.bankName ? "Bank: " + details.payment.bankName : null,
+          details.payment.accountName ? "Account holder: " + details.payment.accountName : null,
+          details.payment.accountNumber ? "Account number: " + details.payment.accountNumber : null,
+          details.payment.branchCode ? "Branch code: " + details.payment.branchCode : null,
+          details.payment.accountType ? "Account type: " + details.payment.accountType : null,
+          details.payment.paymentReference ? "Reference: " + details.payment.paymentReference : null
+        ]
+      : []),
     "",
     "Valid until " + details.validUntil + "."
   ].filter(value => value !== null).join("\n");

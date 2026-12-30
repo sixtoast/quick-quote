@@ -34,3 +34,25 @@ test("requires quote details and a text measurement function", () => {
   assert.throws(() => createQuotePdf(null, () => 1), TypeError);
   assert.throws(() => createQuotePdf(details), TypeError);
 });
+
+
+test("adds configured business and EFT details to PDF output", async () => {
+  const blob = createQuotePdf({
+    ...details,
+    address: "Tsakane, Gauteng",
+    vatNumber: "4123456789",
+    payment: {
+      bankName: "Example Bank",
+      accountName: "Studio CC",
+      accountNumber: "1234567890",
+      branchCode: "123456",
+      accountType: "Business current",
+      paymentReference: "Use quote reference"
+    }
+  }, (text, size, bold) => String(text).length * size * (bold ? 0.56 : 0.5));
+  const output = await blob.text();
+  assert.match(output, /Tsakane, Gauteng/);
+  assert.match(output, /VAT number: 4123456789/);
+  assert.match(output, /EFT PAYMENT DETAILS/);
+  assert.match(output, /Account number: 1234567890/);
+});
