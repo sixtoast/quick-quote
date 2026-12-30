@@ -13,6 +13,9 @@
 ## Before public launch
 
 ### Governance
+- [ ] Insert the full legal names of both founders and document that they currently operate under the unregistered trading name Digital Grove; do not identify it as a registered company.
+- [ ] Confirm with South African counsel the correct responsible-party and contracting-party wording for the unregistered venture.
+- [ ] Decide whether and when to register a suitable business entity; update contracts and notices if the structure changes.
 - [ ] Identify the responsible party / legal entity and its address.
 - [ ] Appoint and register an Information Officer and deputy where required; confirm current Information Regulator process.
 - [ ] Maintain an information inventory and record of processing activities.
