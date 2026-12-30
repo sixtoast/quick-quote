@@ -21,7 +21,7 @@ export function inspectBusinessState(storage, key = LEGACY_STORAGE_KEY) {
     }
     return { state: parsed, reason: null };
   } catch {
-    return { state: null, reason: "invalid-existing-data" };
+    return { state: null, reason: "read-failed" };
   }
 }
 
