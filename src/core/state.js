@@ -35,9 +35,13 @@ export function createAppState(storage = null) {
   return {
     business,
     quote,
-    persist() {
-      if (writesBlocked) return { saved: false, reason: "invalid-existing-data" };
-      return saveBusinessState(business, storage);
+    persist({ recoverInvalidData = false } = {}) {
+      if (writesBlocked && !recoverInvalidData) {
+        return { saved: false, reason: "invalid-existing-data" };
+      }
+      const result = saveBusinessState(business, storage);
+      if (result.saved && recoverInvalidData) writesBlocked = false;
+      return result;
     },
     resetQuote() {
       return Object.assign(quote, createQuoteDraft());
