@@ -1,0 +1,317 @@
+import { BUSINESS_PRESENTATION, BUSINESS_TYPES } from "./data/business-templates.js";
+import { createAppState } from "./core/state.js";
+import { calculateQuote, assessBudget, getSellingPrice, toNonNegativeNumber } from "./pricing/calculations.js";
+import { createQuoteDetails, formatRand, formatWhatsAppMessage } from "./quotes/quote-format.js";
+import { createSavedQuote, removeQuote, summariseQuotes, updateQuoteStatus } from "./quotes/quote-manager.js";
+import { buildWhatsAppUrl } from "./services/whatsapp.js";
+import { copyText } from "./services/clipboard.js";
+import { createQuotePdf } from "./services/pdf.js";
+import { downloadPdf } from "./services/pdf-download.js";
+import { renderBusinessEditor, renderBusinessTypes } from "./ui/business-setup.js";
+import { renderQuoteItems } from "./ui/quote-items.js";
+import { renderQuotePreview } from "./ui/quote-preview.js";
+import { renderQuoteList } from "./ui/quote-list.js";
+import { renderQuoteDashboard } from "./ui/dashboard.js";
+import { createNavigationController } from "./ui/navigation.js";
+
+const documentRef = globalThis.document;
+if (!documentRef) throw new Error("Quick Quote requires a browser document");
+
+const $ = id => {
+  const node = documentRef.getElementById(id);
+  if (!node) throw new Error("Missing required Quick Quote element: #" + id);
+  return node;
+};
+
+const app = createAppState(globalThis.localStorage);
+const business = app.business;
+const draft = app.quote;
+business.ready = Boolean(business.ready);
+
+const catalogue = () => business.cats[business.type] || [];
+const allItems = () => catalogue().concat(draft.custom);
+const calculate = () => calculateQuote({
+  items: allItems(),
+  quantities: draft.qty,
+  markup: draft.mark,
+  extras: draft.extra,
+  discount: draft.disc
+});
+const persist = () => app.persist();
+const setMessage = value => { $("msg").textContent = value; };
+
+function renderSetup() {
+  $("biz").value = business.biz || "";
+  $("contact").value = business.contact || "";
+  $("badge").textContent = business.type.slice(0, 1);
+
+  renderBusinessTypes({
+    document: documentRef,
+    container: $("types"),
+    types: BUSINESS_TYPES,
+    selectedType: business.type,
+    presentation: BUSINESS_PRESENTATION,
+    onSelect(type) {
+      if (type === business.type) return;
+      business.type = type;
+      draft.qty = [];
+      draft.custom = [];
+      draft.mark = 1;
+      persist();
+      renderSetup();
+    }
+  });
+
+  renderBusinessEditor({
+    document: documentRef,
+    container: $("edit"),
+    items: catalogue(),
+    onChange(index, key, value, type) {
+      catalogue()[index][key] = type === "number" ? toNonNegativeNumber(value) : value;
+      persist();
+      if (documentRef.getElementById("build") && !$("build").hidden) renderBuilder();
+    },
+    onRemove(index) {
+      catalogue().splice(index, 1);
+      draft.qty = [];
+      persist();
+      renderSetup();
+    }
+  });
+}
+
+function renderItems() {
+  const visibleItems = allItems().map(item => ({
+    ...item,
+    p: getSellingPrice(item, draft.mark)
+  }));
+  renderQuoteItems({
+    document: documentRef,
+    container: $("items"),
+    items: visibleItems,
+    quantities: draft.qty,
+    formatPrice: formatRand,
+    onQuantityChange(index, quantity) {
+      draft.qty[index] = quantity;
+      updateTotals();
+    }
+  });
+}
+
+function updateTotals() {
+  const result = calculate();
+  $("total").textContent = formatRand(result.total);
+
+  const marginBase = result.total - result.extras;
+  const margin = marginBase > 0 ? result.grossProfit / marginBase * 100 : 0;
+  $("fill").style.width = Math.max(0, Math.min(100, margin * 2)) + "%";
+  $("fill").style.background = margin < 15 ? "#FF8A7A" : margin < 30 ? "#FFC53D" : "#6FD3B0";
+
+  $("profit").textContent = !result.lines.length
+    ? "Add items to see your profit."
+    : result.grossProfit < 0
+      ? "Stop. You would lose " + formatRand(-result.grossProfit) + "."
+      : "Gross profit about " + formatRand(result.grossProfit) + " (" + Math.round(margin) + "%). " +
+        (margin < 15 ? "Very thin!" : margin < 30 ? "Could be better." : "Nice work!");
+
+  const goal = Number($("goal").value) / 100;
+  $("goalv").textContent = $("goal").value;
+  $("apply").hidden = !(result.lines.length && result.itemCost > 0);
+  $("goalmsg").textContent = !result.lines.length || !result.itemCost
+    ? "Add items with a cost first."
+    : "Charge about " + formatRand(Math.ceil(result.itemCost / (1 - goal) + result.extras)) + " in total.";
+
+  const budget = toNonNegativeNumber($("budget").value);
+  const assessment = assessBudget({
+    budget,
+    extras: result.extras,
+    itemCost: result.itemCost,
+    quotedTotal: result.total
+  });
+  $("usebud").hidden = !(assessment.valid && result.lines.length && !assessment.fitsQuote && assessment.profitable);
+  $("budmsg").textContent = !budget || !result.lines.length
+    ? "Add items, then type their budget to see if you still make money."
+    : assessment.fitsQuote
+      ? "Good news: your price already fits their budget."
+      : !assessment.profitable
+        ? "Don't accept. You'd lose " + formatRand(-assessment.grossProfit) + ". Offer fewer or cheaper items."
+        : "At " + formatRand(budget) + " your gross profit would be " + formatRand(assessment.grossProfit) + ".";
+}
+
+function renderBuilder() {
+  $("client").value = draft.client;
+  $("extra").value = draft.extra;
+  $("disc").value = draft.disc;
+  $("dep").value = String(draft.dep);
+  $("goal").value = String(draft.goal || 35);
+  $("budget").value = draft.budget || "";
+  renderItems();
+  updateTotals();
+}
+
+function currentQuoteDetails() {
+  return createQuoteDetails({
+    business,
+    draft,
+    calculation: calculate()
+  });
+}
+
+function renderPreview() {
+  const details = currentQuoteDetails();
+  renderQuotePreview({
+    document: documentRef,
+    container: $("preview"),
+    details
+  });
+  $("wa").href = buildWhatsAppUrl(formatWhatsAppMessage(details));
+}
+
+function renderSavedQuotes() {
+  renderQuoteDashboard({
+    document: documentRef,
+    hero: $("hero"),
+    stats: $("stats"),
+    quotes: business.quotes,
+    formatMoney: formatRand
+  });
+
+  renderQuoteList({
+    document: documentRef,
+    container: $("quotes"),
+    quotes: business.quotes,
+    formatMoney: formatRand,
+    businessName: business.biz,
+    onStatusChange(index, status) {
+      updateQuoteStatus(business.quotes, index, status);
+      persist();
+      renderSavedQuotes();
+    },
+    async onFollowUp(index, quote, businessName) {
+      const message = "Hi " + quote.client + ", just checking if you had a chance to look at your quote of " +
+        formatRand(quote.total) + " from " + businessName + ". Happy to answer any questions.";
+      const result = await copyText(message);
+      if (!result.copied) setMessage("Couldn't copy the follow-up message.");
+    },
+    onDelete(index) {
+      removeQuote(business.quotes, index);
+      persist();
+      renderSavedQuotes();
+    }
+  });
+}
+
+function showScreen(screen) {
+  if (screen === "setup") renderSetup();
+  if (screen === "build") renderBuilder();
+  if (screen === "list") renderSavedQuotes();
+}
+
+const navigation = createNavigationController({
+  document: documentRef,
+  onEnter: showScreen,
+  scrollToTop: () => globalThis.scrollTo?.(0, 0)
+});
+const show = navigation.bind();
+
+$("biz").addEventListener("input", event => {
+  business.biz = event.target.value;
+  persist();
+});
+$("contact").addEventListener("input", event => {
+  business.contact = event.target.value;
+  persist();
+});
+$("client").addEventListener("input", event => { draft.client = event.target.value.trim(); });
+$("extra").addEventListener("input", event => { draft.extra = event.target.value; updateTotals(); });
+$("disc").addEventListener("input", event => { draft.disc = event.target.value; updateTotals(); });
+$("dep").addEventListener("change", event => { draft.dep = Number(event.target.value); });
+$("goal").addEventListener("input", event => { draft.goal = Number(event.target.value); updateTotals(); });
+$("budget").addEventListener("input", event => { draft.budget = event.target.value; updateTotals(); });
+
+$("add").addEventListener("click", () => {
+  catalogue().push({ n: "New item", p: 0, c: 0 });
+  draft.qty = [];
+  persist();
+  renderSetup();
+});
+$("next").addEventListener("click", () => {
+  business.ready = true;
+  persist();
+  show("build");
+});
+$("cadd").addEventListener("click", () => {
+  const name = $("cn").value.trim();
+  if (!name) return $("cn").focus();
+  draft.custom.push({
+    n: name,
+    p: toNonNegativeNumber($("cp").value) / draft.mark,
+    c: toNonNegativeNumber($("cc").value)
+  });
+  draft.qty[allItems().length - 1] = 1;
+  ["cn", "cp", "cc"].forEach(id => { $(id).value = ""; });
+  renderBuilder();
+});
+$("apply").addEventListener("click", () => {
+  const result = calculate();
+  const margin = Number($("goal").value) / 100;
+  if (!result.subtotal || !result.itemCost || margin >= 1) return;
+  draft.mark *= (result.itemCost / (1 - margin)) / result.subtotal;
+  draft.disc = "";
+  $("disc").value = "";
+  renderBuilder();
+});
+$("usebud").addEventListener("click", () => {
+  const result = calculate();
+  draft.disc = Math.max(0, result.subtotal + result.extras - toNonNegativeNumber($("budget").value));
+  $("disc").value = String(draft.disc);
+  updateTotals();
+});
+$("toSend").addEventListener("click", () => {
+  if (!calculate().lines.length) {
+    $("profit").textContent = "Add at least one item first.";
+    return;
+  }
+  renderPreview();
+  setMessage("");
+  show("send");
+});
+$("pdf").addEventListener("click", () => {
+  try {
+    const context = documentRef.createElement("canvas").getContext("2d");
+    const details = currentQuoteDetails();
+    const blob = createQuotePdf(details, (value, size, bold) => {
+      context.font = (bold ? "bold " : "") + size + "px Helvetica, Arial, sans-serif";
+      return context.measureText(value).width;
+    });
+    const filename = ("Quote " + (draft.client || "Client"))
+      .replace(/[^\p{L}\p{N} _-]/gu, "").trim() + ".pdf";
+    const result = downloadPdf(blob, filename);
+    setMessage(result.downloaded ? "Check your Downloads for " + filename + "." : "The PDF could not be downloaded.");
+  } catch {
+    setMessage("The PDF could not be created. Please try again.");
+  }
+});
+$("copy").addEventListener("click", async () => {
+  const result = await copyText(formatWhatsAppMessage(currentQuoteDetails()));
+  setMessage(result.copied ? "Copied." : "Couldn't copy. Press and hold the quote text to copy it.");
+});
+$("save").addEventListener("click", () => {
+  business.quotes.unshift(createSavedQuote({
+    client: draft.client,
+    total: calculate().total
+  }));
+  persist();
+  Object.assign(draft, app.resetQuote());
+  ["client", "extra", "disc", "budget"].forEach(id => { $(id).value = ""; });
+  $("dep").value = "0";
+  show("list");
+});
+$("again").addEventListener("click", () => show("build"));
+
+$("today").textContent = new Date().toLocaleDateString("en-GB", {
+  weekday: "short", day: "numeric", month: "short"
+});
+show(business.ready ? "build" : "setup");
+
+export { business, draft, calculate, currentQuoteDetails, renderSavedQuotes, show };
