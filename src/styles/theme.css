@@ -356,7 +356,8 @@ nav {
   left: 50%;
   bottom: 18px;
   display: flex;
-  right: auto;\n  width: min(420px, calc(100% - 28px));
+  right: auto;
+  width: min(420px, calc(100% - 28px));
   gap: 5px;
   padding: 6px;
   transform: translateX(-50%);
