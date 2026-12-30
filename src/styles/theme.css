@@ -432,3 +432,21 @@ nav button[aria-current=true] span { opacity: 1; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation: none !important; transition: none !important; }
 }
+
+
+.connection-status {
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  border-radius: 999px;
+  padding: 4px 9px;
+  color: #2B8062;
+  background: rgba(43, 128, 98, 0.10);
+  font-size: 0.68rem;
+  font-weight: 700;
+}
+
+.connection-status[data-state="offline"] {
+  color: #8A5A16;
+  background: rgba(190, 132, 38, 0.13);
+}
