@@ -24,6 +24,6 @@ test("saved quote statuses and summary metrics match the original interface", ()
   });
 });
 
-test("navigation includes the customer directory screen", () => {
-  assert.deepEqual(APP_SCREENS, ["setup", "build", "send", "list", "customers"]);
+test("navigation includes all dedicated workspace screens", () => {
+  assert.deepEqual(APP_SCREENS, ["list", "setup", "build", "send", "customers", "quotes", "payments", "expenses", "reports", "settings"]);
 });

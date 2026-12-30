@@ -15,8 +15,8 @@ Quick Quote is moving from a single-page quoting prototype towards a premium Saa
 - [x] Add automated route, link and manifest checks.
 
 ### Phase 2 — Professional application experience
-- [ ] Replace the current prototype-style application layout with a consistent SaaS shell.
-- [ ] Add a desktop sidebar, workspace header, responsive mobile navigation and page-level breadcrumbs.
+- [x] Replace the current prototype-style application layout with a consistent SaaS shell (responsive sidebar and mobile navigation foundation).
+- [x] Add a desktop sidebar, workspace header and responsive mobile navigation.\n- [ ] Add page-level breadcrumbs and dynamic page titles.
 - [ ] Build dedicated dashboard, quotes, customers, catalogue, payments, expenses, reports and settings pages.
 - [ ] Add empty, loading, error, success and confirmation states.
 - [ ] Establish shared design tokens, form controls, tables, dialogs and notification patterns.

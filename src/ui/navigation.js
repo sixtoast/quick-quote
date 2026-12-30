@@ -1,11 +1,11 @@
 import { setHidden } from "./dom.js";
 
-export const APP_SCREENS = Object.freeze(["setup", "build", "send", "list", "customers"]);
+export const APP_SCREENS = Object.freeze(["list", "setup", "build", "send", "customers", "quotes", "payments", "expenses", "reports", "settings"]);
 
 export function createNavigationController({
   document,
   screenIds = APP_SCREENS,
-  navSelector = "nav button",
+  navSelector = "nav.app-nav button",
   onEnter = () => {},
   scrollToTop = () => {}
 }) {
