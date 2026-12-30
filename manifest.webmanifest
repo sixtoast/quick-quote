@@ -8,8 +8,8 @@
   "scope": "./",
   "display": "standalone",
   "orientation": "any",
-  "background_color": "#F5F3EE",
-  "theme_color": "#14261F",
+  "background_color": "#F7F8F5",
+  "theme_color": "#183E32",
   "icons": [
     {
       "src": "./icons/quick-quote.svg",
