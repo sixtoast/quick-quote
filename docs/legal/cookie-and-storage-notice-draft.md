@@ -2,6 +2,8 @@
 
 **Status:** Working draft — verify against production before publication.
 
+**Brand:** Digital Grove (unregistered trading / product brand; not a registered company).
+
 The project documentation currently describes a browser-based prototype that saves quotes in browser localStorage. localStorage is browser storage and is not itself a cookie. The production app may also use cookies, service-worker caches, IndexedDB, analytics or hosting technologies; these must be inventoried before this notice is published.
 
 ## Browser storage
@@ -19,5 +21,5 @@ Do not state that Quick Quote uses no cookies or tracking until production scrip
 ## Contact
 
 Questions: [PRIVACY EMAIL]  
-Responsible party: [FULL LEGAL NAME]  
+Responsible party: [CONFIRMED FULL LEGAL NAME(S) OF THE RESPONSIBLE PARTY]  
 Effective date: [DATE]
