@@ -6,6 +6,8 @@ on:
       - main
       - "refactor/**"
       - "design/**"
+      - "design/**"
+      - "feature/**"
   pull_request:
     branches:
       - main
