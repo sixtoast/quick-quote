@@ -16,7 +16,7 @@
 }
 
 * { box-sizing: border-box; }
-html { min-width: 320px; background: var(--paper); scroll-behaviour: smooth; }
+html { min-width: 320px; background: var(--paper); scroll-behavior: smooth; }
 body {
   margin: 0;
   background: var(--paper);
@@ -424,5 +424,5 @@ nav button[aria-current=true] span { opacity: 1; }
   #items .qty { justify-self: start; }
 }
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { scroll-behaviour: auto !important; animation: none !important; transition: none !important; }
+  *, *::before, *::after { scroll-behavior: auto !important; animation: none !important; transition: none !important; }
 }
