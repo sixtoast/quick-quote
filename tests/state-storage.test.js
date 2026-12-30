@@ -91,3 +91,32 @@ test("preserves browser data with malformed nested business collections", () => 
   assert.deepEqual(state.persist(), { saved: false, reason: "invalid-existing-data" });
   assert.equal(storage.values.get(LEGACY_STORAGE_KEY), original);
 });
+
+
+test("allows an explicitly confirmed valid backup restore to recover from malformed stored data", () => {
+  const original = "{broken existing business data";
+  const storage = memoryStorage({ [LEGACY_STORAGE_KEY]: original });
+  const state = createAppState(storage);
+  state.business.biz = "Recovered business";
+
+  assert.deepEqual(state.persist(), { saved: false, reason: "invalid-existing-data" });
+  assert.equal(storage.values.get(LEGACY_STORAGE_KEY), original);
+
+  assert.deepEqual(state.persist({ recoverInvalidData: true }), { saved: true });
+  assert.equal(JSON.parse(storage.values.get(LEGACY_STORAGE_KEY)).biz, "Recovered business");
+
+  state.business.biz = "Updated business";
+  assert.deepEqual(state.persist(), { saved: true });
+  assert.equal(JSON.parse(storage.values.get(LEGACY_STORAGE_KEY)).biz, "Updated business");
+});
+
+test("does not unlock malformed-data recovery when the replacement write fails", () => {
+  const original = "{broken existing business data";
+  const storage = {
+    getItem: () => original,
+    setItem: () => { const error = new Error("full"); error.name = "QuotaExceededError"; throw error; }
+  };
+  const state = createAppState(storage);
+  assert.deepEqual(state.persist({ recoverInvalidData: true }), { saved: false, reason: "quota" });
+  assert.deepEqual(state.persist(), { saved: false, reason: "invalid-existing-data" });
+});
