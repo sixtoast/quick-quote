@@ -14,7 +14,7 @@
 - [x] Extract quote formatting, WhatsApp URL and clipboard services.
 - [x] Extract the PDF writer behind a tested service boundary.
 - [x] Extract reusable UI renderers for business setup, quote items, quote preview and saved quote cards, plus a navigation controller.
-- [ ] Add the module-based application entry point and reconnect the screens.
+- [x] Add `index.html` and a module-based application entry point connecting the extracted modules.
 - [ ] Confirm the refactored app behaves like the baseline.
 
 ## Phase 2: Reliability and data integrity
