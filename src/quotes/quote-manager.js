@@ -51,7 +51,12 @@ export function createQuoteSnapshot({ business = {}, draft = {}, calculation, no
     date: created.toLocaleDateString("en-GB"),
     business: {
       name: String(business.biz || "My Business"),
-      contact: String(business.contact || "").trim()
+      contact: String(business.contact || "").trim(),
+      address: String(business.address || "").trim(),
+      phone: String(business.phone || "").trim(),
+      email: String(business.email || "").trim(),
+      vatNumber: String(business.vatNumber || "").trim(),
+      bankDetails: { ...(business.bankDetails || {}) }
     },
     customer: { name: String(draft.client || "Client") },
     createdAt: created.toISOString(),
