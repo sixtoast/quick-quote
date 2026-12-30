@@ -50,6 +50,7 @@ export function renderBusinessEditor({
       const label = createElement(document, "label", labelText);
       const input = createElement(document, "input");
       input.type = type;
+      input.autocomplete = "off";
       input.value = String(item[key] ?? "");
       if (type === "number") {
         input.min = "0";
