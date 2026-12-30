@@ -52,7 +52,8 @@ try {
     await page.locator("#biz").waitFor();
     assert.equal(await page.locator("#biz").inputValue(), business.biz);
     await page.getByRole("button", { name: /Overview/ }).click();
-    await page.locator("#quotes").getByText("QQ-TEST-001").waitFor();
+    await page.getByRole("button", { name: /Quotes/ }).click();
+    await page.locator("#quotesList").getByText("QQ-TEST-001").waitFor();
     await page.close(); await context.close();
   });
 
@@ -105,7 +106,7 @@ try {
     await context.addInitScript(data => localStorage.setItem("quote2", JSON.stringify(data)), business);
     const page = await context.newPage();
     await page.goto("http://127.0.0.1:4173/app.html");
-    await page.getByRole("button", { name: /Overview/ }).click();
+    await page.getByRole("button", { name: /Settings/ }).click();
     page.once("dialog", dialog => dialog.accept());
     await page.locator("#restoreBackup").setInputFiles({ name: "valid-backup.json", mimeType: "application/json", buffer: Buffer.from(JSON.stringify(backup)) });
     await page.getByText("Backup restored successfully.").waitFor();
@@ -118,7 +119,7 @@ try {
     await context.addInitScript(data => localStorage.setItem("quote2", JSON.stringify(data)), business);
     const page = await context.newPage();
     await page.goto("http://127.0.0.1:4173/app.html");
-    await page.getByRole("button", { name: /Overview/ }).click();
+    await page.getByRole("button", { name: /Settings/ }).click();
     await page.locator("#restoreBackup").setInputFiles({ name: "invalid.json", mimeType: "application/json", buffer: Buffer.from("{bad json") });
     await page.getByText("That file is not valid JSON.").waitFor();
     assert.equal(await page.evaluate(() => JSON.parse(localStorage.getItem("quote2")).biz), business.biz);
@@ -130,7 +131,7 @@ try {
     await context.addInitScript(data => localStorage.setItem("quote2", JSON.stringify(data)), business);
     const page = await context.newPage();
     await page.goto("http://127.0.0.1:4173/app.html");
-    await page.getByRole("button", { name: /Overview/ }).click();
+    await page.getByRole("button", { name: /Settings/ }).click();
     await page.locator("#restoreBackup").setInputFiles({ name: "oversized.json", mimeType: "application/json", buffer: Buffer.alloc(10 * 1024 * 1024 + 1, 32) });
     await page.getByText("Backup files must be 10 MB or smaller.").waitFor();
     assert.equal(await page.evaluate(() => JSON.parse(localStorage.getItem("quote2")).biz), business.biz);
@@ -149,6 +150,7 @@ try {
     }, business);
     const page = await context.newPage();
     await page.goto("http://127.0.0.1:4173/app.html");
+    await page.getByRole("button", { name: /Settings/ }).click();
     await page.locator("#biz").fill("Unsaved Change");
     await page.getByText(/browser storage is full/).waitFor();
     assert.equal(await page.evaluate(() => JSON.parse(localStorage.getItem("quote2")).biz), business.biz);
@@ -160,6 +162,7 @@ try {
     await context.addInitScript(() => localStorage.setItem("quote2", "{broken"));
     const page = await context.newPage();
     await page.goto("http://127.0.0.1:4173/app.html");
+    await page.getByRole("button", { name: /Settings/ }).click();
     await page.locator("#biz").fill("Do not overwrite");
     await page.getByText(/Existing business data could not be read/).waitFor();
     assert.equal(await page.evaluate(() => localStorage.getItem("quote2")), "{broken");
@@ -171,6 +174,7 @@ try {
     await context.addInitScript(() => Object.defineProperty(window, "localStorage", { configurable: true, get() { throw new DOMException("Blocked", "SecurityError"); } }));
     const page = await context.newPage();
     await page.goto("http://127.0.0.1:4173/app.html");
+    await page.getByRole("button", { name: /Settings/ }).click();
     await page.locator("#biz").fill("Not persisted");
     await page.getByText(/browser storage is unavailable/).waitFor();
     await page.close(); await context.close();
