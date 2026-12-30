@@ -18,7 +18,7 @@ const calculation = {
 
 test("creates a versioned quote snapshot with reproducible line and pricing inputs", () => {
   const quote = createQuoteSnapshot({
-    business: { biz: "Bakes by Sam", contact: "hello@example.com" },
+    business: { biz: "Bakes by Sam", contact: "hello@example.com", address: "Tsakane, Gauteng", phone: "+27 11 555 0100", email: "hello@example.co.za", vatNumber: "4123456789", bankDetails: { bankName: "Example Bank", accountNumber: "1234567890" } },
     draft: { client: "Ava", dep: 50, mark: 1.2 },
     calculation,
     now: new Date("2026-12-30T10:00:00.000Z"),
@@ -33,6 +33,11 @@ test("creates a versioned quote snapshot with reproducible line and pricing inpu
   assert.equal(quote.status, "Sent");
   assert.equal(quote.business.name, "Bakes by Sam");
   assert.equal(quote.business.contact, "hello@example.com");
+  assert.equal(quote.business.address, "Tsakane, Gauteng");
+  assert.equal(quote.business.phone, "+27 11 555 0100");
+  assert.equal(quote.business.email, "hello@example.co.za");
+  assert.equal(quote.business.vatNumber, "4123456789");
+  assert.deepEqual(quote.business.bankDetails, { bankName: "Example Bank", accountNumber: "1234567890" });
   assert.deepEqual(quote.customer, { name: "Ava" });
   assert.equal(quote.createdAt, "2026-12-30T10:00:00.000Z");
   assert.equal(quote.validUntil, "2027-01-06T10:00:00.000Z");
