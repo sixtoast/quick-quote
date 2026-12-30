@@ -1,6 +1,6 @@
 import { setHidden } from "./dom.js";
 
-export const APP_SCREENS = Object.freeze(["setup", "build", "send", "list"]);
+export const APP_SCREENS = Object.freeze(["setup", "build", "send", "list", "customers"]);
 
 export function createNavigationController({
   document,
