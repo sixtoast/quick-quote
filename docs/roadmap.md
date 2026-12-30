@@ -7,7 +7,7 @@
 - [ ] Record a baseline manual test checklist.
 
 ## Phase 1: Safe structural refactor
-- [ ] Extract CSS into maintainable files without changing the visual design.
+- [x] Split the original CSS into reset, base and theme layers while preserving its cascade order.
 - [x] Extract business templates and presentation metadata.
 - [x] Extract pure pricing calculations from DOM code.
 - [x] Extract business/quote state and browser storage boundaries.
