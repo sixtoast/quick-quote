@@ -1,4 +1,4 @@
-const CACHE_NAME = "quick-quote-shell-v2";
+const CACHE_NAME = "quick-quote-shell-v3";
 const APP_SHELL = [
   "./",
   "./index.html",
@@ -12,6 +12,7 @@ const APP_SHELL = [
   "./src/quotes/quote-format.js",
   "./src/quotes/quote-manager.js",
   "./src/customers/customer-manager.js",
+  "./src/payments/payment-manager.js",
   "./src/services/whatsapp.js",
   "./src/services/clipboard.js",
   "./src/services/pdf.js",
