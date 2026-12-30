@@ -389,4 +389,26 @@ $("today").textContent = new Date().toLocaleDateString("en-GB", {
 });
 show(business.ready ? "build" : "setup");
 
+function updateConnectionStatus() {
+  const status = $("connectionStatus");
+  const online = globalThis.navigator?.onLine !== false;
+  status.textContent = online ? "Online" : "Offline · saved on this device";
+  status.dataset.state = online ? "online" : "offline";
+}
+
+if (globalThis.window && "serviceWorker" in globalThis.navigator &&
+    globalThis.location?.protocol !== "file:") {
+  globalThis.window.addEventListener("load", () => {
+    globalThis.navigator.serviceWorker.register("./sw.js")
+      .catch(error => console.warn("Quick Quote offline support could not be enabled:", error));
+  }, { once: true });
+}
+
+if (globalThis.window) {
+  updateConnectionStatus();
+  globalThis.window.addEventListener("online", updateConnectionStatus);
+  globalThis.window.addEventListener("offline", updateConnectionStatus);
+}
+
+
 export { business, draft, calculate, currentQuoteDetails, renderSavedQuotes, show };
