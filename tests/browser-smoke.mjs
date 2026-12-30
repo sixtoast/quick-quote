@@ -64,9 +64,13 @@ try {
     const nav = page.getByRole("navigation", { name: "Workspace navigation" });
     await nav.waitFor();
     assert.equal(await nav.isVisible(), true);
-    const catalogueButton = nav.getByRole("button", { name: /Catalogue/ });
-    await catalogueButton.focus();
+    await page.keyboard.press("Tab");
+    await page.keyboard.press("Tab");
+    const overviewButton = nav.getByRole("button", { name: /Overview/ });
+    assert.equal(await overviewButton.evaluate(element => element.matches(":focus-visible")), true);
+    await page.keyboard.press("Tab");
     await page.keyboard.press("Enter");
+    const catalogueButton = nav.getByRole("button", { name: /Catalogue/ });
     assert.equal(await page.locator("#setup").isVisible(), true);
     assert.equal(await nav.getByRole("button", { name: /Catalogue/ }).getAttribute("aria-current"), "true");
     await page.setViewportSize({ width: 768, height: 1024 });
