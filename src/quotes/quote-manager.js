@@ -123,6 +123,8 @@ export function restoreQuoteDraft(snapshot) {
     disc: String(Number(snapshot.pricing.discount) || ""),
     dep: Number(snapshot.pricing.depositPercent) || 0,
     mark: markup,
+    vatEnabled: Number(snapshot.pricing.vatRate) > 0,
+    vatRate: Number(snapshot.pricing.vatRate) > 0 ? Number(snapshot.pricing.vatRate) : 15,
     custom: snapshot.items.map(item => ({
       n: String(item.name || "Item"),
       p: (Number(item.unitPrice) || 0) / markup,
