@@ -5,9 +5,11 @@ on:
     branches:
       - main
       - "refactor/**"
+      - "design/**"
   pull_request:
     branches:
       - main
+      - "refactor/**"
 
 permissions:
   contents: read
