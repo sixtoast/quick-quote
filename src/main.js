@@ -72,7 +72,9 @@ const persist = () => {
       warning.dataset.state = "error";
       warning.textContent = result.reason === "quota"
         ? "Changes are not saved: this device's browser storage is full. Export a backup before clearing any data."
-        : "Changes are not saved: browser storage is unavailable. Check browser privacy settings and export a backup if possible.";
+        : result.reason === "invalid-existing-data"
+          ? "Existing business data could not be read. It has been left untouched to prevent accidental data loss. Do not clear this site's browser data."
+          : "Changes are not saved: browser storage is unavailable. Check browser privacy settings and export a backup if possible.";
     }
   }
   return result;
