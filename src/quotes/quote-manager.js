@@ -103,3 +103,46 @@ export function summariseQuotes(quotes = []) {
     winRatePercent: safeQuotes.length ? Math.round(won.length / safeQuotes.length * 100) : 0
   };
 }
+
+
+/** Rebuild an editable draft from a versioned quote snapshot. */
+export function restoreQuoteDraft(snapshot) {
+  if (!snapshot || snapshot.schemaVersion !== QUOTE_SNAPSHOT_VERSION ||
+      !Array.isArray(snapshot.items) || !snapshot.pricing) {
+    throw new TypeError("This saved quote does not contain editable snapshot data");
+  }
+  const markup = Number(snapshot.pricing.markupMultiplier) > 0
+    ? Number(snapshot.pricing.markupMultiplier) : 1;
+  return {
+    client: String(snapshot.customer?.name || snapshot.client || ""),
+    qty: snapshot.items.map(item => Number(item.quantity) || 0),
+    extra: String(Number(snapshot.pricing.extras) || ""),
+    disc: String(Number(snapshot.pricing.discount) || ""),
+    dep: Number(snapshot.pricing.depositPercent) || 0,
+    mark: markup,
+    custom: snapshot.items.map(item => ({
+      n: String(item.name || "Item"),
+      p: (Number(item.unitPrice) || 0) / markup,
+      c: Number(item.unitCost) || 0
+    }))
+  };
+}
+
+/** Replace a saved snapshot by stable ID; never append a duplicate. */
+export function replaceQuoteSnapshot(quotes, id, updatedSnapshot) {
+  if (!Array.isArray(quotes) || !id || !updatedSnapshot || updatedSnapshot.id !== id) return false;
+  const index = quotes.findIndex(quote => quote?.id === id);
+  if (index < 0) return false;
+  const existing = quotes[index];
+  quotes[index] = {
+    ...updatedSnapshot,
+    id: existing.id,
+    reference: existing.reference,
+    status: existing.status,
+    createdAt: existing.createdAt,
+    date: existing.date,
+    validUntil: existing.validUntil,
+    updatedAt: updatedSnapshot.updatedAt || new Date().toISOString()
+  };
+  return true;
+}
