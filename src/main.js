@@ -130,7 +130,7 @@ function updateTotals() {
   $("apply").hidden = !(result.lines.length && result.itemCost > 0);
   $("goalmsg").textContent = !result.lines.length || !result.itemCost
     ? "Add items with a cost first."
-    : "Charge about " + formatRand(Math.ceil(result.itemCost / (1 - goal) + result.extras)) + " in total.";
+    : "Charge about " + formatRand(Math.round(Math.ceil(result.itemCost / (1 - goal) + result.extras) * (1 + result.vatRate / 100) * 100) / 100) + " in total, including VAT if enabled.";
 
   const budget = toNonNegativeNumber($("budget").value);
   const assessment = assessBudget({
