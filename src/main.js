@@ -268,7 +268,7 @@ $("apply").addEventListener("click", () => {
 });
 $("usebud").addEventListener("click", () => {
   const result = calculate();
-  draft.disc = Math.max(0, result.subtotal + result.extras - toNonNegativeNumber($("budget").value));
+  draft.disc = Math.max(0, Math.round((result.subtotal + result.extras - toNonNegativeNumber($("budget").value)) * 100) / 100);
   $("disc").value = String(draft.disc);
   updateTotals();
 });
