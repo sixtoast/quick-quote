@@ -197,6 +197,8 @@ function renderSavedQuotes() {
       try {
         const restored = restoreQuoteDraft(quote);
         Object.assign(draft, restored);
+        business.vatEnabled = restored.vatEnabled;
+        business.vatRate = restored.vatRate;
         // The live builder prepends the current catalogue before custom items.
         draft.qty = Array(catalogue().length).fill(0).concat(restored.qty);
         activeEditingQuoteId = quote.id;
