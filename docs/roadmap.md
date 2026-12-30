@@ -25,7 +25,9 @@
 - [ ] Add explicit schema versioning and migrations.
 
 ## Phase 3: Better small-business workflows
-- [ ] Customer records and quote history.
+- [x] Customer records with contact details, search, editing and deletion.
+- [x] Link saved quotes to customer records and show per-customer quote totals and paid totals.
+- [ ] Customer follow-up reminders and overdue payment workflow.
 - [ ] Quote expiry and additional statuses.
 - [x] Add business contact/address/VAT-number profile and optional EFT details to quote outputs.
 - [ ] Business logo and custom terms.
