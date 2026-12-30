@@ -605,16 +605,16 @@ $("downloadBackup").addEventListener("click", () => {
   downloadTextFile(JSON.stringify(backup, null, 2), "quick-quote-backup-" + new Date().toISOString().slice(0, 10) + ".json", "application/json");
   $("backupMessage").textContent = "Full backup downloaded. Store it somewhere safe.";
 });
-const exportCSV = (id, makeCSV, filename, records) => {
+const exportCSV = (id, makeCSV, filename, getRecords) => {
   $(id).addEventListener("click", () => {
-    downloadTextFile(makeCSV(records), filename, "text/csv;charset=utf-8");
+    downloadTextFile(makeCSV(getRecords()), filename, "text/csv;charset=utf-8");
     $("backupMessage").textContent = filename + " downloaded.";
   });
 };
-exportCSV("exportQuotes", quotesToCSV, "quick-quote-quotes.csv", business.quotes);
-exportCSV("exportCustomers", customersToCSV, "quick-quote-customers.csv", business.customers);
-exportCSV("exportPayments", paymentsToCSV, "quick-quote-payments.csv", business.quotes);
-exportCSV("exportExpenses", expensesToCSV, "quick-quote-expenses.csv", business.expenses);
+exportCSV("exportQuotes", quotesToCSV, "quick-quote-quotes.csv", () => business.quotes);
+exportCSV("exportCustomers", customersToCSV, "quick-quote-customers.csv", () => business.customers);
+exportCSV("exportPayments", paymentsToCSV, "quick-quote-payments.csv", () => business.quotes);
+exportCSV("exportExpenses", expensesToCSV, "quick-quote-expenses.csv", () => business.expenses);
 $("restoreBackup").addEventListener("change", async event => {
   const file = event.target.files?.[0];
   if (!file) return;
