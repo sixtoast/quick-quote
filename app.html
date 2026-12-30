@@ -44,10 +44,16 @@
         <button type="button" data-go="setup"><span class="nav-icon" aria-hidden="true">◇</span><span class="nav-copy"><b>Catalogue</b><small>Products and pricing</small></span></button>
         <button type="button" data-go="build"><span class="nav-icon" aria-hidden="true">▤</span><span class="nav-copy"><b>New quote</b><small>Create and share</small></span></button>
         <button type="button" data-go="customers"><span class="nav-icon" aria-hidden="true">♙</span><span class="nav-copy"><b>Customers</b><small>Contacts and history</small></span></button>
+        <button type="button" data-go="quotes"><span class="nav-icon" aria-hidden="true">↗</span><span class="nav-copy"><b>Quotes</b><small>Saved work</small></span></button>
+        <button type="button" data-go="payments"><span class="nav-icon" aria-hidden="true">R</span><span class="nav-copy"><b>Payments</b><small>Money received</small></span></button>
+        <button type="button" data-go="expenses"><span class="nav-icon" aria-hidden="true">−</span><span class="nav-copy"><b>Expenses</b><small>Money spent</small></span></button>
+        <button type="button" data-go="reports"><span class="nav-icon" aria-hidden="true">▥</span><span class="nav-copy"><b>Reports</b><small>Monthly summary</small></span></button>
+        <button type="button" data-go="settings"><span class="nav-icon" aria-hidden="true">⚙</span><span class="nav-copy"><b>Settings</b><small>Business and backup</small></span></button>
         <div class="nav-footer"><span class="local-status-dot" aria-hidden="true"></span><span><b>Saved on this device</b><small>Cloud sync not connected</small></span></div>
       </nav>
       <div class="workspace">
       <main>
+        <div class="page-context" aria-live="polite"><p id="breadcrumb">WORKSPACE / OVERVIEW</p><h2 id="pageTitle">Overview</h2></div>
         <section id="setup" class="workspace-panel">
           <div class="section-heading">
             <div>
@@ -58,53 +64,7 @@
             <span class="step-count">01 <i>—</i> 03</span>
           </div>
           <div class="step-track" role="progressbar" aria-label="Quote progress" aria-valuemin="1" aria-valuemax="3" aria-valuenow="1"><span class="active"></span><span></span><span></span></div>
-          <div class="form-block">
-            <h3>What kind of business do you run?</h3>
-            <div class="chips" id="types"></div>
-            <div class="field-grid">
-              <div class="field">
-                <label for="biz">Business name</label>
-                <input id="biz" autocomplete="organization" placeholder="e.g. Thando's Cakes">
-              </div>
-              <div class="field">
-                <label for="contact">Phone or email <span>(optional)</span></label>
-                <input id="contact" autocomplete="email" placeholder="Details shown on your quote">
-              </div>
-            </div>
-            <div class="field-grid">
-              <div class="field">
-                <label for="vatEnabled"><input id="vatEnabled" type="checkbox"> Apply VAT to quotes</label>
-              </div>
-              <div class="field">
-                <label for="vatRate">VAT rate (%)</label>
-                <input id="vatRate" type="number" min="0" max="100" step="0.1" inputmode="decimal" value="15">
-              </div>
-            </div>
-            <p class="supporting-copy">Optional setting. Confirm your VAT registration, applicable rate and treatment with SARS or your tax practitioner before issuing VAT invoices.</p>
-            <details class="card">
-              <summary>Business details and EFT payment information</summary>
-              <p class="supporting-copy">These details can appear on customer quotes. They are stored in this browser on this device, so only enter banking information on a trusted device.</p>
-              <div class="field"><label for="bizAddress">Business address</label><input id="bizAddress" autocomplete="street-address" placeholder="Street, suburb, town, postal code"></div>
-              <div class="field-grid">
-                <div class="field"><label for="bizPhone">Business phone</label><input id="bizPhone" type="tel" autocomplete="tel" placeholder="+27 ..."></div>
-                <div class="field"><label for="bizEmail">Business email</label><input id="bizEmail" type="email" autocomplete="email" placeholder="you@example.co.za"></div>
-              </div>
-              <div class="field"><label for="vatNumber">VAT registration number (optional)</label><input id="vatNumber" autocomplete="off" placeholder="Enter only if registered"></div>
-              <h4>Bank transfer details</h4>
-              <div class="field-grid">
-                <div class="field"><label for="bankName">Bank</label><input id="bankName" placeholder="Bank name"></div>
-                <div class="field"><label for="accountName">Account holder</label><input id="accountName" placeholder="Account name"></div>
-              </div>
-              <div class="field-grid">
-                <div class="field"><label for="accountNumber">Account number</label><input id="accountNumber" inputmode="numeric" autocomplete="off" placeholder="Account number"></div>
-                <div class="field"><label for="branchCode">Branch code</label><input id="branchCode" inputmode="numeric" autocomplete="off" placeholder="Branch code"></div>
-              </div>
-              <div class="field-grid">
-                <div class="field"><label for="accountType">Account type</label><input id="accountType" placeholder="Current / savings"></div>
-                <div class="field"><label for="paymentReference">Payment reference instructions</label><input id="paymentReference" placeholder="e.g. Use your name"></div>
-              </div>
-            </details>
-          </div>
+          
           <div class="form-block price-block">
             <div class="block-heading">
               <div><p class="eyebrow">YOUR CATALOGUE</p><h3>Set your prices.</h3></div>
@@ -216,8 +176,23 @@
           <div class="section-heading"><div><p class="eyebrow">YOUR BUSINESS OVERVIEW</p><h2>Keep work moving.</h2><p class="section-lede">A simple record of the quotes you've created and how they're progressing.</p></div><span class="step-count">OVERVIEW</span></div>
           <div class="stats" id="stats"></div>
           <div class="hero" id="hero"></div>
-          <div class="block-heading"><div><p class="eyebrow">QUOTE HISTORY</p><h3>Your saved quotes.</h3></div></div>
+          
+          
+          
+        </section>
+
+        <section id="quotes" class="workspace-panel" hidden>
+          <div class="section-heading"><div><p class="eyebrow">WORK HISTORY</p><h2>Your quotes.</h2><p class="section-lede">Review, update and follow up on quotes you've created.</p></div></div>
           <div id="quotes"></div>
+          <button class="main" id="again" type="button">＋ Create another quote</button>
+        </section>
+        <section id="payments" class="workspace-panel" hidden>
+          <div class="section-heading"><div><p class="eyebrow">MONEY RECEIVED</p><h2>Payments.</h2><p class="section-lede">Track recorded customer payments and balances still due.</p></div></div>
+          <div class="stats" id="paymentStats"></div><div id="paymentList"></div>
+          <p class="supporting-copy">To record or update a payment, open the related quote in Quotes and use its payment controls.</p>
+        </section>
+        <section id="expenses" class="workspace-panel" hidden>
+          <div class="section-heading"><div><p class="eyebrow">BUSINESS SPENDING</p><h2>Expenses.</h2><p class="section-lede">Keep a simple record of money spent by your business.</p></div></div>
           <div class="finance-section">
             <div class="block-heading"><div><p class="eyebrow">BUSINESS FINANCES</p><h3>Track your expenses.</h3></div></div>
             <p class="supporting-copy">Record business spending and compare it with payments actually received.</p>
@@ -241,7 +216,64 @@
               <p class="supporting-copy">Cash difference is payments recorded in this month minus expenses dated in this month. It is not accounting profit, tax advice or a complete profit-and-loss statement. Outstanding quote balances are shown separately.</p>
             </div>
           </div>
-          <div class="finance-section">
+        </section>
+        <section id="reports" class="workspace-panel" hidden>
+          <div class="section-heading"><div><p class="eyebrow">BUSINESS PERFORMANCE</p><h2>Reports.</h2><p class="section-lede">Review recorded payments and expenses for a selected month.</p></div></div>
+          <div class="monthly-report"><div class="block-heading"><div><p class="eyebrow">MONTHLY SUMMARY</p><h3>Cash in versus cash out.</h3></div></div>
+            <div class="field"><label for="reportMonth">Report month</label><input id="reportMonth" type="month"></div>
+            <div class="stats" id="financeStats"></div><div id="expenseBreakdown" class="supporting-copy"></div>
+            <p class="supporting-copy">Cash difference is payments recorded in this month minus expenses dated in this month. It is not accounting profit, tax advice or a complete profit-and-loss statement. Outstanding quote balances are shown separately.</p>
+          </div>
+        </section>
+        <section id="settings" class="workspace-panel" hidden>
+          <div class="section-heading"><div><p class="eyebrow">WORKSPACE PREFERENCES</p><h2>Settings.</h2><p class="section-lede">Manage business details and protect a copy of your records.</p></div></div>
+          <div class="form-block">
+            <h3>What kind of business do you run?</h3>
+            <div class="chips" id="types"></div>
+            <div class="field-grid">
+              <div class="field">
+                <label for="biz">Business name</label>
+                <input id="biz" autocomplete="organization" placeholder="e.g. Thando's Cakes">
+              </div>
+              <div class="field">
+                <label for="contact">Phone or email <span>(optional)</span></label>
+                <input id="contact" autocomplete="email" placeholder="Details shown on your quote">
+              </div>
+            </div>
+            <div class="field-grid">
+              <div class="field">
+                <label for="vatEnabled"><input id="vatEnabled" type="checkbox"> Apply VAT to quotes</label>
+              </div>
+              <div class="field">
+                <label for="vatRate">VAT rate (%)</label>
+                <input id="vatRate" type="number" min="0" max="100" step="0.1" inputmode="decimal" value="15">
+              </div>
+            </div>
+            <p class="supporting-copy">Optional setting. Confirm your VAT registration, applicable rate and treatment with SARS or your tax practitioner before issuing VAT invoices.</p>
+            <details class="card">
+              <summary>Business details and EFT payment information</summary>
+              <p class="supporting-copy">These details can appear on customer quotes. They are stored in this browser on this device, so only enter banking information on a trusted device.</p>
+              <div class="field"><label for="bizAddress">Business address</label><input id="bizAddress" autocomplete="street-address" placeholder="Street, suburb, town, postal code"></div>
+              <div class="field-grid">
+                <div class="field"><label for="bizPhone">Business phone</label><input id="bizPhone" type="tel" autocomplete="tel" placeholder="+27 ..."></div>
+                <div class="field"><label for="bizEmail">Business email</label><input id="bizEmail" type="email" autocomplete="email" placeholder="you@example.co.za"></div>
+              </div>
+              <div class="field"><label for="vatNumber">VAT registration number (optional)</label><input id="vatNumber" autocomplete="off" placeholder="Enter only if registered"></div>
+              <h4>Bank transfer details</h4>
+              <div class="field-grid">
+                <div class="field"><label for="bankName">Bank</label><input id="bankName" placeholder="Bank name"></div>
+                <div class="field"><label for="accountName">Account holder</label><input id="accountName" placeholder="Account name"></div>
+              </div>
+              <div class="field-grid">
+                <div class="field"><label for="accountNumber">Account number</label><input id="accountNumber" inputmode="numeric" autocomplete="off" placeholder="Account number"></div>
+                <div class="field"><label for="branchCode">Branch code</label><input id="branchCode" inputmode="numeric" autocomplete="off" placeholder="Branch code"></div>
+              </div>
+              <div class="field-grid">
+                <div class="field"><label for="accountType">Account type</label><input id="accountType" placeholder="Current / savings"></div>
+                <div class="field"><label for="paymentReference">Payment reference instructions</label><input id="paymentReference" placeholder="e.g. Use your name"></div>
+              </div>
+            </details>
+          </div><div class="finance-section">
             <div class="block-heading"><div><p class="eyebrow">BACKUP & EXPORT</p><h3>Keep a copy of your records.</h3></div></div>
             <p class="supporting-copy">Download a full JSON backup or separate CSV spreadsheets. Backup files contain customer and business information, including EFT details.</p>
             <div class="export-actions">
@@ -254,7 +286,6 @@
             <div class="field"><label for="restoreBackup">Restore JSON backup (replaces current business data)</label><input id="restoreBackup" type="file" accept="application/json,.json"></div>
             <p id="backupMessage" role="status" aria-live="polite"></p>
           </div>
-          <button class="main" id="again" type="button">＋ Create another quote</button>
         </section>
       </main>
 
