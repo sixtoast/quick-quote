@@ -4,6 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#14261F">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icons/quick-quote.svg" type="image/svg+xml">
   <meta name="description" content="Create clear customer quotes, understand your gross profit and share professional quotes in seconds.">
   <title>Quick Quote | Quote with confidence</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -27,6 +29,7 @@
       <div class="header-context">
         <span class="date-label" id="today"></span>
         <span class="secure-note"><span aria-hidden="true"></span> Your prices stay on this device</span>
+        <span class="connection-status" id="connectionStatus" role="status" aria-live="polite"></span>
       </div>
       <span id="badge" aria-hidden="true"></span>
     </header>
