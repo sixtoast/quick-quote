@@ -1,10 +1,10 @@
 {
   "id": "./",
-  "name": "Quick Quote",
+  "name": "Quick Quote Business Workspace",
   "short_name": "Quick Quote",
   "description": "Create clear customer quotes and understand your gross profit.",
   "lang": "en-ZA",
-  "start_url": "./",
+  "start_url": "./app.html",
   "scope": "./",
   "display": "standalone",
   "orientation": "any",
