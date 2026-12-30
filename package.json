@@ -1,0 +1,14 @@
+{
+  "name": "quick-quote",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Small-business quoting and gross-profit estimation tool",
+  "scripts": {
+    "test": "node --test",
+    "test:watch": "node --test --watch"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
