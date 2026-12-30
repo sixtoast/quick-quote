@@ -111,3 +111,15 @@ automated Node tests do not replace these interaction and visual checks.
 - [ ] Export each CSV and confirm the file opens with the expected columns and records in a spreadsheet.
 - [ ] Confirm CSV text containing quotes, commas and spreadsheet formula prefixes is safely escaped.
 - [ ] Confirm backup files are stored securely because they may contain personal customer and EFT information.
+
+
+## Milestone 1 data-safety regression checks
+
+- [ ] Start with malformed existing `quote2` data and confirm the app warns that it was left untouched.
+- [ ] Confirm the app does not overwrite malformed existing data after editing a field.
+- [ ] Simulate `localStorage.setItem` throwing `QuotaExceededError` and confirm the visible warning explains that changes are not saved.
+- [ ] Simulate browser storage being unavailable and confirm the app does not claim changes were saved.
+- [ ] Restore a backup containing malformed nested quote, payment, customer, expense or catalogue records and confirm it is rejected before current data is changed.
+- [ ] Try a backup larger than 10 MB and confirm it is rejected before parsing.
+- [ ] Restore a valid backup and confirm all current data is replaced only after explicit confirmation and a successful local save.
+- [ ] Confirm failed restore leaves the previous in-memory and persisted business data unchanged.
