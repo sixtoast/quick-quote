@@ -33,6 +33,11 @@ business.ready = Boolean(business.ready);
 business.contact ??= "";
 business.vatEnabled ??= false;
 business.vatRate ??= 15;
+business.address ??= "";
+business.phone ??= "";
+business.email ??= "";
+business.vatNumber ??= "";
+business.bankDetails ??= {};
 business.quotes ??= [];
 if (!business.cats[business.type]) business.type = BUSINESS_TYPES[0];
 
@@ -54,6 +59,16 @@ function renderSetup() {
   $("contact").value = business.contact || "";
   $("vatEnabled").checked = Boolean(business.vatEnabled);
   $("vatRate").value = String(business.vatRate);
+  $("bizAddress").value = business.address;
+  $("bizPhone").value = business.phone;
+  $("bizEmail").value = business.email;
+  $("vatNumber").value = business.vatNumber;
+  $("bankName").value = business.bankDetails.bankName || "";
+  $("accountName").value = business.bankDetails.accountName || "";
+  $("accountNumber").value = business.bankDetails.accountNumber || "";
+  $("branchCode").value = business.bankDetails.branchCode || "";
+  $("accountType").value = business.bankDetails.accountType || "";
+  $("paymentReference").value = business.bankDetails.paymentReference || "";
   $("badge").textContent = business.type.slice(0, 1);
 
   renderBusinessTypes({
@@ -247,6 +262,25 @@ $("biz").addEventListener("input", event => {
 $("contact").addEventListener("input", event => {
   business.contact = event.target.value;
   persist();
+});
+[
+  ["bizAddress", "address"], ["bizPhone", "phone"], ["bizEmail", "email"],
+  ["vatNumber", "vatNumber"]
+].forEach(([id, key]) => {
+  $(id).addEventListener("input", event => {
+    business[key] = event.target.value.trim();
+    persist();
+  });
+});
+[
+  ["bankName", "bankName"], ["accountName", "accountName"],
+  ["accountNumber", "accountNumber"], ["branchCode", "branchCode"],
+  ["accountType", "accountType"], ["paymentReference", "paymentReference"]
+].forEach(([id, key]) => {
+  $(id).addEventListener("input", event => {
+    business.bankDetails[key] = event.target.value.trim();
+    persist();
+  });
 });
 $("client").addEventListener("input", event => { draft.client = event.target.value.trim(); });
 $("extra").addEventListener("input", event => { draft.extra = event.target.value; updateTotals(); });
