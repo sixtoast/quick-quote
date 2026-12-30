@@ -274,7 +274,7 @@ function renderSavedQuotes() {
       const customer = business.customers.find(record => record.id === quote.customer?.id);
       const phone = quote.customer?.phone || customer?.phone || "";
       if (!phone) return "";
-      const digits = String(phone).replace(/\\D/g, "");
+      const digits = String(phone).replace(/\D/g, "");
       const international = digits.startsWith("0") ? "27" + digits.slice(1) : digits;
       const message = "Hi " + quote.client + ", a friendly reminder that " +
         formatRand(summary.balance) + " remains outstanding on quote " +
