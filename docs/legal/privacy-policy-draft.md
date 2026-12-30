@@ -4,7 +4,7 @@
 **Proposed jurisdiction:** South Africa  
 **Effective date:** [INSERT DATE AFTER APPROVAL]  
 **Trading name:** Digital Grove (unregistered business name; not a registered company)  
-**Responsible party:** [FULL LEGAL NAMES OF BOTH FOUNDERS, TRADING AS DIGITAL GROVE]  
+**Responsible party:** [CONFIRM THE LEGAL PERSON(S) WHO DETERMINE THE PURPOSE AND MEANS OF EACH PROCESSING ACTIVITY; INSERT FULL LEGAL NAME(S) AND TRADING NAME DIGITAL GROVE]  
 **Contact:** [PRIVACY EMAIL] · [POSTAL / PHYSICAL ADDRESS]  
 **Information Officer:** [NAME AND CONTACT DETAILS]
 
@@ -12,7 +12,7 @@
 
 ## 1. Who we are
 
-Quick Quote is a quoting and gross-profit estimation tool intended to help small businesses prepare and manage quotations. Digital Grove is the working trading name used by two individual founders. It is not currently a registered company. The founders must insert their full legal names and confirm with a South African attorney how they should be identified as the responsible party for each processing activity. A trading name alone does not identify the natural persons legally responsible. The founders must also confirm whether they act as responsible party, operator for business customers, or both in different contexts.
+Quick Quote is a quoting and gross-profit estimation tool intended to help small businesses prepare and manage quotations. Digital Grove is the working trading name used by two individual founders. It is not currently a registered company. The founders must insert their full legal names and confirm with a South African attorney who is the responsible party for each processing activity. Digital Grove is a public-facing brand / trading name, not a claim that a company has been registered. The founders' intended 50/50 ownership arrangement does not, by itself, settle the legal structure or determine who is the responsible party. Confirm whether they act as responsible party, operator for business customers, or both in different contexts.
 
 ## 2. Information this version may process
 
@@ -81,7 +81,7 @@ Information Officer details and registration status: [VERIFY AND INSERT]
 
 ## Publication blockers
 
-- Insert both founders' full legal names and confirm the correct responsible-party description for an unregistered venture trading as Digital Grove; do not describe Digital Grove as a registered company.
+- Insert both founders' full legal names and confirm the legally correct responsible-party description for the unregistered venture trading as Digital Grove. Do not imply company registration, and do not assume that the 50/50 ownership split automatically determines POPIA responsibilities.
 - Confirm the business address and privacy contact details.
 - Verify the deployed code and hosting configuration; confirm local-only storage claim.
 - Inventory cookies, localStorage, IndexedDB, service-worker caches, logs, analytics and all providers.
