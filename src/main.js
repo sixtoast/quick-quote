@@ -189,10 +189,13 @@ function renderSavedQuotes() {
     businessName: business.biz,
     onEdit(index, quote) {
       try {
-        Object.assign(draft, restoreQuoteDraft(quote));
+        const restored = restoreQuoteDraft(quote);
+        Object.assign(draft, restored);
+        // The live builder prepends the current catalogue before custom items.
+        draft.qty = Array(catalogue().length).fill(0).concat(restored.qty);
         activeEditingQuoteId = quote.id;
         show("build");
-        setMessage("Editing " + (quote.reference || "saved quote") + ". Review the quote, then save your changes.");
+        $("profit").textContent = "Editing " + (quote.reference || "saved quote") + ". Review the details, then save your changes.";
       } catch {
         setMessage("This saved quote cannot be edited because its snapshot is incomplete.");
       }
