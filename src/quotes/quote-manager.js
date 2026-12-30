@@ -17,7 +17,7 @@ export function createSavedQuote({ client, total, date = new Date() }) {
 }
 
 /** Create a durable, versioned snapshot of the quote as it was sent. */
-export function createQuoteSnapshot({ business = {}, draft = {}, calculation, now = new Date(), id } = {}) {
+export function createQuoteSnapshot({ business = {}, draft = {}, customer = null, calculation, now = new Date(), id } = {}) {
   if (!calculation || !Array.isArray(calculation.lines)) {
     throw new TypeError("A valid quote calculation is required");
   }
@@ -58,7 +58,13 @@ export function createQuoteSnapshot({ business = {}, draft = {}, calculation, no
       vatNumber: String(business.vatNumber || "").trim(),
       bankDetails: { ...(business.bankDetails || {}) }
     },
-    customer: { name: String(draft.client || "Client") },
+    customer: {
+      ...(customer?.id ? { id: String(customer.id) } : draft.customerId ? { id: String(draft.customerId) } : {}),
+      name: String(customer?.name || draft.client || "Client"),
+      phone: String(customer?.phone || "").trim(),
+      email: String(customer?.email || "").trim(),
+      address: String(customer?.address || "").trim()
+    },
     createdAt: created.toISOString(),
     validUntil: validUntil.toISOString(),
     items,
@@ -123,6 +129,7 @@ export function restoreQuoteDraft(snapshot) {
     ? Number(snapshot.pricing.markupMultiplier) : 1;
   return {
     client: String(snapshot.customer?.name || snapshot.client || ""),
+    customerId: String(snapshot.customer?.id || ""),
     qty: snapshot.items.map(item => Number(item.quantity) || 0),
     extra: String(Number(snapshot.pricing.extras) || ""),
     disc: String(Number(snapshot.pricing.discount) || ""),
