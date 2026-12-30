@@ -14,7 +14,7 @@ function validateBusinessData(business) {
   for (const [category, items] of Object.entries(business.cats)) {
     if (typeof category !== "string" || !Array.isArray(items) ||
         items.some(item => !isRecord(item) ||
-          !isOptionalText(item.n ?? item.name) ||
+          typeof (item.n ?? item.name) !== "string" ||
           !isOptionalAmount(item.p ?? item.price) ||
           !isOptionalAmount(item.c ?? item.cost))) {
       throw new TypeError("The backup contains an invalid product or service catalogue.");
