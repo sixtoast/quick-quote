@@ -61,9 +61,9 @@ export function createQuoteSnapshot({ business = {}, draft = {}, customer = null
     customer: {
       ...(customer?.id ? { id: String(customer.id) } : draft.customerId ? { id: String(draft.customerId) } : {}),
       name: String(customer?.name || draft.client || "Client"),
-      phone: String(customer?.phone || "").trim(),
-      email: String(customer?.email || "").trim(),
-      address: String(customer?.address || "").trim()
+      ...(customer?.phone ? { phone: String(customer.phone).trim() } : {}),
+      ...(customer?.email ? { email: String(customer.email).trim() } : {}),
+      ...(customer?.address ? { address: String(customer.address).trim() } : {})
     },
     createdAt: created.toISOString(),
     validUntil: validUntil.toISOString(),
