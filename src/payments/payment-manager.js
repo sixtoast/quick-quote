@@ -1,7 +1,8 @@
 const roundMoney = value => Math.round((Number(value) + Number.EPSILON) * 100) / 100;
 
 export function getPaymentSummary(quote = {}) {
-  const total = Math.max(0, roundMoney(quote.total));
+  const rawTotal = Number(quote.total);
+  const total = Number.isFinite(rawTotal) ? Math.max(0, roundMoney(rawTotal)) : 0;
   const payments = Array.isArray(quote.payments) ? quote.payments : [];
   const recorded = roundMoney(payments.reduce((sum, payment) => {
     const amount = Number(payment?.amount);
@@ -44,8 +45,9 @@ export function setQuotePaymentDueDate(quote, dueDate) {
     throw new TypeError("Payment due date must use YYYY-MM-DD format");
   }
   if (value) {
-    const parsed = new Date(value + "T00:00:00");
-    if (Number.isNaN(parsed.getTime()) || parsed.toISOString().slice(0, 10) !== value) {
+    const [year, month, day] = value.split("-").map(Number);
+    const parsed = new Date(year, month - 1, day);
+    if (parsed.getFullYear() !== year || parsed.getMonth() !== month - 1 || parsed.getDate() !== day) {
       throw new TypeError("Payment due date must be a real calendar date");
     }
   }
