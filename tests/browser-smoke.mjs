@@ -49,7 +49,7 @@ try {
     await context.addInitScript(data => localStorage.setItem("quote2", JSON.stringify(data)), business);
     const page = await context.newPage();
     await page.goto("http://127.0.0.1:4173/app.html");
-    await page.getByLabel("Business name").waitFor();
+    await page.locator("#biz").waitFor();
     assert.equal(await page.locator("#biz").inputValue(), business.biz);
     await page.getByRole("button", { name: /Saved/ }).click();
     await page.locator("#quotes").getByText("QQ-TEST-001").waitFor();
