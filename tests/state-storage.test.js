@@ -60,3 +60,21 @@ test("reports storage write failures without throwing", () => {
   };
   assert.deepEqual(saveBusinessState({}, storage), { saved: false, reason: "quota" });
 });
+
+
+test("does not overwrite malformed existing browser data", () => {
+  const original = "{broken existing business data";
+  const storage = memoryStorage({ [LEGACY_STORAGE_KEY]: original });
+  const state = createAppState(storage);
+  state.business.biz = "A new business";
+  assert.deepEqual(state.persist(), { saved: false, reason: "invalid-existing-data" });
+  assert.equal(storage.values.get(LEGACY_STORAGE_KEY), original);
+});
+
+test("does not overwrite structurally incompatible existing browser data", () => {
+  const original = JSON.stringify({ biz: "Old data", cats: [] });
+  const storage = memoryStorage({ [LEGACY_STORAGE_KEY]: original });
+  const state = createAppState(storage);
+  assert.deepEqual(state.persist(), { saved: false, reason: "invalid-existing-data" });
+  assert.equal(storage.values.get(LEGACY_STORAGE_KEY), original);
+});
