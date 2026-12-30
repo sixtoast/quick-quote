@@ -107,6 +107,40 @@ try {
     await context.close();
   });
 
+  await check("quote, customer, PDF, WhatsApp, payment and expense workflows remain connected", async () => {
+    const context = await browser.newContext({ acceptDownloads: true });
+    await context.addInitScript(data => localStorage.setItem("quote2", JSON.stringify(data)), business);
+    const page = await context.newPage();
+    await page.goto("http://127.0.0.1:4173/app.html");
+    const nav = page.getByRole("navigation", { name: "Workspace navigation" });
+    await nav.getByRole("button", { name: /New quote/ }).click();
+    await page.locator("#client").fill("Workflow Customer");
+    await page.getByRole("button", { name: "One more" }).first().click();
+    await page.locator("#toSend").click();
+    await page.locator("#preview").getByText("Workflow Customer").waitFor();
+    assert.match(await page.locator("#wa").getAttribute("href"), /^https:\/\/wa\.me\//);
+    const downloadPromise = page.waitForEvent("download");
+    await page.locator("#pdf").click();
+    const download = await downloadPromise;
+    assert.match(download.suggestedFilename(), /\.pdf$/i);
+    await page.locator("#save").click();
+    await nav.getByRole("button", { name: /Quotes/ }).click();
+    await page.locator("#quotesList").getByText("Workflow Customer").waitFor();
+    const paymentInput = page.locator('#quotesList input[aria-label="Payment amount in rand"]').first();
+    await paymentInput.fill("200");
+    await page.locator("#quotesList").getByRole("button", { name: "Add payment" }).first().click();
+    await nav.getByRole("button", { name: /Payments/ }).click();
+    await page.locator("#paymentList").getByText(/Received R\s?200/).waitFor();
+    await nav.getByRole("button", { name: /Customers/ }).click();
+    await page.locator("#customerList").getByText("Workflow Customer").waitFor();
+    await nav.getByRole("button", { name: /Expenses/ }).click();
+    await page.locator("#expenseDescription").fill("Workflow materials");
+    await page.locator("#expenseAmount").fill("40");
+    await page.locator("#addExpense").click();
+    await page.locator("#expenseList").getByText(/Workflow materials/).waitFor();
+    await context.close();
+  });
+
   await check("valid backup restores and persists", async () => {
     const context = await browser.newContext();
     await context.addInitScript(data => localStorage.setItem("quote2", JSON.stringify(data)), business);
