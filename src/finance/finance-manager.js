@@ -9,7 +9,9 @@ export function createExpense({ description, amount, date = new Date(), category
   if (!name) throw new TypeError("Enter an expense description.");
   if (!Number.isFinite(value) || value <= 0) throw new RangeError("Expense amount must be greater than zero.");
   const parsedDate = date instanceof Date ? date.toISOString().slice(0, 10) : String(date);
-  const dateMatch = /^(\\d{4})-(\\d{2})-(\\d{2})$/.exec(parsedDate);\n  const parsed = dateMatch ? new Date(Date.UTC(Number(dateMatch[1]), Number(dateMatch[2]) - 1, Number(dateMatch[3]))) : null;\n  if (!parsed || parsed.toISOString().slice(0, 10) !== parsedDate) {
+  const dateMatch = /^(\d{4})-(\d{2})-(\d{2})$/.exec(parsedDate);
+  const parsed = dateMatch ? new Date(Date.UTC(Number(dateMatch[1]), Number(dateMatch[2]) - 1, Number(dateMatch[3]))) : null;
+  if (!parsed || parsed.toISOString().slice(0, 10) !== parsedDate) {
     throw new TypeError("Enter a valid expense date.");
   }
   return {
@@ -37,7 +39,7 @@ export function removeExpense(expenses, id) {
 }
 
 export function summariseMonth({ quotes = [], expenses = [], month }) {
-  if (!/^\\d{4}-\\d{2}$/.test(month || "")) throw new TypeError("Month must use YYYY-MM.");
+  if (!/^\d{4}-\d{2}$/.test(month || "")) throw new TypeError("Month must use YYYY-MM.");
   const inMonth = date => String(date || "").slice(0, 7) === month;
   const payments = quotes.flatMap(quote => (quote.payments || [])
     .filter(payment => inMonth(payment.date))
