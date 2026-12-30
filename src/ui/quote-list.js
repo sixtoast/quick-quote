@@ -9,6 +9,7 @@ export function renderQuoteList({
   formatMoney = value => String(value),
   businessName = "My Business",
   onStatusChange = () => {},
+  onEdit = () => {},
   onFollowUp = () => {},
   onDelete = () => {}
 }) {
@@ -38,6 +39,16 @@ export function renderQuoteList({
     status.value = quote.status;
     status.addEventListener("change", () => onStatusChange(index, status.value));
 
+    const actions = createElement(document, "div", null, "row");
+    if (quote.schemaVersion === 1 && quote.id) {
+      const edit = createElement(document, "button", "Edit quote", "main alt");
+      edit.addEventListener("click", () => onEdit(index, quote));
+      actions.append(edit);
+    } else {
+      const legacyNote = createElement(document, "small", "This older quote can be tracked, but its item details cannot be restored.");
+      actions.append(legacyNote);
+    }
+
     const followUp = createElement(document, "button", "Copy follow-up message", "main alt");
     const feedback = createElement(document, "small", "");
     followUp.addEventListener("click", async () => {
@@ -55,7 +66,7 @@ export function renderQuoteList({
       remove.textContent = "Tap again to delete";
     });
 
-    card.append(top, date, status, followUp, feedback, remove);
+    actions.append(followUp, remove);\n    card.append(top, date, status, actions, feedback);
     container.append(card);
   });
 
