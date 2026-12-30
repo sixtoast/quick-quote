@@ -13,6 +13,8 @@ import { renderQuotePreview } from "./ui/quote-preview.js";
 import { renderQuoteList } from "./ui/quote-list.js";
 import { renderQuoteDashboard } from "./ui/dashboard.js";
 import { createNavigationController } from "./ui/navigation.js";
+import { findCustomer, upsertCustomer, removeCustomer } from "./customers/customer-manager.js";
+import { renderCustomerList } from "./ui/customer-list.js";
 
 const documentRef = globalThis.document;
 if (!documentRef) throw new Error("Quick Quote requires a browser document");
@@ -29,6 +31,7 @@ const app = createAppState(browserStorage);
 const business = app.business;
 const draft = app.quote;
 let activeEditingQuoteId = null;
+let activeEditingCustomerId = null;
 business.ready = Boolean(business.ready);
 business.contact ??= "";
 business.vatEnabled ??= false;
@@ -39,6 +42,7 @@ business.email ??= "";
 business.vatNumber ??= "";
 business.bankDetails ??= {};
 business.quotes ??= [];
+business.customers ??= [];
 if (!business.cats[business.type]) business.type = BUSINESS_TYPES[0];
 
 const catalogue = () => business.cats[business.type] || [];
@@ -167,6 +171,11 @@ function updateTotals() {
 
 function renderBuilder() {
   $("client").value = draft.client;
+  $("customerOptions").replaceChildren(...business.customers.map(customer => {
+    const option = documentRef.createElement("option");
+    option.value = customer.name;
+    return option;
+  }));
   $("extra").value = draft.extra;
   $("disc").value = draft.disc;
   $("dep").value = String(draft.dep);
@@ -242,10 +251,59 @@ function renderSavedQuotes() {
   });
 }
 
+function resetCustomerForm() {
+  activeEditingCustomerId = null;
+  ["customerName", "customerPhone", "customerEmail", "customerAddress", "customerNotes"]
+    .forEach(id => { $(id).value = ""; });
+  $("customerFormTitle").textContent = "Add a customer.";
+  $("saveCustomer").textContent = "Save customer";
+  $("cancelCustomer").hidden = true;
+}
+
+function editCustomer(customer) {
+  activeEditingCustomerId = customer.id;
+  $("customerName").value = customer.name || "";
+  $("customerPhone").value = customer.phone || "";
+  $("customerEmail").value = customer.email || "";
+  $("customerAddress").value = customer.address || "";
+  $("customerNotes").value = customer.notes || "";
+  $("customerFormTitle").textContent = "Edit customer.";
+  $("saveCustomer").textContent = "Update customer";
+  $("cancelCustomer").hidden = false;
+  $("customerMessage").textContent = "";
+  $("customerName").focus();
+}
+
+function renderCustomers() {
+  $("customerCount").textContent = business.customers.length + (business.customers.length === 1 ? " CUSTOMER" : " CUSTOMERS");
+  renderCustomerList({
+    document: documentRef,
+    container: $("customerList"),
+    customers: business.customers,
+    quotes: business.quotes,
+    query: $("customerSearch").value,
+    formatMoney: formatRand,
+    onEdit: editCustomer,
+    onDelete(customer) {
+      removeCustomer(business.customers, customer.id);
+      persist();
+      renderCustomers();
+    },
+    onSelect(customer) {
+      Object.assign(draft, app.resetQuote());
+      draft.client = customer.name;
+      draft.customerId = customer.id;
+      activeEditingQuoteId = null;
+      show("build");
+    }
+  });
+}
+
 function showScreen(screen) {
   if (screen === "setup") renderSetup();
   if (screen === "build") renderBuilder();
   if (screen === "list") renderSavedQuotes();
+  if (screen === "customers") renderCustomers();
 }
 
 const navigation = createNavigationController({
@@ -282,7 +340,38 @@ $("contact").addEventListener("input", event => {
     persist();
   });
 });
-$("client").addEventListener("input", event => { draft.client = event.target.value.trim(); });
+$("client").addEventListener("input", event => {
+  draft.client = event.target.value.trim();
+  draft.customerId = findCustomer(business.customers, draft.client)?.id || "";
+});
+$("saveCustomer").addEventListener("click", () => {
+  const name = $("customerName").value.trim();
+  if (!name) {
+    $("customerMessage").textContent = "Enter a customer name first.";
+    $("customerName").focus();
+    return;
+  }
+  try {
+    const customer = upsertCustomer(business.customers, {
+      id: activeEditingCustomerId,
+      name,
+      phone: $("customerPhone").value,
+      email: $("customerEmail").value,
+      address: $("customerAddress").value,
+      notes: $("customerNotes").value
+    });
+    persist();
+    resetCustomerForm();
+    $("customerMessage").textContent = "Customer saved.";
+    renderCustomers();
+    if (!$("build").hidden) renderBuilder();
+    draft.customerId = customer.id;
+  } catch {
+    $("customerMessage").textContent = "The customer could not be saved. Please check the details.";
+  }
+});
+$("cancelCustomer").addEventListener("click", resetCustomerForm);
+$("customerSearch").addEventListener("input", renderCustomers);
 $("extra").addEventListener("input", event => { draft.extra = event.target.value; updateTotals(); });
 $("disc").addEventListener("input", event => { draft.disc = event.target.value; updateTotals(); });
 $("dep").addEventListener("change", event => { draft.dep = Number(event.target.value); });
@@ -357,9 +446,19 @@ $("copy").addEventListener("click", async () => {
   setMessage(result.copied ? "Copied." : "Couldn't copy. Press and hold the quote text to copy it.");
 });
 $("save").addEventListener("click", () => {
+  const matchedCustomer = findCustomer(business.customers, draft.customerId || draft.client);
+  const customer = draft.client.trim()
+    ? upsertCustomer(business.customers, {
+        ...(matchedCustomer || {}),
+        id: matchedCustomer?.id,
+        name: draft.client
+      })
+    : null;
+  if (customer) draft.customerId = customer.id;
   const snapshot = createQuoteSnapshot({
     business,
     draft,
+    customer,
     calculation: calculate(),
     ...(activeEditingQuoteId ? { id: activeEditingQuoteId } : {})
   });
