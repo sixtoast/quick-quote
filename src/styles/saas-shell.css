@@ -40,3 +40,21 @@ body{background:var(--shell-canvas)}
 }
 @media(max-width:420px){.app-shell{padding-inline:10px}.app-header{gap:8px}.brand-lockup h1{font-size:19px}.header-context .date-label{font-size:9px}.workspace-panel{padding:19px 13px}}
 @media(prefers-reduced-motion:reduce){.app-nav *,.workspace *{scroll-behavior:auto!important;transition:none!important}}
+
+/* Page context and multi-page workspace */
+.page-context{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin:0 0 17px;padding:0 2px}
+.page-context p{margin:0;color:#89958c;font-size:9px;font-weight:800;letter-spacing:.13em}
+.page-context h2{margin:0;color:#18251f;font:750 20px/1.2 'Manrope',sans-serif;letter-spacing:-.5px}
+#paymentList{display:grid;gap:12px;margin-top:14px}
+.payment-overview-card{display:grid;gap:9px}
+.payment-overview-card .supporting-copy{margin:0}
+.app-nav{overflow-y:auto;overscroll-behavior:contain}
+@media(max-width:760px){
+ .app-shell{padding-bottom:calc(122px + env(safe-area-inset-bottom,0px))}
+ .app-nav{grid-template-columns:repeat(5,minmax(0,1fr));grid-template-rows:repeat(2,48px);min-height:0}
+ .app-nav button{min-height:44px}
+ .app-nav .nav-icon{height:19px}
+ .app-nav .nav-copy b{font-size:8px}
+ .page-context{align-items:flex-start;flex-direction:column;gap:5px;margin-bottom:13px}
+ .page-context h2{font-size:18px}
+}
