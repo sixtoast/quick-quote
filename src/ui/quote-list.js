@@ -41,7 +41,14 @@ export function renderQuoteList({
     const followUp = createElement(document, "button", "Copy follow-up message", "main alt");
     followUp.addEventListener("click", () => onFollowUp(index, quote, businessName));
     const remove = createElement(document, "button", "Delete", "alt");
-    remove.addEventListener("click", () => onDelete(index));
+    remove.addEventListener("click", () => {
+      if (remove.dataset.confirmDelete === "true") {
+        onDelete(index);
+        return;
+      }
+      remove.dataset.confirmDelete = "true";
+      remove.textContent = "Tap again to delete";
+    });
 
     card.append(top, date, status, followUp, remove);
     container.append(card);
