@@ -91,8 +91,8 @@ test("adds configurable VAT to the customer total without counting it as gross p
   assert.equal(result.vatRate, 15);
   assert.equal(result.vatAmount, 16.5);
   assert.equal(result.total, 126.5);
-  assert.equal(result.grossProfit, 70);
-  assert.equal(result.grossMarginPercent, (70 / 110) * 100);
+  assert.equal(result.grossProfit, 50);
+  assert.equal(result.grossMarginPercent, (50 / 90) * 100);
 });
 
 test("does not add VAT when disabled and clamps invalid VAT rates", () => {
