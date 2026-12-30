@@ -94,3 +94,20 @@ automated Node tests do not replace these interaction and visual checks.
 - [ ] Confirm a WhatsApp payment reminder is offered only when a customer phone number is available and the balance is outstanding.
 - [ ] Edit a saved quote and confirm its payment history and due date are preserved.
 - [ ] Confirm payment data persists after reload and remains local to the browser/device.
+
+
+## Expenses, reports and data portability
+
+- [ ] Record an expense with description, amount, date and category; confirm it persists after reload.
+- [ ] Reject empty descriptions, non-positive amounts and impossible calendar dates.
+- [ ] Confirm deleting an expense requires confirmation and updates the report.
+- [ ] Change the report month and confirm payment receipts and expenses are grouped by transaction date.
+- [ ] Confirm cash difference equals payments received in the selected month minus expenses in that month.
+- [ ] Confirm outstanding quote balances are shown separately and are not included in monthly cash difference.
+- [ ] Download the JSON backup and confirm it contains the business profile, catalogue, quotes, customers, payments and expenses.
+- [ ] Restore a valid backup and confirm the confirmation warning appears before replacing local data.
+- [ ] Try a malformed or unsupported backup and confirm current data remains unchanged.
+- [ ] Cancel the restore confirmation and confirm current data remains unchanged.
+- [ ] Export each CSV and confirm the file opens with the expected columns and records in a spreadsheet.
+- [ ] Confirm CSV text containing quotes, commas and spreadsheet formula prefixes is safely escaped.
+- [ ] Confirm backup files are stored securely because they may contain personal customer and EFT information.
