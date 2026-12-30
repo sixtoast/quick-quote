@@ -4,7 +4,7 @@
 - [ ] Commit the original HTML unchanged under `legacy/`.
 - [x] Document the existing screens and function responsibilities.
 - [x] Identify data-loss and calculation limitations.
-- [ ] Record a baseline manual test checklist.
+- [x] Record a baseline manual test checklist in `docs/manual-test-checklist.md`.
 
 ## Phase 1: Safe structural refactor
 - [x] Split the original CSS into reset, base and theme layers while preserving its cascade order.
