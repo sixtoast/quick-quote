@@ -78,3 +78,16 @@ test("does not overwrite structurally incompatible existing browser data", () =>
   assert.deepEqual(state.persist(), { saved: false, reason: "invalid-existing-data" });
   assert.equal(storage.values.get(LEGACY_STORAGE_KEY), original);
 });
+
+
+test("preserves browser data with malformed nested business collections", () => {
+  const original = JSON.stringify({
+    biz: "Old data",
+    cats: { Catering: "not-an-array" },
+    quotes: []
+  });
+  const storage = memoryStorage({ [LEGACY_STORAGE_KEY]: original });
+  const state = createAppState(storage);
+  assert.deepEqual(state.persist(), { saved: false, reason: "invalid-existing-data" });
+  assert.equal(storage.values.get(LEGACY_STORAGE_KEY), original);
+});
