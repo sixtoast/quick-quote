@@ -1,0 +1,78 @@
+import { toNonNegativeNumber } from "../pricing/calculations.js";
+
+export function formatRand(value) {
+  const amount = Math.round(Number(value) * 100) / 100;
+  const safeAmount = Number.isFinite(amount) ? amount : 0;
+  const decimals = Number.isInteger(safeAmount) ? 0 : 2;
+  return "R" + safeAmount.toLocaleString("en-US", {
+    minimumFractionDigits: decimals,
+    maximumFractionDigits: decimals
+  });
+}
+
+function formatDate(date) {
+  return date.toLocaleDateString("en-GB", {
+    day: "numeric",
+    month: "long",
+    year: "numeric"
+  });
+}
+
+/** Build the shared quote data used by preview, WhatsApp and PDF renderers. */
+export function createQuoteDetails({ business = {}, draft = {}, calculation, now = new Date() } = {}) {
+  if (!calculation) throw new TypeError("A quote calculation is required");
+
+  const validUntil = new Date(now);
+  validUntil.setDate(validUntil.getDate() + 7);
+
+  const extras = toNonNegativeNumber(draft.extra);
+  const discount = toNonNegativeNumber(draft.disc);
+  const adjustments = [];
+
+  if (extras) adjustments.push(["Transport / extras", formatRand(extras)]);
+  if (discount) adjustments.push(["Discount", "-" + formatRand(discount)]);
+
+  return {
+    business: business.biz || "My Business",
+    contact: String(business.contact || "").trim(),
+    client: draft.client || "Client",
+    date: formatDate(now),
+    validUntil: formatDate(validUntil),
+    lines: calculation.lines.map(line => ({
+      name: line.name,
+      quantity: line.quantity,
+      unitPrice: formatRand(line.unitPrice),
+      amount: formatRand(line.lineTotal)
+    })),
+    subtotal: formatRand(calculation.subtotal),
+    adjustments,
+    total: formatRand(calculation.total),
+    depositPercent: Number(draft.dep) || 0,
+    deposit: draft.dep ? formatRand(calculation.total * Number(draft.dep) / 100) : ""
+  };
+}
+
+export function formatWhatsAppMessage(details) {
+  return [
+    "*" + details.business + "*",
+    details.contact || null,
+    "",
+    "*Quote for " + details.client + "*",
+    details.date,
+    "",
+    "*Items*",
+    ...details.lines.map(line =>
+      "• " + line.name + "\n   " + line.quantity + " x " + line.unitPrice + " = " + line.amount
+    ),
+    "",
+    ...(details.adjustments.length
+      ? ["Subtotal: " + details.subtotal, ...details.adjustments.map(([label, value]) => label + ": " + value), ""]
+      : []),
+    "*TOTAL: " + details.total + "*",
+    details.depositPercent
+      ? "Deposit to book (" + details.depositPercent + "%): " + details.deposit
+      : null,
+    "",
+    "Valid until " + details.validUntil + "."
+  ].filter(value => value !== null).join("\n");
+}
