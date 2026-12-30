@@ -176,3 +176,27 @@ test("stores a linked customer ID and contact snapshot", () => {
   });
   assert.equal(restoreQuoteDraft(quote).customerId, "customer-sam");
 });
+
+
+test("preserves payment history and payment due date when a quote is edited", () => {
+  const original = createQuoteSnapshot({
+    business: { biz: "Bakes" },
+    draft: { client: "Ava" },
+    calculation,
+    now: new Date("2026-12-30T10:00:00.000Z"),
+    id: "payment-preserve-123"
+  });
+  original.payments = [{ id: "payment-1", amount: 50, date: "2026-12-30T12:00:00.000Z", method: "EFT" }];
+  original.paymentDueDate = "2027-01-15";
+  const revised = createQuoteSnapshot({
+    business: { biz: "Bakes" },
+    draft: { client: "Ava" },
+    calculation: { ...calculation, total: 310 },
+    now: new Date("2026-12-31T10:00:00.000Z"),
+    id: original.id
+  });
+  const quotes = [original];
+  assert.equal(replaceQuoteSnapshot(quotes, original.id, revised), true);
+  assert.deepEqual(quotes[0].payments, original.payments);
+  assert.equal(quotes[0].paymentDueDate, "2027-01-15");
+});
