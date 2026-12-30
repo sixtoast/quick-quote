@@ -2,7 +2,7 @@ import { BUSINESS_PRESENTATION, BUSINESS_TYPES } from "./data/business-templates
 import { createAppState } from "./core/state.js";
 import { calculateQuote, assessBudget, getSellingPrice, toNonNegativeNumber } from "./pricing/calculations.js";
 import { createQuoteDetails, formatRand, formatWhatsAppMessage } from "./quotes/quote-format.js";
-import { createSavedQuote, removeQuote, updateQuoteStatus } from "./quotes/quote-manager.js";
+import { createQuoteSnapshot, removeQuote, updateQuoteStatus } from "./quotes/quote-manager.js";
 import { buildWhatsAppUrl } from "./services/whatsapp.js";
 import { copyText } from "./services/clipboard.js";
 import { createQuotePdf } from "./services/pdf.js";
@@ -301,9 +301,10 @@ $("copy").addEventListener("click", async () => {
   setMessage(result.copied ? "Copied." : "Couldn't copy. Press and hold the quote text to copy it.");
 });
 $("save").addEventListener("click", () => {
-  business.quotes.unshift(createSavedQuote({
-    client: draft.client,
-    total: calculate().total
+  business.quotes.unshift(createQuoteSnapshot({
+    business,
+    draft,
+    calculation: calculate()
   }));
   persist();
   Object.assign(draft, app.resetQuote());
