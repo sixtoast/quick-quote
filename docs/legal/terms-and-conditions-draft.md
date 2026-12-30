@@ -38,7 +38,7 @@ Features may allow users to copy, export or share quote content using third-part
 
 ## 7. Free and paid plans
 
-**Current commercial status must be confirmed before launch.** Do not advertise or charge for a paid plan until the features, price, billing provider, renewal model, trial terms (if any), cancellation flow, refunds and consumer disclosures are implemented and reviewed.
+**Product decision recorded:** Quick Quote is intended to use a freemium model, but paid subscriptions are planned rather than confirmed as currently active. Do not advertise or charge for a paid plan until the free and paid features, prices, billing provider, renewal model, trial terms (if any), cancellation flow, refunds and consumer disclosures are implemented and reviewed. Until then, these terms must not imply that subscriptions are already being sold.
 
 If paid plans are introduced, the checkout must clearly disclose the total price, billing interval, automatic renewal (if applicable), material restrictions, cancellation method, refund rules and what happens to user data when a plan ends. Nothing in these terms limits non-excludable rights under the Consumer Protection Act or other applicable law.
 
