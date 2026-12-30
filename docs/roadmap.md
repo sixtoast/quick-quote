@@ -8,18 +8,21 @@
 
 ## Phase 1: Safe structural refactor
 - [ ] Extract CSS into maintainable files without changing the visual design.
-- [ ] Extract business templates and presentation metadata.
-- [ ] Extract pure pricing calculations from DOM code.
-- [ ] Extract quote formatting, PDF, WhatsApp and clipboard services.
+- [x] Extract business templates and presentation metadata.
+- [x] Extract pure pricing calculations from DOM code.
+- [x] Extract business/quote state and browser storage boundaries.
+- [x] Extract quote formatting, WhatsApp URL and clipboard services.
+- [ ] Extract the PDF writer behind a tested service boundary.
 - [ ] Extract UI rendering and navigation.
+- [ ] Add the module-based application entry point and reconnect the screens.
 - [ ] Confirm the refactored app behaves like the baseline.
 
 ## Phase 2: Reliability and data integrity
-- [ ] Add tests for totals, discounts, deposits, target margins and budget checks.
+- [x] Add unit tests for totals, discounts, target margins, budget checks, quote formatting, deposit formatting and storage failure handling.
 - [ ] Store complete quote snapshots, including line items and financial inputs.
 - [ ] Add stable quote reference IDs.
 - [ ] Support reopening and editing saved quotes.
-- [ ] Handle storage failures and schema migrations safely.
+- [ ] Add explicit schema versioning and migrations.
 
 ## Phase 3: Better small-business workflows
 - [ ] Customer records and quote history.
