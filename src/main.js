@@ -2,7 +2,7 @@ import { BUSINESS_PRESENTATION, BUSINESS_TYPES } from "./data/business-templates
 import { createAppState } from "./core/state.js";
 import { calculateQuote, assessBudget, getSellingPrice, toNonNegativeNumber } from "./pricing/calculations.js";
 import { createQuoteDetails, formatRand, formatWhatsAppMessage } from "./quotes/quote-format.js";
-import { createQuoteSnapshot, removeQuote, updateQuoteStatus } from "./quotes/quote-manager.js";
+import { createQuoteSnapshot, removeQuote, updateQuoteStatus, restoreQuoteDraft, replaceQuoteSnapshot } from "./quotes/quote-manager.js";
 import { buildWhatsAppUrl } from "./services/whatsapp.js";
 import { copyText } from "./services/clipboard.js";
 import { createQuotePdf } from "./services/pdf.js";
@@ -27,7 +27,7 @@ let browserStorage = null;
 try { browserStorage = globalThis.localStorage; } catch { /* Storage can be disabled by the browser. */ }
 const app = createAppState(browserStorage);
 const business = app.business;
-const draft = app.quote;
+const draft = app.quote;\nlet activeEditingQuoteId = null;
 business.ready = Boolean(business.ready);
 business.contact ??= "";
 business.quotes ??= [];
@@ -187,6 +187,16 @@ function renderSavedQuotes() {
     quotes: business.quotes,
     formatMoney: formatRand,
     businessName: business.biz,
+    onEdit(index, quote) {
+      try {
+        Object.assign(draft, restoreQuoteDraft(quote));
+        activeEditingQuoteId = quote.id;
+        show("build");
+        setMessage("Editing " + (quote.reference || "saved quote") + ". Review the quote, then save your changes.");
+      } catch {
+        setMessage("This saved quote cannot be edited because its snapshot is incomplete.");
+      }
+    },
     onStatusChange(index, status) {
       updateQuoteStatus(business.quotes, index, status);
       persist();
@@ -301,18 +311,33 @@ $("copy").addEventListener("click", async () => {
   setMessage(result.copied ? "Copied." : "Couldn't copy. Press and hold the quote text to copy it.");
 });
 $("save").addEventListener("click", () => {
-  business.quotes.unshift(createQuoteSnapshot({
+  const snapshot = createQuoteSnapshot({
     business,
     draft,
-    calculation: calculate()
-  }));
+    calculation: calculate(),
+    ...(activeEditingQuoteId ? { id: activeEditingQuoteId } : {})
+  });
+  if (activeEditingQuoteId) {
+    const existing = business.quotes.find(quote => quote.id === activeEditingQuoteId);
+    if (!replaceQuoteSnapshot(business.quotes, activeEditingQuoteId, snapshot)) {
+      setMessage("This quote could not be updated. It may have been deleted.");
+      return;
+    }
+    activeEditingQuoteId = null;
+  } else {
+    business.quotes.unshift(snapshot);
+  }
   persist();
   Object.assign(draft, app.resetQuote());
   ["client", "extra", "disc", "budget"].forEach(id => { $(id).value = ""; });
   $("dep").value = "0";
   show("list");
 });
-$("again").addEventListener("click", () => show("build"));
+$("again").addEventListener("click", () => {
+  activeEditingQuoteId = null;
+  Object.assign(draft, app.resetQuote());
+  show("build");
+});
 
 $("today").textContent = new Date().toLocaleDateString("en-GB", {
   weekday: "short", day: "numeric", month: "short"
