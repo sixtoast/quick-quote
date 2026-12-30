@@ -42,7 +42,7 @@
             </div>
             <span class="step-count">01 <i>—</i> 03</span>
           </div>
-          <div class="step-track" aria-label="Step 1 of 3"><span class="active"></span><span></span><span></span></div>
+          <div class="step-track" role="progressbar" aria-label="Quote progress" aria-valuemin="1" aria-valuemax="3" aria-valuenow="1"><span class="active"></span><span></span><span></span></div>
           <div class="form-block">
             <h3>What kind of business do you run?</h3>
             <div class="chips" id="types"></div>
@@ -81,10 +81,10 @@
             </div>
             <span class="step-count">02 <i>—</i> 03</span>
           </div>
-          <div class="step-track" aria-label="Step 2 of 3"><span class="active"></span><span class="active"></span><span></span></div>
+          <div class="step-track" role="progressbar" aria-label="Quote progress" aria-valuemin="1" aria-valuemax="3" aria-valuenow="2"><span class="active"></span><span class="active"></span><span></span></div>
           <div class="form-block">
             <h3>Who is this quote for?</h3>
-            <div class="field"><label for="client">Customer name</label><input id="client" aria-label="Client name" placeholder="Enter customer name" autocomplete="off"></div>
+            <div class="field"><label for="client">Customer name</label><input id="client" aria-label="Client name" placeholder="Enter customer name" autocomplete="name"></div>
           </div>
           <div class="form-block">
             <div class="block-heading"><div><p class="eyebrow">YOUR PRICE LIST</p><h3>Select items.</h3></div><span class="helper-tag">TAP + TO ADD</span></div>
@@ -122,7 +122,7 @@
 
         <section id="send" class="workspace-panel" hidden>
           <div class="section-heading"><div><p class="eyebrow">03 / READY TO SEND</p><h2>Make it official.</h2><p class="section-lede">Check the details, then send your quote in the way that works for you.</p></div><span class="step-count">03 <i>—</i> 03</span></div>
-          <div class="step-track" aria-label="Step 3 of 3"><span class="active"></span><span class="active"></span><span class="active"></span></div>
+          <div class="step-track" role="progressbar" aria-label="Quote progress" aria-valuemin="1" aria-valuemax="3" aria-valuenow="3"><span class="active"></span><span class="active"></span><span class="active"></span></div>
           <div class="quote-paper"><div class="paper-heading"><span>QUOTE PREVIEW</span><span>QUICKQUOTE</span></div><div id="preview"></div><p class="paper-footnote">Thank you for considering our business.</p></div>
           <div class="send-actions">
             <a class="btn main" id="wa" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">↗</span> Send with WhatsApp</a>
