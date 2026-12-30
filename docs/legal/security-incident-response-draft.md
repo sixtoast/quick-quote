@@ -1,6 +1,7 @@
 # Quick Quote Security Incident Response — Draft
 
-**Owner:** [ROLE / NAME]  
+**Owner:** [ROLE / NAME(S)]
+**Brand:** Digital Grove (unregistered trading / product brand).  
 **Escalation contact:** [SECURITY EMAIL / PHONE]  
 **Last reviewed:** [DATE]
 
