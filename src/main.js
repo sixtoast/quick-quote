@@ -214,7 +214,7 @@ function downloadTextFile(content, filename, type) {
   anchor.href = url;
   anchor.download = filename;
   anchor.click();
-  URL.revokeObjectURL(url);
+  globalThis.setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 
 function renderFinance() {
