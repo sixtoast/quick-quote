@@ -40,7 +40,7 @@
 - [x] Cache the static application shell for offline reopening.
 - [x] Show online/offline connection state in the app header.
 - [ ] Verify installation and offline behaviour on real Android and iOS devices.
-- [ ] Add explicit draft recovery/backup and user-controlled data export.
+- [x] Add versioned JSON business backup and explicit restore with confirmation.\n- [x] Export quote, customer, payment and expense records as CSV.\n- [x] Add expense tracking and monthly cash-in/cash-out reporting (not a formal P&L).
 - [ ] Validate demand before building accounts and cloud sync.
 - [ ] Select a backend only after requirements and cost are understood.
 - [ ] Add authentication, backup and cross-device sync.
