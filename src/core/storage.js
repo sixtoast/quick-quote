@@ -16,7 +16,13 @@ export function inspectBusinessState(storage, key = LEGACY_STORAGE_KEY) {
     if (!raw) return { state: null, reason: "empty" };
     const parsed = JSON.parse(raw);
     if (!parsed || typeof parsed !== "object" || Array.isArray(parsed) ||
-        !parsed.cats || typeof parsed.cats !== "object" || Array.isArray(parsed.cats)) {
+        !parsed.cats || typeof parsed.cats !== "object" || Array.isArray(parsed.cats) ||
+        Object.values(parsed.cats).some(items => !Array.isArray(items) ||
+          items.some(item => !item || typeof item !== "object" || Array.isArray(item))) ||
+        (parsed.quotes != null && !Array.isArray(parsed.quotes)) ||
+        (parsed.customers != null && !Array.isArray(parsed.customers)) ||
+        (parsed.expenses != null && !Array.isArray(parsed.expenses)) ||
+        (parsed.bankDetails != null && (typeof parsed.bankDetails !== "object" || Array.isArray(parsed.bankDetails)))) {
       return { state: null, reason: "invalid-existing-data" };
     }
     return { state: parsed, reason: null };
