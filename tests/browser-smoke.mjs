@@ -56,6 +56,22 @@ try {
     await page.close(); await context.close();
   });
 
+  await check("SaaS navigation works on desktop and mobile", async () => {
+    const page = await browser.newPage({ viewport: { width: 1440, height: 1000 } });
+    await page.goto("http://127.0.0.1:4173/app.html");
+    const nav = page.getByRole("navigation", { name: "Workspace navigation" });
+    await nav.waitFor();
+    assert.equal(await nav.isVisible(), true);
+    await nav.getByRole("button", { name: /Catalogue/ }).click();
+    assert.equal(await page.locator("#setup").isVisible(), true);
+    assert.equal(await nav.getByRole("button", { name: /Catalogue/ }).getAttribute("aria-current"), "true");
+    await page.setViewportSize({ width: 390, height: 844 });
+    assert.equal(await nav.isVisible(), true);
+    const dimensions = await page.evaluate(() => ({ width: document.documentElement.scrollWidth, viewport: window.innerWidth }));
+    assert.ok(dimensions.width <= dimensions.viewport, "mobile layout should not overflow horizontally");
+    await page.close();
+  });
+
   await check("valid backup restores and persists", async () => {
     const context = await browser.newContext();
     await context.addInitScript(data => localStorage.setItem("quote2", JSON.stringify(data)), business);
