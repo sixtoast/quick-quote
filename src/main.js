@@ -15,7 +15,7 @@ import { renderQuoteDashboard } from "./ui/dashboard.js";
 import { createNavigationController } from "./ui/navigation.js";
 import { findCustomer, upsertCustomer, removeCustomer } from "./customers/customer-manager.js";
 import { renderCustomerList } from "./ui/customer-list.js";
-import { getPaymentSummary, recordQuotePayment, setQuotePaymentDueDate } from "./payments/payment-manager.js";
+import { getPaymentSummary, recordQuotePayment, setQuotePaymentDueDate, summarisePayments } from "./payments/payment-manager.js";
 import { addExpense, removeExpense, summariseMonth } from "./finance/finance-manager.js";
 import { createBusinessBackup, restoreBusinessBackup, quotesToCSV, customersToCSV, paymentsToCSV, expensesToCSV } from "./services/data-export.js";
 
@@ -281,6 +281,57 @@ function renderFinance() {
   });
 }
 
+function renderPayments() {
+  const totals = summarisePayments(business.quotes);
+  const stats = $("paymentStats");
+  stats.replaceChildren();
+  [["Received", totals.received], ["Outstanding", totals.outstanding], ["Overdue", totals.overdue]].forEach(([label, amount]) => {
+    const card = documentRef.createElement("div");
+    const value = documentRef.createElement("b");
+    value.textContent = formatRand(amount);
+    card.append(value, documentRef.createTextNode(label));
+    stats.append(card);
+  });
+  const list = $("paymentList");
+  list.replaceChildren();
+  const rows = business.quotes.filter(quote => getPaymentSummary(quote).paymentCount || getPaymentSummary(quote).balance > 0);
+  if (!rows.length) {
+    list.textContent = "No payment records yet. Save a quote to start tracking payments.";
+    return;
+  }
+  rows.forEach(quote => {
+    const summary = getPaymentSummary(quote);
+    const card = documentRef.createElement("article");
+    card.className = "card payment-overview-card";
+    const heading = documentRef.createElement("div");
+    heading.className = "row";
+    const name = documentRef.createElement("b");
+    name.textContent = quote.client || "Customer";
+    const balance = documentRef.createElement("b");
+    balance.textContent = formatRand(summary.balance) + " due";
+    heading.append(name, balance);
+    const meta = documentRef.createElement("p");
+    meta.className = "supporting-copy";
+    meta.textContent = (quote.reference || "Quote") + " · " + (quote.date || "") + " · Received " + formatRand(summary.paid);
+    const history = documentRef.createElement("div");
+    history.className = "payment-history-list";
+    (quote.payments || []).forEach(payment => {
+      const row = documentRef.createElement("div");
+      row.className = "payment-history-row";
+      const detail = documentRef.createElement("span");
+      const parsedDate = new Date(payment.date);
+      detail.textContent = (Number.isNaN(parsedDate.getTime()) ? "Payment" : parsedDate.toLocaleDateString("en-GB")) + " · " + (payment.method || "Other");
+      const amount = documentRef.createElement("b");
+      amount.textContent = formatRand(payment.amount);
+      row.append(detail, amount);
+      history.append(row);
+    });
+    if (!summary.paymentCount) history.textContent = "No individual payment entries recorded.";
+    card.append(heading, meta, history);
+    list.append(card);
+  });
+}
+
 function renderSavedQuotes() {
   renderFinance();
   renderQuoteDashboard({
@@ -293,7 +344,7 @@ function renderSavedQuotes() {
 
   renderQuoteList({
     document: documentRef,
-    container: $("quotes"),
+    container: $("quotesList"),
     quotes: business.quotes,
     formatMoney: formatRand,
     businessName: business.biz,
@@ -423,9 +474,28 @@ function renderCustomers() {
 }
 
 function showScreen(screen) {
-  if (screen === "setup") renderSetup();
+  const page = {
+    list: ["Overview", "WORKSPACE / OVERVIEW"],
+    setup: ["Catalogue", "WORKSPACE / CATALOGUE"],
+    build: ["New quote", "WORKSPACE / NEW QUOTE"],
+    send: ["Quote preview", "WORKSPACE / NEW QUOTE / PREVIEW"],
+    customers: ["Customers", "WORKSPACE / CUSTOMERS"],
+    quotes: ["Quotes", "WORKSPACE / QUOTES"],
+    payments: ["Payments", "WORKSPACE / PAYMENTS"],
+    expenses: ["Expenses", "WORKSPACE / EXPENSES"],
+    reports: ["Reports", "WORKSPACE / REPORTS"],
+    settings: ["Settings", "WORKSPACE / SETTINGS"]
+  }[screen];
+  if (page) {
+    $("pageTitle").textContent = page[0];
+    $("breadcrumb").textContent = page[1];
+    documentRef.title = page[0] + " | Quick Quote";
+  }
+  if (screen === "setup" || screen === "settings") renderSetup();
   if (screen === "build") renderBuilder();
-  if (screen === "list") renderSavedQuotes();
+  if (screen === "list" || screen === "quotes") renderSavedQuotes();
+  if (screen === "payments") renderPayments();
+  if (screen === "expenses" || screen === "reports") renderFinance();
   if (screen === "customers") renderCustomers();
 }
 
