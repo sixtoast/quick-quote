@@ -1,6 +1,6 @@
 # Quick Quote
 
-A South African small-business platform in development, with a public marketing website and a separate business workspace. The product direction is a connected SaaS for pricing, quoting, customer management, payments and business insights.
+A South African small-business platform in development, with a public marketing website at index.html and a separate business workspace at app.html. The product direction is a connected SaaS for pricing, quoting, customer management, payments and business insights.
 
 ## Current product
 
