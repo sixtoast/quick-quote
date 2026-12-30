@@ -206,6 +206,42 @@
           <div class="hero" id="hero"></div>
           <div class="block-heading"><div><p class="eyebrow">QUOTE HISTORY</p><h3>Your saved quotes.</h3></div></div>
           <div id="quotes"></div>
+          <div class="finance-section">
+            <div class="block-heading"><div><p class="eyebrow">BUSINESS FINANCES</p><h3>Track your expenses.</h3></div></div>
+            <p class="supporting-copy">Record business spending and compare it with payments actually received.</p>
+            <div class="field-grid">
+              <div class="field"><label for="expenseDescription">Expense description</label><input id="expenseDescription" placeholder="e.g. Materials or fuel"></div>
+              <div class="field"><label for="expenseAmount">Amount (R)</label><input id="expenseAmount" type="number" min="0.01" step="0.01" inputmode="decimal" placeholder="0.00"></div>
+            </div>
+            <div class="field-grid">
+              <div class="field"><label for="expenseDate">Date</label><input id="expenseDate" type="date"></div>
+              <div class="field"><label for="expenseCategory">Category</label><select id="expenseCategory"><option>Materials</option><option>Transport</option><option>Equipment</option><option>Utilities</option><option>Marketing</option><option>Fees</option><option>Other</option></select></div>
+            </div>
+            <div class="field"><label for="expenseNotes">Notes (optional)</label><input id="expenseNotes" placeholder="Supplier, receipt or details"></div>
+            <button class="main alt" id="addExpense" type="button">Record expense</button>
+            <p id="expenseMessage" role="status" aria-live="polite"></p>
+            <div id="expenseList"></div>
+            <div class="monthly-report">
+              <div class="block-heading"><div><p class="eyebrow">MONTHLY SUMMARY</p><h3>Cash in versus cash out.</h3></div></div>
+              <div class="field"><label for="reportMonth">Report month</label><input id="reportMonth" type="month"></div>
+              <div class="stats" id="financeStats"></div>
+              <div id="expenseBreakdown" class="supporting-copy"></div>
+              <p class="supporting-copy">Cash difference is payments recorded in this month minus expenses dated in this month. It is not accounting profit, tax advice or a complete profit-and-loss statement. Outstanding quote balances are shown separately.</p>
+            </div>
+          </div>
+          <div class="finance-section">
+            <div class="block-heading"><div><p class="eyebrow">BACKUP & EXPORT</p><h3>Keep a copy of your records.</h3></div></div>
+            <p class="supporting-copy">Download a full JSON backup or separate CSV spreadsheets. Backup files contain customer and business information, including EFT details.</p>
+            <div class="export-actions">
+              <button class="main alt" id="downloadBackup" type="button">Download full backup</button>
+              <button class="main alt" id="exportQuotes" type="button">Quotes CSV</button>
+              <button class="main alt" id="exportCustomers" type="button">Customers CSV</button>
+              <button class="main alt" id="exportPayments" type="button">Payments CSV</button>
+              <button class="main alt" id="exportExpenses" type="button">Expenses CSV</button>
+            </div>
+            <div class="field"><label for="restoreBackup">Restore JSON backup (replaces current business data)</label><input id="restoreBackup" type="file" accept="application/json,.json"></div>
+            <p id="backupMessage" role="status" aria-live="polite"></p>
+          </div>
           <button class="main" id="again" type="button">＋ Create another quote</button>
         </section>
       </main>
