@@ -2,7 +2,7 @@ import { BUSINESS_PRESENTATION, BUSINESS_TYPES } from "./data/business-templates
 import { createAppState } from "./core/state.js";
 import { calculateQuote, assessBudget, getSellingPrice, toNonNegativeNumber } from "./pricing/calculations.js";
 import { createQuoteDetails, formatRand, formatWhatsAppMessage } from "./quotes/quote-format.js";
-import { createSavedQuote, removeQuote, summariseQuotes, updateQuoteStatus } from "./quotes/quote-manager.js";
+import { createSavedQuote, removeQuote, updateQuoteStatus } from "./quotes/quote-manager.js";
 import { buildWhatsAppUrl } from "./services/whatsapp.js";
 import { copyText } from "./services/clipboard.js";
 import { createQuotePdf } from "./services/pdf.js";
@@ -195,8 +195,7 @@ function renderSavedQuotes() {
     async onFollowUp(index, quote, businessName) {
       const message = "Hi " + quote.client + ", just checking if you had a chance to look at your quote of " +
         formatRand(quote.total) + " from " + businessName + ". Happy to answer any questions.";
-      const result = await copyText(message);
-      if (!result.copied) setMessage("Couldn't copy the follow-up message.");
+      return copyText(message);
     },
     onDelete(index) {
       removeQuote(business.quotes, index);
