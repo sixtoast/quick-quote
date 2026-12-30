@@ -636,6 +636,7 @@ $("restoreBackup").addEventListener("change", async event => {
   const file = event.target.files?.[0];
   if (!file) return;
   try {
+    if (file.size > 10 * 1024 * 1024) throw new RangeError("Backup files must be 10 MB or smaller.");
     const parsed = JSON.parse(await file.text());
     const restored = restoreBusinessBackup(parsed);
     if (!globalThis.confirm("This will replace all current Quick Quote business data on this device. Continue only if you have a backup of the current data.")) return;
