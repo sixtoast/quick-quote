@@ -37,7 +37,7 @@ The supplied prototype is a single HTML document containing page markup, two ove
 | `src/styles/base.css` | First-pass layout and component styles |
 | `src/styles/theme.css` | Original second-pass theme overrides; must load after `base.css` |
 
-These modules and the first CSS split have been extracted and committed. The PDF generator is now a separate service. The UI components are still standalone renderers: the original page has not yet been rewired to import them, and the repository is not yet a runnable replacement for the supplied HTML.
+The modular page shell (`index.html`) and browser entry point (`src/main.js`) now connect the extracted state, pricing, quote, sharing, PDF and UI modules. Automated unit tests and syntax checks run in GitHub Actions. A full browser/mobile regression pass is still outstanding, and the supplied original HTML has not yet been preserved under `legacy/`.
 
 See [module boundaries](module-boundaries.md) for dependency rules and compatibility decisions.
 
