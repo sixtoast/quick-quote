@@ -40,8 +40,14 @@ export function recordQuotePayment(quote, amount, {
 export function setQuotePaymentDueDate(quote, dueDate) {
   if (!quote || typeof quote !== "object") throw new TypeError("A quote is required");
   const value = String(dueDate || "").trim();
-  if (value && !/^\\d{4}-\\d{2}-\\d{2}$/.test(value)) {
+  if (value && !/^\d{4}-\d{2}-\d{2}$/.test(value)) {
     throw new TypeError("Payment due date must use YYYY-MM-DD format");
+  }
+  if (value) {
+    const parsed = new Date(value + "T00:00:00");
+    if (Number.isNaN(parsed.getTime()) || parsed.toISOString().slice(0, 10) !== value) {
+      throw new TypeError("Payment due date must be a real calendar date");
+    }
   }
   quote.paymentDueDate = value;
   return value;
@@ -56,14 +62,14 @@ export function isPaymentOverdue(quote, now = new Date()) {
   return due.getTime() < current.getTime();
 }
 
-export function summarisePayments(quotes = []) {
+export function summarisePayments(quotes = [], now = new Date()) {
   const safeQuotes = Array.isArray(quotes) ? quotes : [];
   const totals = safeQuotes.reduce((result, quote) => {
     const summary = getPaymentSummary(quote);
     result.quoted += summary.total;
     result.received += summary.paid;
     result.outstanding += summary.balance;
-    if (isPaymentOverdue(quote)) result.overdue += summary.balance;
+    if (isPaymentOverdue(quote, now)) result.overdue += summary.balance;
     return result;
   }, { quoted: 0, received: 0, outstanding: 0, overdue: 0 });
   return Object.fromEntries(Object.entries(totals).map(([key, value]) => [key, roundMoney(value)]));
