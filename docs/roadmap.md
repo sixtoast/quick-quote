@@ -27,7 +27,7 @@
 ## Phase 3: Better small-business workflows
 - [ ] Customer records and quote history.
 - [ ] Quote expiry and additional statuses.
-- [ ] Business profile, logo, payment details and terms.
+- [x] Add business contact/address/VAT-number profile and optional EFT details to quote outputs.\n- [ ] Business logo and custom terms.
 - [x] Add optional configurable VAT to quote totals and customer-facing breakdowns (not a tax-compliance feature).
 - [ ] Separate direct costs, labour, overheads and tax treatment.
 - [ ] Distinguish gross margin, markup and net profit estimates.
