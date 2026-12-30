@@ -9,25 +9,25 @@ const manifest = JSON.parse(readFileSync(new URL("../manifest.webmanifest", impo
 
 test("public website has clear product sections and links into the workspace", () => {
   for (const id of ["platform", "how-it-works", "businesses", "about"]) {
-    assert.match(landing, new RegExp('id="' + id + '"'));
-    assert.match(landing, new RegExp('href="#' + id + '"'));
+    assert.ok(landing.includes('id="' + id + '"'));
+    assert.ok(landing.includes('href="#' + id + '"'));
   }
-  assert.ok((landing.match(/href="\\.\\/app\\.html"/g) || []).length >= 3);
+  assert.ok(landing.split('href="./app.html"').length - 1 >= 3);
   assert.ok(landing.includes('href="./src/styles/marketing.css"'));
   assert.ok(existsSync(new URL("../src/styles/marketing.css", import.meta.url)));
 });
 
 test("workspace is a separate app entry and keeps its application module", () => {
-  assert.match(workspace, /<title>Workspace \\| Quick Quote<\\/title>/);
-  assert.match(workspace, /src\\/main\\.js/);
-  assert.match(workspace, /href="\\.\\/"[^>]*>Visit website<\\/a>/);
-  assert.match(workspace, /id="list"/);
-  assert.match(workspace, /id="setup"/);
+  assert.ok(workspace.includes("<title>Workspace | Quick Quote</title>"));
+  assert.ok(workspace.includes('src/main.js'));
+  assert.ok(workspace.includes('href="./">Visit website</a>'));
+  assert.ok(workspace.includes('id="list"'));
+  assert.ok(workspace.includes('id="setup"'));
 });
 
 test("PWA opens the workspace and caches both public routes for offline use", () => {
   assert.equal(manifest.start_url, "./app.html");
-  assert.match(serviceWorker, /"\\.\\/index\\.html"/);
-  assert.match(serviceWorker, /"\\.\\/app\\.html"/);
-  assert.match(serviceWorker, /url\\.pathname\\.endsWith\\("\\/app\\.html"\\)/);
+  assert.ok(serviceWorker.includes('"./index.html"'));
+  assert.ok(serviceWorker.includes('"./app.html"'));
+  assert.ok(serviceWorker.includes('url.pathname.endsWith("/app.html")'));
 });
