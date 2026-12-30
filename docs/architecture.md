@@ -22,13 +22,20 @@ The supplied prototype is a single HTML document containing page markup, two ove
 | `src/core/storage.js` | Safe access to the existing `quote2` localStorage record |
 | `src/pricing/calculations.js` | Pure pricing, total, cost, gross-profit, budget and target-price calculations |
 | `src/quotes/quote-format.js` | Shared quote details, Rand formatting and WhatsApp message text |
+| `src/quotes/quote-manager.js` | Saved quote record creation, status changes, deletion and summary metrics |
+| `src/ui/dom.js` | Safe DOM creation and basic node helpers |
+| `src/ui/navigation.js` | Screen visibility and navigation state |
+| `src/ui/business-setup.js` | Business type and catalogue editor rendering |
+| `src/ui/quote-items.js` | Quote item quantity controls |
+| `src/ui/quote-preview.js` | Quote preview rendering |
+| `src/ui/quote-list.js` | Saved quote card rendering with injected actions |
 | `src/services/whatsapp.js` | Prefilled WhatsApp URL construction |
 | `src/services/clipboard.js` | Clipboard adapter with explicit success/failure results |
 | `src/styles/reset.css` | Original page reset and hidden-state rules |
 | `src/styles/base.css` | First-pass layout and component styles |
 | `src/styles/theme.css` | Original second-pass theme overrides; must load after `base.css` |
 
-These modules and the first CSS split have been extracted and committed, but the original UI has not yet been rewired to import them. The repository is not yet a runnable replacement for the supplied HTML.
+These modules and the first CSS split have been extracted and committed. The UI components are still standalone renderers: the original page has not yet been rewired to import them, and the repository is not yet a runnable replacement for the supplied HTML.
 
 See [module boundaries](module-boundaries.md) for dependency rules and compatibility decisions.
 
