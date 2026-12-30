@@ -5,15 +5,16 @@ on:
     branches:
       - main
       - "refactor/**"
-      - "feature/**"
-      - "product/**"
       - "design/**"
-      - "product/**"
       - "feature/**"
+      - "product/**"
   pull_request:
     branches:
       - main
       - "refactor/**"
+      - "design/**"
+      - "feature/**"
+      - "product/**"
 
 permissions:
   contents: read
