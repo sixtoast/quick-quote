@@ -31,6 +31,9 @@ export function createQuoteDetails({ business = {}, draft = {}, calculation, now
 
   if (extras) adjustments.push(["Transport / extras", formatRand(extras)]);
   if (discount) adjustments.push(["Discount", "-" + formatRand(discount)]);
+  const vatRate = Number(calculation.vatRate) || 0;
+  const vatAmount = Number(calculation.vatAmount) || 0;
+  if (vatRate > 0 && vatAmount > 0) adjustments.push(["VAT (" + vatRate + "%)", formatRand(vatAmount)]);
 
   return {
     business: business.biz || "My Business",
@@ -45,6 +48,8 @@ export function createQuoteDetails({ business = {}, draft = {}, calculation, now
       amount: formatRand(line.lineTotal)
     })),
     subtotal: formatRand(calculation.subtotal),
+    vatRate,
+    vatAmount: formatRand(vatAmount),
     adjustments,
     total: formatRand(calculation.total),
     depositPercent: Number(draft.dep) || 0,
