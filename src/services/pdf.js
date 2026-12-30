@@ -64,6 +64,16 @@ export function createQuotePdf(details, measureText) {
     put(details.contact, 50);
     down(16);
   }
+  if (details.address) {
+    wrap(details.address, 490, 10).forEach(line => {
+      put(line, 50, 10);
+      down(14);
+    });
+  }
+  if (details.vatNumber) {
+    put("VAT number: " + details.vatNumber, 50, 10);
+    down(14);
+  }
   down(14);
   put("QUOTE", 50, 13, true);
   down(20);
@@ -110,6 +120,25 @@ export function createQuotePdf(details, measureText) {
     put("Deposit to book (" + details.depositPercent + "%)", 330, 11, true, "0.06 0.42 0.29");
     right(details.deposit, 11, true, "0.06 0.42 0.29");
     down(22);
+  }
+  if (Object.values(details.payment || {}).some(Boolean)) {
+    down(10);
+    put("EFT PAYMENT DETAILS", 50, 11, true, "0.06 0.42 0.29");
+    down(17);
+    [
+      ["Bank", details.payment.bankName],
+      ["Account holder", details.payment.accountName],
+      ["Account number", details.payment.accountNumber],
+      ["Branch code", details.payment.branchCode],
+      ["Account type", details.payment.accountType],
+      ["Reference", details.payment.paymentReference]
+    ].forEach(([label, value]) => {
+      if (!value) return;
+      wrap(label + ": " + value, 490, 10).forEach(line => {
+        put(line, 50, 10);
+        down(14);
+      });
+    });
   }
   down(18);
   put("This quote is valid until " + details.validUntil + ".", 50);
