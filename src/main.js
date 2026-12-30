@@ -31,6 +31,8 @@ const draft = app.quote;
 let activeEditingQuoteId = null;
 business.ready = Boolean(business.ready);
 business.contact ??= "";
+business.vatEnabled ??= false;
+business.vatRate ??= 15;
 business.quotes ??= [];
 if (!business.cats[business.type]) business.type = BUSINESS_TYPES[0];
 
@@ -41,7 +43,8 @@ const calculate = () => calculateQuote({
   quantities: draft.qty,
   markup: draft.mark,
   extras: draft.extra,
-  discount: draft.disc
+  discount: draft.disc,
+  vatRate: business.vatEnabled ? business.vatRate : 0
 });
 const persist = () => app.persist();
 const setMessage = value => { $("msg").textContent = value; };
@@ -49,6 +52,8 @@ const setMessage = value => { $("msg").textContent = value; };
 function renderSetup() {
   $("biz").value = business.biz || "";
   $("contact").value = business.contact || "";
+  $("vatEnabled").checked = Boolean(business.vatEnabled);
+  $("vatRate").value = String(business.vatRate);
   $("badge").textContent = business.type.slice(0, 1);
 
   renderBusinessTypes({
