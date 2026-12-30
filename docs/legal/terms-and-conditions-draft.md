@@ -2,14 +2,15 @@
 
 **Status:** Working draft — not approved for publication  
 **Effective date:** [INSERT DATE AFTER APPROVAL]  
-**Provider:** [FULL LEGAL NAME / REGISTERED BUSINESS NAME]  
+**Trading name:** Digital Grove (unregistered business name; not a registered company)  
+**Provider:** [FULL LEGAL NAMES OF BOTH FOUNDERS, TRADING AS DIGITAL GROVE]  
 **Contact:** [SUPPORT EMAIL AND PHYSICAL ADDRESS]
 
 > Do not publish until bracketed details and product-specific commercial terms are completed, the live product is verified, and a South African attorney has reviewed this document. This draft is not legal advice and does not establish legal compliance.
 
 ## 1. About Quick Quote
 
-Quick Quote is a tool designed to help users prepare quotations and estimate certain pricing and gross-profit figures. The provider details above must be completed before the service is offered publicly.
+Quick Quote is a tool designed to help users prepare quotations and estimate certain pricing and gross-profit figures. It is operated by two individual founders trading under the working name Digital Grove, which is not currently a registered company. The founders' full legal names and contact details must be inserted before the service is offered publicly. Do not present Digital Grove as a registered company.
 
 ## 2. Acceptance and eligibility
 
@@ -67,7 +68,8 @@ The provider may update these terms when the service or law changes. The effecti
 
 ## 14. Provider contact
 
-Legal provider name: [FULL LEGAL NAME]  
+Trading name: Digital Grove (unregistered)  
+Legal provider / founder names: [FULL LEGAL NAMES OF BOTH FOUNDERS]  
 Registration number (if applicable): [DETAILS]  
 Physical / postal address: [ADDRESS]  
 Support email: [EMAIL]
@@ -76,7 +78,8 @@ Support email: [EMAIL]
 
 ## Publication blockers
 
-- Complete provider identity, address, support and legal contact details.
+- Insert both founders' full legal names and confirm the legally appropriate contracting-party description for an unregistered venture trading as Digital Grove.
+- Complete provider address, support and legal contact details.
 - Confirm eligibility, acceptable-use and user-content requirements.
 - Verify local-storage and sharing behaviour against production.
 - Confirm no subscription/payment features are exposed, or add reviewed commercial terms.
