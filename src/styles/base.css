@@ -42,3 +42,6 @@ input[type=range]{padding:0;accent-color:var(--teal)}
 .stats b{display:block;font-size:17px;overflow-wrap:anywhere}
 #edit .card{display:grid;grid-template-columns:1fr 1fr;gap:0 8px}#edit label:first-child,#edit button{grid-column:1/-1}#edit label{min-width:0}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+
+.storage-status{display:block;max-width:100%;margin-top:6px;padding:8px 10px;border-radius:9px;background:#FCE8E6;color:#8A1C13;font-size:13px;font-weight:700;overflow-wrap:anywhere}.storage-status[hidden]{display:none}

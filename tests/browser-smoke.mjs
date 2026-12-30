@@ -1,0 +1,138 @@
+import assert from "node:assert/strict";
+import { createServer } from "node:http";
+import { readFile } from "node:fs/promises";
+import { extname, resolve, sep } from "node:path";
+import { fileURLToPath } from "node:url";
+import { chromium } from "playwright";
+
+const root = resolve(fileURLToPath(new URL("../", import.meta.url)));
+const mime = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".webmanifest": "application/manifest+json", ".svg": "image/svg+xml" };
+const server = createServer(async (req, res) => {
+  try {
+    const pathname = decodeURIComponent(new URL(req.url, "http://localhost").pathname);
+    const path = resolve(root, "." + (pathname === "/" ? "/index.html" : pathname));
+    if (path !== root && !path.startsWith(root + sep)) throw new Error("Invalid path");
+    const data = await readFile(path);
+    res.writeHead(200, { "content-type": mime[extname(path)] || "application/octet-stream" });
+    res.end(data);
+  } catch {
+    res.writeHead(404);
+    res.end("Not found");
+  }
+});
+
+const business = {
+  biz: "Browser Test Studio",
+  type: "Other",
+  cats: { Other: [{ n: "Consultation", p: 500, c: 150 }] },
+  quotes: [{ id: "q1", reference: "QQ-TEST-001", client: "Test Customer", total: 500, status: "Draft", payments: [] }],
+  customers: [{ id: "c1", name: "Test Customer", phone: "0710000000", email: "test@example.com", address: "", notes: "" }],
+  expenses: [{ id: "e1", description: "Test supplies", amount: 50, date: "2026-12-30", category: "Materials", notes: "" }],
+  bankDetails: {}
+};
+const backup = {
+  app: "Quick Quote", schemaVersion: 1, exportedAt: "2026-12-30T12:00:00.000Z",
+  business: { ...business, biz: "Restored Test Studio" }
+};
+const browser = await chromium.launch({ headless: true });
+let failures = 0;
+const check = async (name, fn) => {
+  try { await fn(); console.log("PASS " + name); }
+  catch (error) { failures++; console.error("FAIL " + name + ": " + error.message); }
+};
+
+try {
+  await new Promise(resolveListen => server.listen(4173, "127.0.0.1", resolveListen));
+
+  await check("workspace boots and existing business records load", async () => {
+    const context = await browser.newContext();
+    await context.addInitScript(data => localStorage.setItem("quote2", JSON.stringify(data)), business);
+    const page = await context.newPage();
+    await page.goto("http://127.0.0.1:4173/app.html");
+    await page.locator("#biz").waitFor();
+    assert.equal(await page.locator("#biz").inputValue(), business.biz);
+    await page.getByRole("button", { name: /Saved/ }).click();
+    await page.locator("#quotes").getByText("QQ-TEST-001").waitFor();
+    await page.close(); await context.close();
+  });
+
+  await check("valid backup restores and persists", async () => {
+    const context = await browser.newContext();
+    await context.addInitScript(data => localStorage.setItem("quote2", JSON.stringify(data)), business);
+    const page = await context.newPage();
+    await page.goto("http://127.0.0.1:4173/app.html");
+    await page.getByRole("button", { name: /Saved/ }).click();
+    page.once("dialog", dialog => dialog.accept());
+    await page.locator("#restoreBackup").setInputFiles({ name: "valid-backup.json", mimeType: "application/json", buffer: Buffer.from(JSON.stringify(backup)) });
+    await page.getByText("Backup restored successfully.").waitFor();
+    assert.equal(await page.evaluate(() => JSON.parse(localStorage.getItem("quote2")).biz), "Restored Test Studio");
+    await page.close(); await context.close();
+  });
+
+  await check("malformed backup is rejected without replacing saved data", async () => {
+    const context = await browser.newContext();
+    await context.addInitScript(data => localStorage.setItem("quote2", JSON.stringify(data)), business);
+    const page = await context.newPage();
+    await page.goto("http://127.0.0.1:4173/app.html");
+    await page.getByRole("button", { name: /Saved/ }).click();
+    await page.locator("#restoreBackup").setInputFiles({ name: "invalid.json", mimeType: "application/json", buffer: Buffer.from("{bad json") });
+    await page.getByText("That file is not valid JSON.").waitFor();
+    assert.equal(await page.evaluate(() => JSON.parse(localStorage.getItem("quote2")).biz), business.biz);
+    await page.close(); await context.close();
+  });
+
+  await check("oversized backup is rejected", async () => {
+    const context = await browser.newContext();
+    await context.addInitScript(data => localStorage.setItem("quote2", JSON.stringify(data)), business);
+    const page = await context.newPage();
+    await page.goto("http://127.0.0.1:4173/app.html");
+    await page.getByRole("button", { name: /Saved/ }).click();
+    await page.locator("#restoreBackup").setInputFiles({ name: "oversized.json", mimeType: "application/json", buffer: Buffer.alloc(10 * 1024 * 1024 + 1, 32) });
+    await page.getByText("Backup files must be 10 MB or smaller.").waitFor();
+    assert.equal(await page.evaluate(() => JSON.parse(localStorage.getItem("quote2")).biz), business.biz);
+    await page.close(); await context.close();
+  });
+
+  await check("quota errors are surfaced to the user", async () => {
+    const context = await browser.newContext();
+    await context.addInitScript(data => {
+      localStorage.setItem("quote2", JSON.stringify(data));
+      const original = Storage.prototype.setItem;
+      Storage.prototype.setItem = function(key, value) {
+        if (key === "quote2") { const error = new Error("storage full"); error.name = "QuotaExceededError"; throw error; }
+        return original.call(this, key, value);
+      };
+    }, business);
+    const page = await context.newPage();
+    await page.goto("http://127.0.0.1:4173/app.html");
+    await page.locator("#biz").fill("Unsaved Change");
+    await page.getByText(/browser storage is full/).waitFor();
+    assert.equal(await page.evaluate(() => JSON.parse(localStorage.getItem("quote2")).biz), business.biz);
+    await page.close(); await context.close();
+  });
+
+  await check("malformed existing local data is preserved and warned", async () => {
+    const context = await browser.newContext();
+    await context.addInitScript(() => localStorage.setItem("quote2", "{broken"));
+    const page = await context.newPage();
+    await page.goto("http://127.0.0.1:4173/app.html");
+    await page.locator("#biz").fill("Do not overwrite");
+    await page.getByText(/Existing business data could not be read/).waitFor();
+    assert.equal(await page.evaluate(() => localStorage.getItem("quote2")), "{broken");
+    await page.close(); await context.close();
+  });
+
+  await check("unavailable browser storage is surfaced", async () => {
+    const context = await browser.newContext();
+    await context.addInitScript(() => Object.defineProperty(window, "localStorage", { configurable: true, get() { throw new DOMException("Blocked", "SecurityError"); } }));
+    const page = await context.newPage();
+    await page.goto("http://127.0.0.1:4173/app.html");
+    await page.locator("#biz").fill("Not persisted");
+    await page.getByText(/browser storage is unavailable/).waitFor();
+    await page.close(); await context.close();
+  });
+} finally {
+  await browser.close();
+  server.close();
+}
+if (failures) process.exitCode = 1;

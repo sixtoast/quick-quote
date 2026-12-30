@@ -1,5 +1,5 @@
 import { createBusinessCatalog, BUSINESS_TYPES } from "../data/business-templates.js";
-import { loadBusinessState, saveBusinessState } from "./storage.js";
+import { inspectBusinessState, saveBusinessState } from "./storage.js";
 
 export function createInitialBusinessState() {
   return {
@@ -24,17 +24,24 @@ export function createQuoteDraft() {
 
 /**
  * Creates the same S/Q state shape used by the original prototype.
- * Pass a Storage-compatible object to load and persist the legacy quote2 data.
+ * Existing unreadable browser data is preserved and never overwritten.
  */
 export function createAppState(storage = null) {
-  const business = loadBusinessState(storage) ?? createInitialBusinessState();
+  const loaded = inspectBusinessState(storage);
+  const business = loaded.state ?? createInitialBusinessState();
   const quote = createQuoteDraft();
+  let writesBlocked = loaded.reason === "invalid-existing-data" || loaded.reason === "read-failed";
 
   return {
     business,
     quote,
-    persist() {
-      return saveBusinessState(business, storage);
+    persist({ recoverInvalidData = false } = {}) {
+      if (writesBlocked && !recoverInvalidData) {
+        return { saved: false, reason: "invalid-existing-data" };
+      }
+      const result = saveBusinessState(business, storage);
+      if (result.saved && recoverInvalidData) writesBlocked = false;
+      return result;
     },
     resetQuote() {
       return Object.assign(quote, createQuoteDraft());

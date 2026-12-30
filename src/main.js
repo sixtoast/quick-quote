@@ -59,7 +59,26 @@ const calculate = () => calculateQuote({
   discount: draft.disc,
   vatRate: business.vatEnabled ? business.vatRate : 0
 });
-const persist = () => app.persist();
+const persist = () => {
+  const result = app.persist();
+  const warning = documentRef.getElementById("storageStatus");
+  if (warning) {
+    if (result.saved) {
+      warning.hidden = true;
+      warning.textContent = "";
+      warning.dataset.state = "";
+    } else {
+      warning.hidden = false;
+      warning.dataset.state = "error";
+      warning.textContent = result.reason === "quota"
+        ? "Changes are not saved: this device's browser storage is full. Export a backup before clearing any data."
+        : result.reason === "invalid-existing-data"
+          ? "Existing business data could not be read. It has been left untouched to prevent accidental data loss. Do not clear this site's browser data."
+          : "Changes are not saved: browser storage is unavailable. Check browser privacy settings and export a backup if possible.";
+    }
+  }
+  return result;
+};
 const setMessage = value => { $("msg").textContent = value; };
 
 function renderSetup() {
@@ -619,6 +638,7 @@ $("restoreBackup").addEventListener("change", async event => {
   const file = event.target.files?.[0];
   if (!file) return;
   try {
+    if (file.size > 10 * 1024 * 1024) throw new RangeError("Backup files must be 10 MB or smaller.");
     const parsed = JSON.parse(await file.text());
     const restored = restoreBusinessBackup(parsed);
     if (!globalThis.confirm("This will replace all current Quick Quote business data on this device. Continue only if you have a backup of the current data.")) return;
@@ -628,7 +648,14 @@ $("restoreBackup").addEventListener("change", async event => {
     business.expenses ??= [];
     business.customers ??= [];
     business.quotes ??= [];
-    const saved = persist();
+    const saved = app.persist({ recoverInvalidData: true });
+    const warning = documentRef.getElementById("storageStatus");
+    if (warning) {
+      warning.hidden = saved.saved;
+      warning.textContent = saved.saved ? "" : saved.reason === "quota"
+        ? "Changes are not saved: this device's browser storage is full. Export a backup before clearing any data."
+        : "Changes are not saved: browser storage is unavailable. Check browser privacy settings and export a backup if possible.";
+    }
     if (!saved.saved) {
       for (const key of Object.keys(business)) delete business[key];
       Object.assign(business, previousBusiness);

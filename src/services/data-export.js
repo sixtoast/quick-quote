@@ -1,22 +1,80 @@
 export const BACKUP_SCHEMA_VERSION = 1;
 
+const isRecord = value => value !== null && typeof value === "object" && !Array.isArray(value);
+const isOptionalText = value => value == null || typeof value === "string";
+const isOptionalAmount = value => value == null || (Number.isFinite(Number(value)) && Number(value) >= 0);
+
+function validateBusinessData(business) {
+  if (!isRecord(business) || !isRecord(business.cats) ||
+      !Array.isArray(business.quotes) || !Array.isArray(business.customers) ||
+      !Array.isArray(business.expenses)) {
+    throw new TypeError("The backup is missing required business records.");
+  }
+
+  for (const [category, items] of Object.entries(business.cats)) {
+    if (typeof category !== "string" || !Array.isArray(items) ||
+        items.some(item => !isRecord(item) ||
+          typeof (item.n ?? item.name) !== "string" ||
+          !isOptionalAmount(item.p ?? item.price) ||
+          !isOptionalAmount(item.c ?? item.cost))) {
+      throw new TypeError("The backup contains an invalid product or service catalogue.");
+    }
+  }
+
+  for (const quote of business.quotes) {
+    if (!isRecord(quote) || !isOptionalText(quote.client) ||
+        !isOptionalText(quote.status) || !isOptionalAmount(quote.total) ||
+        (quote.payments != null && (!Array.isArray(quote.payments) ||
+          quote.payments.some(payment => !isRecord(payment) ||
+            !Number.isFinite(Number(payment.amount)) || Number(payment.amount) <= 0)))) {
+      throw new TypeError("The backup contains an invalid saved quote or payment.");
+    }
+  }
+
+  for (const customer of business.customers) {
+    if (!isRecord(customer) || typeof customer.name !== "string" ||
+        !isOptionalText(customer.phone) || !isOptionalText(customer.email) ||
+        !isOptionalText(customer.address) || !isOptionalText(customer.notes)) {
+      throw new TypeError("The backup contains an invalid customer record.");
+    }
+  }
+
+  for (const expense of business.expenses) {
+    if (!isRecord(expense) || typeof expense.description !== "string" ||
+        !Number.isFinite(Number(expense.amount)) || Number(expense.amount) <= 0 ||
+        !isOptionalText(expense.date) || !isOptionalText(expense.category) ||
+        !isOptionalText(expense.notes)) {
+      throw new TypeError("The backup contains an invalid expense record.");
+    }
+  }
+
+  if (business.bankDetails != null && !isRecord(business.bankDetails)) {
+    throw new TypeError("The backup contains invalid banking details.");
+  }
+
+  return business;
+}
+
 export function createBusinessBackup(business, now = new Date()) {
+  const exportedAt = new Date(now);
+  if (Number.isNaN(exportedAt.getTime())) throw new TypeError("A valid export date is required.");
+  validateBusinessData(business);
   return {
     app: "Quick Quote",
     schemaVersion: BACKUP_SCHEMA_VERSION,
-    exportedAt: now.toISOString(),
+    exportedAt: exportedAt.toISOString(),
     business: structuredClone(business)
   };
 }
 
 export function validateBusinessBackup(value) {
-  if (!value || typeof value !== "object" || value.app !== "Quick Quote" ||
-      value.schemaVersion !== BACKUP_SCHEMA_VERSION || !value.business ||
-      typeof value.business !== "object" || !value.business.cats ||
-      !Array.isArray(value.business.quotes) || !Array.isArray(value.business.customers) ||
-      !Array.isArray(value.business.expenses)) {
+  if (!isRecord(value) || value.app !== "Quick Quote" ||
+      value.schemaVersion !== BACKUP_SCHEMA_VERSION ||
+      typeof value.exportedAt !== "string" ||
+      Number.isNaN(Date.parse(value.exportedAt))) {
     throw new TypeError("This is not a supported Quick Quote backup file.");
   }
+  validateBusinessData(value.business);
   return value;
 }
 
