@@ -39,7 +39,12 @@ export function renderQuoteList({
     status.addEventListener("change", () => onStatusChange(index, status.value));
 
     const followUp = createElement(document, "button", "Copy follow-up message", "main alt");
-    followUp.addEventListener("click", () => onFollowUp(index, quote, businessName));
+    const feedback = createElement(document, "small", "");
+    followUp.addEventListener("click", async () => {
+      feedback.textContent = "Copying…";
+      const result = await onFollowUp(index, quote, businessName);
+      feedback.textContent = result?.copied ? "Copied." : "Couldn't copy the follow-up message.";
+    });
     const remove = createElement(document, "button", "Delete", "alt");
     remove.addEventListener("click", () => {
       if (remove.dataset.confirmDelete === "true") {
@@ -50,7 +55,7 @@ export function renderQuoteList({
       remove.textContent = "Tap again to delete";
     });
 
-    card.append(top, date, status, followUp, remove);
+    card.append(top, date, status, followUp, feedback, remove);
     container.append(card);
   });
 
