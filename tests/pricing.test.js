@@ -110,3 +110,17 @@ test("does not add VAT when disabled and clamps invalid VAT rates", () => {
   assert.equal(capped.vatRate, 100);
   assert.equal(capped.total, 200);
 });
+
+
+test("assesses budget profitability before VAT while checking the full customer total", () => {
+  const result = assessBudget({
+    budget: 115,
+    extras: 0,
+    itemCost: 105,
+    quotedTotal: 126.5,
+    vatRate: 15
+  });
+  assert.equal(result.fitsQuote, false);
+  assert.equal(result.profitable, false);
+  assert.equal(result.grossProfit, -5);
+});
