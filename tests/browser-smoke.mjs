@@ -111,6 +111,30 @@ try {
     await context.close();
   });
 
+  await check("workspace landmarks, form labels and navigation contrast are accessible", async () => {
+    const page = await browser.newPage();
+    await page.goto("http://127.0.0.1:4173/app.html");
+    assert.equal(await page.getByRole("main").count(), 1);
+    assert.equal(await page.getByRole("navigation", { name: "Workspace navigation" }).count(), 1);
+    assert.equal(await page.locator("#pageTitle").count(), 1);
+    await page.getByRole("button", { name: /Settings/ }).click();
+    const unlabeled = await page.evaluate(() => [...document.querySelectorAll("input:not([type=hidden]), select, textarea")]
+      .filter(element => !element.labels?.length && !element.getAttribute("aria-label") && !element.getAttribute("aria-labelledby"))
+      .map(element => element.id || element.outerHTML.slice(0, 80)));
+    assert.deepEqual(unlabeled, []);
+    const color = await page.locator(".nav-copy small").first().evaluate(element => getComputedStyle(element).color);
+    const contrast = await page.evaluate(rgb => {
+      const channels = rgb.match(/\\d+/g).slice(0, 3).map(Number).map(value => {
+        const channel = value / 255;
+        return channel <= 0.04045 ? channel / 12.92 : ((channel + 0.055) / 1.055) ** 2.4;
+      });
+      const luminance = 0.2126 * channels[0] + 0.7152 * channels[1] + 0.0722 * channels[2];
+      return (1.05) / (luminance + 0.05);
+    }, color);
+    assert.ok(contrast >= 4.5, "small navigation text should meet WCAG AA contrast against white");
+    await page.close();
+  });
+
   await check("quote, customer, PDF, WhatsApp, payment and expense workflows remain connected", async () => {
     const context = await browser.newContext({ acceptDownloads: true });
     await context.addInitScript(data => localStorage.setItem("quote2", JSON.stringify(data)), business);
