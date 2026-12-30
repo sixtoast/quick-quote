@@ -622,13 +622,18 @@ $("restoreBackup").addEventListener("change", async event => {
     const parsed = JSON.parse(await file.text());
     const restored = restoreBusinessBackup(parsed);
     if (!globalThis.confirm("This will replace all current Quick Quote business data on this device. Continue only if you have a backup of the current data.")) return;
+    const previousBusiness = structuredClone(business);
     for (const key of Object.keys(business)) delete business[key];
     Object.assign(business, restored);
     business.expenses ??= [];
     business.customers ??= [];
     business.quotes ??= [];
     const saved = persist();
-    if (!saved.saved) throw new Error("The restored data could not be saved in this browser.");
+    if (!saved.saved) {
+      for (const key of Object.keys(business)) delete business[key];
+      Object.assign(business, previousBusiness);
+      throw new Error("The restored data could not be saved in this browser. Your previous in-memory data has been kept.");
+    }
     renderSetup();
     renderSavedQuotes();
     renderCustomers();
