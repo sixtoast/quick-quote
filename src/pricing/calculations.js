@@ -31,7 +31,8 @@ export function calculateQuote({
   quantities = [],
   markup = 1,
   extras = 0,
-  discount = 0
+  discount = 0,
+  vatRate = 0
 } = {}) {
   let subtotal = 0;
   let itemCost = 0;
@@ -58,9 +59,13 @@ export function calculateQuote({
 
   const extraTotal = toNonNegativeNumber(extras);
   const discountTotal = toNonNegativeNumber(discount);
-  const total = Math.max(0, subtotal + extraTotal - discountTotal);
-  const grossProfit = total - extraTotal - itemCost;
-  const marginBase = total - extraTotal;
+  const preVatTotal = Math.max(0, subtotal + extraTotal - discountTotal);
+  const safeVatRate = Number.isFinite(Number(vatRate)) ? Math.min(100, Math.max(0, Number(vatRate))) : 0;
+  const vatAmount = Math.round(preVatTotal * safeVatRate) / 100;
+  const total = Math.round((preVatTotal + vatAmount) * 100) / 100;
+  // VAT collected is not treated as business revenue or gross profit.
+  const grossProfit = preVatTotal - extraTotal - itemCost;
+  const marginBase = preVatTotal - extraTotal;
   const grossMarginPercent = marginBase > 0
     ? (grossProfit / marginBase) * 100
     : 0;
@@ -70,6 +75,9 @@ export function calculateQuote({
     subtotal,
     extras: extraTotal,
     discount: discountTotal,
+    preVatTotal,
+    vatRate: safeVatRate,
+    vatAmount,
     total,
     itemCost,
     grossProfit,
