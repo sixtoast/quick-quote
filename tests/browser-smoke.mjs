@@ -72,6 +72,33 @@ try {
     await page.close();
   });
 
+  await check("dedicated workspace pages render their own records", async () => {
+    const context = await browser.newContext();
+    await context.addInitScript(data => localStorage.setItem("quote2", JSON.stringify(data)), business);
+    const page = await context.newPage({ viewport: { width: 1365, height: 900 } });
+    await page.goto("http://127.0.0.1:4173/app.html");
+    const nav = page.getByRole("navigation", { name: "Workspace navigation" });
+    for (const [label, title] of [["Quotes", "Quotes"], ["Payments", "Payments"], ["Expenses", "Expenses"], ["Reports", "Reports"], ["Settings", "Settings"]]) {
+      await nav.getByRole("button", { name: new RegExp(label) }).click();
+      await page.locator("#pageTitle").getByText(title).waitFor();
+      assert.equal(await nav.getByRole("button", { name: new RegExp(label) }).getAttribute("aria-current"), "true");
+    }
+    await nav.getByRole("button", { name: /Quotes/ }).click();
+    await page.locator("#quotesList").getByText("QQ-TEST-001").waitFor();
+    await nav.getByRole("button", { name: /Expenses/ }).click();
+    await page.locator("#expenseList").getByText(/Test supplies/).waitFor();
+    await nav.getByRole("button", { name: /Reports/ }).click();
+    await page.locator("#financeStats").waitFor();
+    await nav.getByRole("button", { name: /Settings/ }).click();
+    assert.equal(await page.locator("#biz").inputValue(), business.biz);
+    const duplicateIds = await page.evaluate(() => {
+      const ids = [...document.querySelectorAll("[id]")].map(node => node.id);
+      return ids.filter((id, index) => ids.indexOf(id) !== index);
+    });
+    assert.deepEqual(duplicateIds, []);
+    await context.close();
+  });
+
   await check("valid backup restores and persists", async () => {
     const context = await browser.newContext();
     await context.addInitScript(data => localStorage.setItem("quote2", JSON.stringify(data)), business);
