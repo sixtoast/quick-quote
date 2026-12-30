@@ -52,7 +52,7 @@ export function summariseMonth({ quotes = [], expenses = [], month }) {
     return sum + (quote.status === "Paid" && !(quote.payments || []).length ? 0 : Math.max(0, money(quote.total) - paid));
   }, 0));
   return {
-    month, received, expenses: spent, cashDifference: money(received - spent),
+    month, received, expenses: spent, cashDifference: Math.round((received - spent) * 100) / 100,
     outstanding, expenseCount: monthExpenses.length,
     expenseBreakdown: monthExpenses.reduce((result, expense) => {
       const category = expense.category || "Other";
