@@ -523,3 +523,7 @@ nav button[aria-current=true] span { opacity: 1; }
 .monthly-report { margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--line); }
 #backupMessage, #expenseMessage { min-height: 16px; color: var(--success); font-size: 10px; }
 @media (max-width: 420px) { .export-actions { grid-template-columns: minmax(0, 1fr); } .expense-row { grid-template-columns: minmax(0, 1fr) auto; } .expense-row button { grid-column: 1 / -1; justify-self: start; } }
+
+.workspace-site-link { color: var(--muted); font-size: 10px; font-weight: 700; text-decoration: none; }
+.workspace-site-link:hover { color: var(--forest-2); text-decoration: underline; }
+@media (max-width: 680px) { .workspace-site-link { display: none; } }

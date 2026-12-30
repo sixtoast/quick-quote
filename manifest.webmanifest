@@ -1,15 +1,15 @@
 {
   "id": "./",
-  "name": "Quick Quote",
+  "name": "Quick Quote Business Workspace",
   "short_name": "Quick Quote",
   "description": "Create clear customer quotes and understand your gross profit.",
   "lang": "en-ZA",
-  "start_url": "./",
+  "start_url": "./app.html",
   "scope": "./",
   "display": "standalone",
   "orientation": "any",
-  "background_color": "#F5F3EE",
-  "theme_color": "#14261F",
+  "background_color": "#F7F8F5",
+  "theme_color": "#183E32",
   "icons": [
     {
       "src": "./icons/quick-quote.svg",

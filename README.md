@@ -1,6 +1,6 @@
 # Quick Quote
 
-A lightweight quoting and gross-profit estimation tool for small businesses.
+A South African small-business platform in development, with a public marketing website at index.html and a separate business workspace at app.html. The product direction is a connected SaaS for pricing, quoting, customer management, payments and business insights.
 
 ## Current product
 

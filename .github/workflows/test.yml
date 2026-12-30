@@ -6,12 +6,15 @@ on:
       - main
       - "refactor/**"
       - "design/**"
-      - "design/**"
       - "feature/**"
+      - "product/**"
   pull_request:
     branches:
       - main
       - "refactor/**"
+      - "design/**"
+      - "feature/**"
+      - "product/**"
 
 permissions:
   contents: read

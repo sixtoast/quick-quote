@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "Small-business quoting and gross-profit estimation tool",
+  "description": "South African small-business platform for professional quoting and business management",
   "scripts": {
     "test": "node --test",
     "test:watch": "node --test --watch",
