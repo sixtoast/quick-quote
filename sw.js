@@ -1,7 +1,9 @@
 const CACHE_NAME = "quick-quote-shell-v5";
 const APP_SHELL = [
   "./",
-  "./index.html",\n  "./app.html",\n  "./src/styles/marketing.css",
+  "./index.html",
+  "./app.html",
+  "./src/styles/marketing.css",
   "./manifest.webmanifest",
   "./icons/quick-quote.svg",
   "./src/main.js",
@@ -62,7 +64,8 @@ self.addEventListener("fetch", event => {
     event.respondWith(
       fetch(request).catch(async () => {
         const cache = await caches.open(CACHE_NAME);
-        const fallback = url.pathname.endsWith("/app.html") ? "./app.html" : "./index.html";\n        return (await cache.match(fallback)) || Response.error();
+        const fallback = url.pathname.endsWith("/app.html") ? "./app.html" : "./index.html";
+        return (await cache.match(fallback)) || Response.error();
       })
     );
     return;
