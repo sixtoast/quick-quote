@@ -49,6 +49,8 @@ export function createQuoteSnapshot({ business = {}, draft = {}, customer = null
     total,
     status: "Sent",
     date: created.toLocaleDateString("en-GB"),
+    payments: [],
+    paymentDueDate: "",
     business: {
       name: String(business.biz || "My Business"),
       contact: String(business.contact || "").trim(),
@@ -159,6 +161,8 @@ export function replaceQuoteSnapshot(quotes, id, updatedSnapshot) {
     createdAt: existing.createdAt,
     date: existing.date,
     validUntil: existing.validUntil,
+    payments: Array.isArray(existing.payments) ? existing.payments : [],
+    paymentDueDate: existing.paymentDueDate || "",
     updatedAt: updatedSnapshot.updatedAt || new Date().toISOString()
   };
   return true;
