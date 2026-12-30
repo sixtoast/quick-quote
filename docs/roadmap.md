@@ -19,8 +19,8 @@
 
 ## Phase 2: Reliability and data integrity
 - [x] Add unit tests for totals, discounts, target margins, budget checks, quote formatting, deposit formatting and storage failure handling.
-- [ ] Store complete quote snapshots, including line items and financial inputs.
-- [ ] Add stable quote reference IDs.
+- [x] Store complete, versioned quote snapshots, including business/customer details, line items, unit costs, pricing inputs, totals, deposit and validity dates.
+- [x] Add stable quote IDs and human-readable references to new quote snapshots.
 - [ ] Support reopening and editing saved quotes.
 - [ ] Add explicit schema versioning and migrations.
 
