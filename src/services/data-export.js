@@ -27,7 +27,7 @@ export function restoreBusinessBackup(value) {
 
 const safeCell = value => {
   let text = value == null ? "" : String(value);
-  if (/^[\\s]*[=+\\-@]/.test(text)) text = "'" + text;
+  if (/^[\s]*[=+\-@]/.test(text)) text = "'" + text;
   return '"' + text.replace(/"/g, '""') + '"';
 };
 
@@ -36,7 +36,7 @@ export function recordsToCSV(records, columns) {
   for (const record of records) {
     rows.push(columns.map(column => safeCell(column.value(record))).join(","));
   }
-  return "\\uFEFF" + rows.join("\\r\\n");
+  return "\uFEFF" + rows.join("\r\n");
 }
 
 export function quotesToCSV(quotes) {
