@@ -20,7 +20,7 @@ test("CSV escapes quotes and protects spreadsheet formulas", () => {
   assert.match(csv, /'=HYPERLINK/);
   assert.match(csv, /""hello""/);
   assert.match(csv, /071,123/);
-  assert.ok(csv.startsWith("\\uFEFF"));
+  assert.ok(csv.startsWith("\uFEFF"));
 });
 
 test("exports quote, payment and expense ledgers", () => {
