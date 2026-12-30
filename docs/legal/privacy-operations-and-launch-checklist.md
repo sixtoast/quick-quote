@@ -13,9 +13,11 @@
 ## Before public launch
 
 ### Governance
-- [ ] Insert the full legal names of both founders and document that they currently operate under the unregistered trading name Digital Grove; do not identify it as a registered company.
-- [ ] Confirm with South African counsel the correct responsible-party and contracting-party wording for the unregistered venture.
-- [ ] Decide whether and when to register a suitable business entity; update contracts and notices if the structure changes.
+- [ ] Insert the full legal names of both founders and document that Digital Grove is the public-facing brand / trading name, not a registered company.
+- [ ] Record the founders' intended 50/50 ownership and profit-sharing arrangement in a separate founder agreement, including contributions, decision-making, deadlock, exit, IP ownership and dispute handling.
+- [ ] Confirm with a South African attorney the appropriate legal structure and who is the contracting provider / POPIA responsible party for each activity. Company registration is not assumed to be a launch prerequisite; do not describe the venture as a partnership or other legal form until confirmed.
+- [ ] Confirm with South African counsel the correct responsible-party and contracting-party wording for the founders' actual arrangement.
+- [ ] Decide with appropriate advice whether and when a separate entity would be useful; update contracts and notices if the legal structure changes.
 - [ ] Identify the responsible party / legal entity and its address.
 - [ ] Appoint and register an Information Officer and deputy where required; confirm current Information Regulator process.
 - [ ] Maintain an information inventory and record of processing activities.
