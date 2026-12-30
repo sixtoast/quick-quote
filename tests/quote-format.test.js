@@ -45,3 +45,23 @@ test("formats the same quote details as a WhatsApp message", () => {
   assert.match(message, /2 x R100 = R200/);
   assert.match(message, /\*TOTAL: R215\*/);
 });
+
+
+test("shows VAT as a separate line in customer-facing quote details", () => {
+  const details = createQuoteDetails({
+    business: { biz: "Bakes" },
+    draft: { client: "Sam" },
+    calculation: {
+      ...calculation,
+      preVatTotal: 200,
+      vatRate: 15,
+      vatAmount: 30,
+      total: 230
+    },
+    now: new Date("2026-12-30T12:00:00Z")
+  });
+  assert.deepEqual(details.adjustments, [["VAT (15%)", "R30"]]);
+  assert.equal(details.total, "R230");
+  assert.match(formatWhatsAppMessage(details), /VAT \(15%\): R30/);
+  assert.match(formatWhatsAppMessage(details), /\*TOTAL: R230\*/);
+});
