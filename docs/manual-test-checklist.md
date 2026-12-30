@@ -79,3 +79,18 @@ automated Node tests do not replace these interaction and visual checks.
 - [ ] Confirm customer history shows quote count, total quoted and paid total.
 - [ ] Edit an existing quote and confirm its customer link is preserved.
 - [ ] Confirm customer records and quote data remain browser-local and are not synced to another device.
+
+
+## Payment tracking and follow-ups
+
+- [ ] Record a partial payment and confirm the outstanding balance decreases correctly.
+- [ ] Record multiple payments and confirm the payment history shows each amount, date and method.
+- [ ] Reject zero, negative and over-balance payments.
+- [ ] Record the final balance and confirm the quote changes to Paid.
+- [ ] Mark a quote Paid manually and confirm the full remaining balance is recorded as a manual payment.
+- [ ] Set a payment due date and confirm an unpaid quote becomes overdue after that date.
+- [ ] Confirm a fully paid quote is not shown as overdue.
+- [ ] Confirm dashboard received, outstanding and overdue totals update after payment changes.
+- [ ] Confirm a WhatsApp payment reminder is offered only when a customer phone number is available and the balance is outstanding.
+- [ ] Edit a saved quote and confirm its payment history and due date are preserved.
+- [ ] Confirm payment data persists after reload and remains local to the browser/device.
