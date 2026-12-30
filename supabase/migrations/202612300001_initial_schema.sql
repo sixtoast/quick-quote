@@ -47,7 +47,7 @@ create table public.quotes (
  valid_until date, snapshot jsonb not null default '{}'::jsonb check(jsonb_typeof(snapshot)='object'),
  created_by uuid references auth.users(id) on delete set null, created_at timestamptz not null default now(), updated_at timestamptz not null default now(),
  unique(id,workspace_id), unique(workspace_id,reference),
- foreign key(customer_id,workspace_id) references public.customers(id,workspace_id) on delete set null
+ foreign key(customer_id,workspace_id) references public.customers(id,workspace_id) on delete restrict
 );
 create table public.quote_items (
  id uuid primary key default gen_random_uuid(), workspace_id uuid not null references public.workspaces(id) on delete cascade,
@@ -106,7 +106,8 @@ create policy "users create owned workspace" on public.workspaces for insert to 
 create policy "admins update workspace" on public.workspaces for update to authenticated using(public.has_workspace_role(id,array['owner','admin'])) with check(public.has_workspace_role(id,array['owner','admin']));
 create policy "owners delete workspace" on public.workspaces for delete to authenticated using(public.has_workspace_role(id,array['owner']));
 create policy "members read memberships" on public.workspace_members for select to authenticated using(public.is_workspace_member(workspace_id));
-create policy "owners manage memberships" on public.workspace_members for all to authenticated using(public.has_workspace_role(workspace_id,array['owner'])) with check(public.has_workspace_role(workspace_id,array['owner']));
+-- Membership changes are deliberately not client-writable yet. A future invitation
+-- flow must verify a signed, expiring invitation in a narrowly scoped server function.
 create policy "members read business profile" on public.business_profiles for select to authenticated using(public.is_workspace_member(workspace_id));
 create policy "admins manage business profile" on public.business_profiles for all to authenticated using(public.has_workspace_role(workspace_id,array['owner','admin'])) with check(public.has_workspace_role(workspace_id,array['owner','admin']));
 create policy "members read catalogue" on public.catalogue_items for select to authenticated using(public.is_workspace_member(workspace_id));
