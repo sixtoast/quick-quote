@@ -24,8 +24,11 @@ The supplied prototype is a single HTML document containing page markup, two ove
 | `src/quotes/quote-format.js` | Shared quote details, Rand formatting and WhatsApp message text |
 | `src/services/whatsapp.js` | Prefilled WhatsApp URL construction |
 | `src/services/clipboard.js` | Clipboard adapter with explicit success/failure results |
+| `src/styles/reset.css` | Original page reset and hidden-state rules |
+| `src/styles/base.css` | First-pass layout and component styles |
+| `src/styles/theme.css` | Original second-pass theme overrides; must load after `base.css` |
 
-These modules have been extracted and committed, but the original UI has not yet been rewired to import them. The repository is not yet a runnable replacement for the supplied HTML.
+These modules and the first CSS split have been extracted and committed, but the original UI has not yet been rewired to import them. The repository is not yet a runnable replacement for the supplied HTML.
 
 See [module boundaries](module-boundaries.md) for dependency rules and compatibility decisions.
 
