@@ -9,7 +9,7 @@ export function createExpense({ description, amount, date = new Date(), category
   if (!name) throw new TypeError("Enter an expense description.");
   if (!Number.isFinite(value) || value <= 0) throw new RangeError("Expense amount must be greater than zero.");
   const parsedDate = date instanceof Date ? date.toISOString().slice(0, 10) : String(date);
-  if (!/^\\d{4}-\\d{2}-\\d{2}$/.test(parsedDate) || Number.isNaN(Date.parse(parsedDate + "T00:00:00Z"))) {
+  const dateMatch = /^(\\d{4})-(\\d{2})-(\\d{2})$/.exec(parsedDate);\n  const parsed = dateMatch ? new Date(Date.UTC(Number(dateMatch[1]), Number(dateMatch[2]) - 1, Number(dateMatch[3]))) : null;\n  if (!parsed || parsed.toISOString().slice(0, 10) !== parsedDate) {
     throw new TypeError("Enter a valid expense date.");
   }
   return {
