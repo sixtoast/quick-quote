@@ -27,7 +27,7 @@
 ## Phase 3: Better small-business workflows
 - [x] Customer records with contact details, search, editing and deletion.
 - [x] Link saved quotes to customer records and show per-customer quote totals and paid totals.
-- [ ] Customer follow-up reminders and overdue payment workflow.
+- [x] Record full and partial payments against saved quotes, with payment method and history.\n- [x] Calculate received, outstanding and overdue balances; set payment due dates.\n- [x] Generate WhatsApp payment reminders for customers with a saved phone number (manual send).\n- [ ] Scheduled/background payment reminders and automated notifications.
 - [ ] Quote expiry and additional statuses.
 - [x] Add business contact/address/VAT-number profile and optional EFT details to quote outputs.
 - [ ] Business logo and custom terms.
