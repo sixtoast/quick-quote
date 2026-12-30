@@ -80,7 +80,8 @@ try {
     const nav = page.getByRole("navigation", { name: "Workspace navigation" });
     for (const [label, title] of [["Quotes", "Quotes"], ["Payments", "Payments"], ["Expenses", "Expenses"], ["Reports", "Reports"], ["Settings", "Settings"]]) {
       await nav.getByRole("button", { name: new RegExp(label) }).click();
-      await page.locator("#pageTitle").getByText(title).waitFor();
+      await page.locator("#pageTitle").waitFor();
+      assert.equal((await page.locator("#pageTitle").textContent()).trim(), title);
       assert.equal(await nav.getByRole("button", { name: new RegExp(label) }).getAttribute("aria-current"), "true");
     }
     await nav.getByRole("button", { name: /Quotes/ }).click();
