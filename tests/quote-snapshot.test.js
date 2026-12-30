@@ -44,6 +44,9 @@ test("creates a versioned quote snapshot with reproducible line and pricing inpu
     subtotal: 270,
     extras: 30,
     discount: 10,
+    preVatTotal: 290,
+    vatRate: 0,
+    vatAmount: 0,
     total: 290,
     itemCost: 90,
     grossProfit: 170,
@@ -90,6 +93,8 @@ test("restores an editable draft from a saved snapshot", () => {
   assert.equal(draft.client, "Ava");
   assert.equal(draft.dep, 50);
   assert.equal(draft.mark, 1.5);
+  assert.equal(draft.vatEnabled, false);
+  assert.equal(draft.vatRate, 15);
   assert.equal(draft.extra, "30");
   assert.equal(draft.disc, "10");
   assert.deepEqual(draft.qty, [2]);
@@ -126,4 +131,27 @@ test("replaces a saved quote in place while preserving identity and status", () 
 
 test("does not restore legacy quote records without snapshot data", () => {
   assert.throws(() => restoreQuoteDraft({ client: "Old", total: 100 }), TypeError);
+});
+
+
+test("stores and restores VAT details with the saved quote", () => {
+  const quote = createQuoteSnapshot({
+    business: { biz: "Bakes" },
+    draft: { client: "Ava", dep: 0, mark: 1 },
+    calculation: {
+      ...calculation,
+      preVatTotal: 290,
+      vatRate: 15,
+      vatAmount: 43.5,
+      total: 333.5
+    },
+    now: new Date("2026-12-30T10:00:00.000Z"),
+    id: "vat-quote-123456"
+  });
+  assert.equal(quote.pricing.vatRate, 15);
+  assert.equal(quote.pricing.vatAmount, 43.5);
+  assert.equal(quote.total, 333.5);
+  const restored = restoreQuoteDraft(quote);
+  assert.equal(restored.vatEnabled, true);
+  assert.equal(restored.vatRate, 15);
 });
