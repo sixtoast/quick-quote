@@ -23,7 +23,9 @@ const $ = id => {
   return node;
 };
 
-const app = createAppState(globalThis.localStorage);
+let browserStorage = null;
+try { browserStorage = globalThis.localStorage; } catch { /* Storage can be disabled by the browser. */ }
+const app = createAppState(browserStorage);
 const business = app.business;
 const draft = app.quote;
 business.ready = Boolean(business.ready);
