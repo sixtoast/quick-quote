@@ -23,7 +23,7 @@ Determine what happened, when it occurred, which systems and providers were invo
 
 ## 4. Notifications
 
-The responsible party must assess POPIA section 22 and other applicable legal and contractual duties with counsel. Where the section 22 notification threshold is met, the responsible party must notify the Information Regulator and affected data subjects as soon as reasonably possible, subject to statutory exceptions and any lawful directions. Do not delay required notification merely because the investigation is incomplete; provide information as it becomes available where appropriate.
+Under POPIA section 22, where there are reasonable grounds to believe personal information has been accessed or acquired by an unauthorised person, the responsible party must notify the Information Regulator and affected data subjects as soon as reasonably possible, subject to the statutory provisions. The Information Regulator's current guidance states that security compromises must be reported irrespective of assessed risk. Do not wait for a complete investigation or final confirmation before escalating and making required notifications. Submit notifications through the Regulator's current eServices process and update them as further facts become available. An operator must notify the responsible party immediately when it has reasonable grounds to believe a security compromise has occurred.
 
 ## 5. Closure
 
@@ -37,5 +37,6 @@ Document containment, notification decisions, remediation, user support, root ca
 - Hosting provider: [SUPPORT CONTACT]
 - Other operators: [CONTACTS]
 - Information Regulator: https://inforegulator.org.za/
+- Regulator eServices: https://eservices.inforegulator.org.za/
 
 **This is a draft operational template, not legal advice.**
