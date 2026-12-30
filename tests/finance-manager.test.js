@@ -10,7 +10,7 @@ test("validates and records expenses", () => {
   assert.equal(removeExpense(expenses, item.id), true);
   assert.equal(removeExpense(expenses, item.id), false);
   assert.throws(() => addExpense(expenses, { description: "", amount: 1 }), TypeError);
-  assert.throws(() => addExpense(expenses, { description: "Bad", amount: -1 }), RangeError);
+  assert.throws(() => addExpense(expenses, { description: "Bad", amount: -1 }), RangeError);\n  assert.throws(() => addExpense(expenses, { description: "Bad date", amount: 1, date: "2026-02-31" }), TypeError);
 });
 
 test("reports cash received and expenses by transaction month", () => {
