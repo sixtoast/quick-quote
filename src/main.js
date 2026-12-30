@@ -29,6 +29,9 @@ const app = createAppState(browserStorage);
 const business = app.business;
 const draft = app.quote;
 business.ready = Boolean(business.ready);
+business.contact ??= "";
+business.quotes ??= [];
+if (!business.cats[business.type]) business.type = BUSINESS_TYPES[0];
 
 const catalogue = () => business.cats[business.type] || [];
 const allItems = () => catalogue().concat(draft.custom);
