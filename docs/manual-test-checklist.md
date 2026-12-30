@@ -1,0 +1,54 @@
+# Manual regression checklist
+
+Use this checklist in a real browser after serving the project over HTTP. The
+automated Node tests do not replace these interaction and visual checks.
+
+## Setup
+
+- [ ] First visit opens the business setup screen.
+- [ ] Each business type can be selected.
+- [ ] Changing type loads that type's catalogue.
+- [ ] Business name and contact can be edited and persist after reload.
+- [ ] Item names, selling prices and costs can be edited.
+- [ ] Items can be added and removed.
+- [ ] The layout remains usable at a narrow mobile viewport.
+
+## Quote builder
+
+- [ ] Next opens the quote builder.
+- [ ] Client name can be entered.
+- [ ] Quantity can be changed by typing and by the plus/minus controls.
+- [ ] Zero quantity removes the item from the calculation.
+- [ ] Custom items can be added with a selling price and cost.
+- [ ] Extras increase the customer total but do not increase gross profit.
+- [ ] Discounts reduce the total and cannot make it negative.
+- [ ] Deposit percentage and amount are correct.
+- [ ] Profit target suggests a price without changing the quote until applied.
+- [ ] Budget feedback distinguishes affordability from a loss-making price.
+- [ ] Browser reload does not corrupt saved business settings.
+
+## Quote output
+
+- [ ] Preview shows the correct business, client, items, totals and validity date.
+- [ ] WhatsApp opens a prefilled message with the correct quote.
+- [ ] Copy quote reports success or a clear failure.
+- [ ] PDF downloads and opens as a valid PDF on desktop and mobile.
+- [ ] Saving creates a quote in the saved list.
+
+## Saved quotes
+
+- [ ] Won total includes Accepted and Paid quotes only.
+- [ ] Quoted total includes all saved quotes.
+- [ ] Win rate uses Accepted and Paid as wins.
+- [ ] Status can be changed and survives reload.
+- [ ] Follow-up message includes the correct client, amount and business.
+- [ ] Delete requires a second confirmation tap.
+- [ ] Make another quote returns to the builder with a fresh draft.
+
+## Compatibility and safety
+
+- [ ] Existing `quote2` localStorage data loads without being erased.
+- [ ] Storage-disabled/private browsing mode does not crash the app.
+- [ ] No browser console errors occur during the full workflow.
+- [ ] Keyboard navigation and visible focus are usable.
+- [ ] Reduced-motion preference is respected.
