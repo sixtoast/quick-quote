@@ -1,7 +1,7 @@
-const VALID_STATUSES = Object.freeze(["Sent", "Accepted", "Paid", "Declined"]);
+export const VALID_QUOTE_STATUSES = Object.freeze(["Sent", "Accepted", "Paid", "Declined"]);
 
 export function isValidQuoteStatus(status) {
-  return VALID_STATUSES.includes(status);
+  return VALID_QUOTE_STATUSES.includes(status);
 }
 
 /** Preserve the prototype's existing saved-quote record shape. */
