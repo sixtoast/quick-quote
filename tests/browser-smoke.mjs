@@ -51,7 +51,7 @@ try {
     await page.goto("http://127.0.0.1:4173/app.html");
     await page.locator("#biz").waitFor();
     assert.equal(await page.locator("#biz").inputValue(), business.biz);
-    await page.getByRole("button", { name: /Saved/ }).click();
+    await page.getByRole("button", { name: /Overview/ }).click();
     await page.locator("#quotes").getByText("QQ-TEST-001").waitFor();
     await page.close(); await context.close();
   });
@@ -61,7 +61,7 @@ try {
     await context.addInitScript(data => localStorage.setItem("quote2", JSON.stringify(data)), business);
     const page = await context.newPage();
     await page.goto("http://127.0.0.1:4173/app.html");
-    await page.getByRole("button", { name: /Saved/ }).click();
+    await page.getByRole("button", { name: /Overview/ }).click();
     page.once("dialog", dialog => dialog.accept());
     await page.locator("#restoreBackup").setInputFiles({ name: "valid-backup.json", mimeType: "application/json", buffer: Buffer.from(JSON.stringify(backup)) });
     await page.getByText("Backup restored successfully.").waitFor();
@@ -74,7 +74,7 @@ try {
     await context.addInitScript(data => localStorage.setItem("quote2", JSON.stringify(data)), business);
     const page = await context.newPage();
     await page.goto("http://127.0.0.1:4173/app.html");
-    await page.getByRole("button", { name: /Saved/ }).click();
+    await page.getByRole("button", { name: /Overview/ }).click();
     await page.locator("#restoreBackup").setInputFiles({ name: "invalid.json", mimeType: "application/json", buffer: Buffer.from("{bad json") });
     await page.getByText("That file is not valid JSON.").waitFor();
     assert.equal(await page.evaluate(() => JSON.parse(localStorage.getItem("quote2")).biz), business.biz);
@@ -86,7 +86,7 @@ try {
     await context.addInitScript(data => localStorage.setItem("quote2", JSON.stringify(data)), business);
     const page = await context.newPage();
     await page.goto("http://127.0.0.1:4173/app.html");
-    await page.getByRole("button", { name: /Saved/ }).click();
+    await page.getByRole("button", { name: /Overview/ }).click();
     await page.locator("#restoreBackup").setInputFiles({ name: "oversized.json", mimeType: "application/json", buffer: Buffer.alloc(10 * 1024 * 1024 + 1, 32) });
     await page.getByText("Backup files must be 10 MB or smaller.").waitFor();
     assert.equal(await page.evaluate(() => JSON.parse(localStorage.getItem("quote2")).biz), business.biz);
