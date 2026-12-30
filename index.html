@@ -56,6 +56,16 @@
                 <input id="contact" autocomplete="email" placeholder="Details shown on your quote">
               </div>
             </div>
+            <div class="field-grid">
+              <div class="field">
+                <label for="vatEnabled"><input id="vatEnabled" type="checkbox"> Apply VAT to quotes</label>
+              </div>
+              <div class="field">
+                <label for="vatRate">VAT rate (%)</label>
+                <input id="vatRate" type="number" min="0" max="100" step="0.1" inputmode="decimal" value="15">
+              </div>
+            </div>
+            <p class="supporting-copy">Optional setting. Confirm your VAT registration, applicable rate and treatment with SARS or your tax practitioner before issuing VAT invoices.</p>
           </div>
           <div class="form-block price-block">
             <div class="block-heading">
