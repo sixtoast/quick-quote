@@ -61,3 +61,9 @@ test("treats older manually-paid quotes as paid for balance summaries", () => {
     total: 120, paid: 120, balance: 0, paymentCount: 0
   });
 });
+
+test("rejects impossible calendar dates", () => {
+  const quote = { total: 100, status: "Sent", payments: [] };
+  assert.throws(() => setQuotePaymentDueDate(quote, "2026-02-31"), TypeError);
+});
+
