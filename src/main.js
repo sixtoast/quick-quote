@@ -648,7 +648,14 @@ $("restoreBackup").addEventListener("change", async event => {
     business.expenses ??= [];
     business.customers ??= [];
     business.quotes ??= [];
-    const saved = persist();
+    const saved = app.persist({ recoverInvalidData: true });
+    const warning = documentRef.getElementById("storageStatus");
+    if (warning) {
+      warning.hidden = saved.saved;
+      warning.textContent = saved.saved ? "" : saved.reason === "quota"
+        ? "Changes are not saved: this device's browser storage is full. Export a backup before clearing any data."
+        : "Changes are not saved: browser storage is unavailable. Check browser privacy settings and export a backup if possible.";
+    }
     if (!saved.saved) {
       for (const key of Object.keys(business)) delete business[key];
       Object.assign(business, previousBusiness);
