@@ -65,3 +65,17 @@ automated Node tests do not replace these interaction and visual checks.
 - [ ] Confirm WhatsApp sharing and Google Fonts are unavailable or degrade gracefully offline.
 - [ ] Update the app version and confirm the old service-worker cache is replaced.
 - [ ] Test install prompt, icon rendering and offline launch on current Android Chrome and iOS Safari.
+
+
+## Customer management
+
+- [ ] Add a customer with name, phone, email, address and notes; reload and confirm it persists.
+- [ ] Search customers by name, phone, email and address.
+- [ ] Edit a customer and confirm the same record is updated rather than duplicated.
+- [ ] Delete a customer and confirm saved quote snapshots remain available.
+- [ ] Create a quote from a customer card and confirm the customer is preselected.
+- [ ] Create a quote by typing a new customer name and confirm a customer record is created on save.
+- [ ] Select an existing customer in the quote name field and confirm the saved quote links to that customer.
+- [ ] Confirm customer history shows quote count, total quoted and paid total.
+- [ ] Edit an existing quote and confirm its customer link is preserved.
+- [ ] Confirm customer records and quote data remain browser-local and are not synced to another device.
