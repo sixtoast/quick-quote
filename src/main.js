@@ -113,7 +113,7 @@ function updateTotals() {
   const result = calculate();
   $("total").textContent = formatRand(result.total);
 
-  const marginBase = result.total - result.extras;
+  const marginBase = result.preVatTotal - result.extras;
   const margin = marginBase > 0 ? result.grossProfit / marginBase * 100 : 0;
   $("fill").style.width = Math.max(0, Math.min(100, margin * 2)) + "%";
   $("fill").style.background = margin < 15 ? "#FF8A7A" : margin < 30 ? "#FFC53D" : "#6FD3B0";
@@ -137,7 +137,8 @@ function updateTotals() {
     budget,
     extras: result.extras,
     itemCost: result.itemCost,
-    quotedTotal: result.total
+    quotedTotal: result.total,
+    vatRate: result.vatRate
   });
   $("usebud").hidden = !(assessment.valid && result.lines.length && !assessment.fitsQuote && assessment.profitable);
   $("budmsg").textContent = !budget || !result.lines.length
@@ -288,7 +289,7 @@ $("apply").addEventListener("click", () => {
 });
 $("usebud").addEventListener("click", () => {
   const result = calculate();
-  draft.disc = Math.max(0, Math.round((result.subtotal + result.extras - toNonNegativeNumber($("budget").value)) * 100) / 100);
+  draft.disc = Math.max(0, Math.round((result.subtotal + result.extras - toNonNegativeNumber($("budget").value) / (1 + result.vatRate / 100)) * 100) / 100);
   $("disc").value = String(draft.disc);
   updateTotals();
 });
@@ -329,7 +330,6 @@ $("save").addEventListener("click", () => {
     ...(activeEditingQuoteId ? { id: activeEditingQuoteId } : {})
   });
   if (activeEditingQuoteId) {
-    const existing = business.quotes.find(quote => quote.id === activeEditingQuoteId);
     if (!replaceQuoteSnapshot(business.quotes, activeEditingQuoteId, snapshot)) {
       setMessage("This quote could not be updated. It may have been deleted.");
       return;
