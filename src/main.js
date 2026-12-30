@@ -16,6 +16,8 @@ import { createNavigationController } from "./ui/navigation.js";
 import { findCustomer, upsertCustomer, removeCustomer } from "./customers/customer-manager.js";
 import { renderCustomerList } from "./ui/customer-list.js";
 import { getPaymentSummary, recordQuotePayment, setQuotePaymentDueDate } from "./payments/payment-manager.js";
+import { addExpense, removeExpense, summariseMonth } from "./finance/finance-manager.js";
+import { createBusinessBackup, restoreBusinessBackup, quotesToCSV, customersToCSV, paymentsToCSV, expensesToCSV } from "./services/data-export.js";
 
 const documentRef = globalThis.document;
 if (!documentRef) throw new Error("Quick Quote requires a browser document");
@@ -44,6 +46,7 @@ business.vatNumber ??= "";
 business.bankDetails ??= {};
 business.quotes ??= [];
 business.customers ??= [];
+business.expenses ??= [];
 if (!business.cats[business.type]) business.type = BUSINESS_TYPES[0];
 
 const catalogue = () => business.cats[business.type] || [];
@@ -204,7 +207,63 @@ function renderPreview() {
   $("wa").href = buildWhatsAppUrl(formatWhatsAppMessage(details));
 }
 
+function downloadTextFile(content, filename, type) {
+  const blob = new Blob([content], { type });
+  const url = URL.createObjectURL(blob);
+  const anchor = documentRef.createElement("a");
+  anchor.href = url;
+  anchor.download = filename;
+  anchor.click();
+  URL.revokeObjectURL(url);
+}
+
+function renderFinance() {
+  const monthInput = $("reportMonth");
+  if (!monthInput.value) monthInput.value = new Date().toISOString().slice(0, 7);
+  const report = summariseMonth({ quotes: business.quotes, expenses: business.expenses, month: monthInput.value });
+  $("financeStats").replaceChildren();
+  [
+    ["Received this month", report.received],
+    ["Expenses this month", report.expenses],
+    ["Cash difference", report.cashDifference],
+    ["Outstanding quotes", report.outstanding]
+  ].forEach(([label, amount]) => {
+    const card = documentRef.createElement("div");
+    const value = documentRef.createElement("b");
+    value.textContent = formatRand(amount);
+    card.append(value, documentRef.createTextNode(label));
+    $("financeStats").append(card);
+  });
+  const breakdown = Object.entries(report.expenseBreakdown);
+  $("expenseBreakdown").textContent = breakdown.length
+    ? "Expense categories: " + breakdown.map(([category, amount]) => category + " " + formatRand(amount)).join(" · ")
+    : "No expenses recorded for this month.";
+  $("expenseList").replaceChildren();
+  if (!business.expenses.length) $("expenseList").textContent = "No expenses recorded yet.";
+  business.expenses.forEach(expense => {
+    const row = documentRef.createElement("div");
+    row.className = "expense-row";
+    const detail = documentRef.createElement("span");
+    detail.textContent = expense.date + " · " + expense.description + " · " + expense.category;
+    const amount = documentRef.createElement("b");
+    amount.textContent = formatRand(expense.amount);
+    const remove = documentRef.createElement("button");
+    remove.type = "button";
+    remove.className = "alt";
+    remove.textContent = "Delete";
+    remove.addEventListener("click", () => {
+      if (!globalThis.confirm("Delete this expense record?")) return;
+      removeExpense(business.expenses, expense.id);
+      persist();
+      renderFinance();
+    });
+    row.append(detail, amount, remove);
+    $("expenseList").append(row);
+  });
+}
+
 function renderSavedQuotes() {
+  renderFinance();
   renderQuoteDashboard({
     document: documentRef,
     hero: $("hero"),
@@ -522,6 +581,67 @@ $("save").addEventListener("click", () => {
   $("dep").value = "0";
   show("list");
 });
+$("addExpense").addEventListener("click", () => {
+  try {
+    addExpense(business.expenses, {
+      description: $("expenseDescription").value,
+      amount: $("expenseAmount").value,
+      date: $("expenseDate").value || new Date(),
+      category: $("expenseCategory").value,
+      notes: $("expenseNotes").value
+    });
+    persist();
+    ["expenseDescription", "expenseAmount", "expenseNotes"].forEach(id => { $(id).value = ""; });
+    $("expenseMessage").textContent = "Expense recorded.";
+    renderFinance();
+  } catch (error) {
+    $("expenseMessage").textContent = error.message || "The expense could not be recorded.";
+  }
+});
+$("reportMonth").addEventListener("change", renderFinance);
+
+$("downloadBackup").addEventListener("click", () => {
+  const backup = createBusinessBackup(business);
+  downloadTextFile(JSON.stringify(backup, null, 2), "quick-quote-backup-" + new Date().toISOString().slice(0, 10) + ".json", "application/json");
+  $("backupMessage").textContent = "Full backup downloaded. Store it somewhere safe.";
+});
+const exportCSV = (id, makeCSV, filename, records) => {
+  $(id).addEventListener("click", () => {
+    downloadTextFile(makeCSV(records), filename, "text/csv;charset=utf-8");
+    $("backupMessage").textContent = filename + " downloaded.";
+  });
+};
+exportCSV("exportQuotes", quotesToCSV, "quick-quote-quotes.csv", business.quotes);
+exportCSV("exportCustomers", customersToCSV, "quick-quote-customers.csv", business.customers);
+exportCSV("exportPayments", paymentsToCSV, "quick-quote-payments.csv", business.quotes);
+exportCSV("exportExpenses", expensesToCSV, "quick-quote-expenses.csv", business.expenses);
+$("restoreBackup").addEventListener("change", async event => {
+  const file = event.target.files?.[0];
+  if (!file) return;
+  try {
+    const parsed = JSON.parse(await file.text());
+    const restored = restoreBusinessBackup(parsed);
+    if (!globalThis.confirm("This will replace all current Quick Quote business data on this device. Continue only if you have a backup of the current data.")) return;
+    for (const key of Object.keys(business)) delete business[key];
+    Object.assign(business, restored);
+    business.expenses ??= [];
+    business.customers ??= [];
+    business.quotes ??= [];
+    const saved = persist();
+    if (!saved.saved) throw new Error("The restored data could not be saved in this browser.");
+    renderSetup();
+    renderSavedQuotes();
+    renderCustomers();
+    $("backupMessage").textContent = "Backup restored successfully.";
+  } catch (error) {
+    $("backupMessage").textContent = error instanceof SyntaxError
+      ? "That file is not valid JSON."
+      : error.message || "The backup could not be restored.";
+  } finally {
+    event.target.value = "";
+  }
+});
+
 $("again").addEventListener("click", () => {
   activeEditingQuoteId = null;
   Object.assign(draft, app.resetQuote());
