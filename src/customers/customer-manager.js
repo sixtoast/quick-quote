@@ -28,10 +28,10 @@ export function upsertCustomer(customers, input, now = new Date()) {
     customers[existingIndex] = {
       ...existing,
       name,
-      phone: String(input.phone || "").trim(),
-      email: String(input.email || "").trim(),
-      address: String(input.address || "").trim(),
-      notes: String(input.notes || "").trim(),
+      phone: input.phone === undefined ? existing.phone : String(input.phone || "").trim(),
+      email: input.email === undefined ? existing.email : String(input.email || "").trim(),
+      address: input.address === undefined ? existing.address : String(input.address || "").trim(),
+      notes: input.notes === undefined ? existing.notes : String(input.notes || "").trim(),
       updatedAt: new Date(now).toISOString()
     };
     return customers[existingIndex];
