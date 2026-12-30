@@ -30,7 +30,7 @@ export function createAppState(storage = null) {
   const loaded = inspectBusinessState(storage);
   const business = loaded.state ?? createInitialBusinessState();
   const quote = createQuoteDraft();
-  const writesBlocked = loaded.reason === "invalid-existing-data";
+  const writesBlocked = loaded.reason === "invalid-existing-data" || loaded.reason === "read-failed";
 
   return {
     business,
