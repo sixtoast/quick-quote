@@ -1,5 +1,6 @@
 import { createElement } from "./dom.js";
 import { summariseQuotes } from "../quotes/quote-manager.js";
+import { summarisePayments } from "../payments/payment-manager.js";
 
 /** Render the prototype's won total, latest-quote bars and summary cards. */
 export function renderQuoteDashboard({
@@ -10,6 +11,7 @@ export function renderQuoteDashboard({
   formatMoney = value => String(value)
 }) {
   const summary = summariseQuotes(quotes);
+  const payments = summarisePayments(quotes);
   hero.replaceChildren();
   stats.replaceChildren();
 
@@ -39,6 +41,9 @@ export function renderQuoteDashboard({
 
   [
     ["Quoted", formatMoney(summary.quotedTotal)],
+    ["Received", formatMoney(payments.received)],
+    ["Outstanding", formatMoney(payments.outstanding)],
+    ["Overdue", formatMoney(payments.overdue)],
     ["Win rate", summary.winRatePercent + "%"]
   ].forEach(([label, value]) => {
     const card = createElement(document, "div", label);
