@@ -101,7 +101,7 @@ export function assessBudget({ budget, extras = 0, itemCost = 0, quotedTotal = 0
     valid: true,
     fitsQuote: amount >= quote,
     profitable: preVatBudget - extraTotal - costs >= 0,
-    grossProfit: preVatBudget - extraTotal - costs
+    grossProfit: Math.round((preVatBudget - extraTotal - costs) * 100) / 100
   };
 }
 
