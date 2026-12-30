@@ -66,7 +66,8 @@ export function renderQuoteList({
       remove.textContent = "Tap again to delete";
     });
 
-    actions.append(followUp, remove);\n    card.append(top, date, status, actions, feedback);
+    actions.append(followUp, remove);
+    card.append(top, date, status, actions, feedback);
     container.append(card);
   });
 
