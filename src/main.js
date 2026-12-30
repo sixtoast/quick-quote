@@ -15,6 +15,7 @@ import { renderQuoteDashboard } from "./ui/dashboard.js";
 import { createNavigationController } from "./ui/navigation.js";
 import { findCustomer, upsertCustomer, removeCustomer } from "./customers/customer-manager.js";
 import { renderCustomerList } from "./ui/customer-list.js";
+import { getPaymentSummary, recordQuotePayment, setQuotePaymentDueDate } from "./payments/payment-manager.js";
 
 const documentRef = globalThis.document;
 if (!documentRef) throw new Error("Quick Quote requires a browser document");
@@ -234,9 +235,53 @@ function renderSavedQuotes() {
       }
     },
     onStatusChange(index, status) {
-      updateQuoteStatus(business.quotes, index, status);
+      const quote = business.quotes[index];
+      if (status === "Paid" && quote) {
+        const balance = getPaymentSummary(quote).balance;
+        if (balance > 0) {
+          try { recordQuotePayment(quote, balance, { method: "Marked paid manually" }); }
+          catch (error) { setMessage(error.message); return; }
+        } else {
+          updateQuoteStatus(business.quotes, index, status);
+        }
+      } else {
+        updateQuoteStatus(business.quotes, index, status);
+      }
       persist();
       renderSavedQuotes();
+    },
+    onRecordPayment(index, amount, method) {
+      try {
+        const result = recordQuotePayment(business.quotes[index], amount, { method });
+        persist();
+        renderSavedQuotes();
+        return { ok: true, summary: result.summary };
+      } catch (error) {
+        return { ok: false, message: error.message };
+      }
+    },
+    onDueDateChange(index, dueDate) {
+      try {
+        setQuotePaymentDueDate(business.quotes[index], dueDate);
+        persist();
+        renderSavedQuotes();
+      } catch (error) {
+        setMessage(error.message);
+      }
+    },
+    onPaymentReminder(index, quote, summary) {
+      if (summary.balance <= 0) return "";
+      const customer = business.customers.find(record => record.id === quote.customer?.id);
+      const phone = quote.customer?.phone || customer?.phone || "";
+      if (!phone) return "";
+      const digits = String(phone).replace(/\\D/g, "");
+      const international = digits.startsWith("0") ? "27" + digits.slice(1) : digits;
+      const message = "Hi " + quote.client + ", a friendly reminder that " +
+        formatRand(summary.balance) + " remains outstanding on quote " +
+        (quote.reference || "") + " from " + (business.biz || "our business") +
+        (quote.paymentDueDate ? ". The payment due date was " + quote.paymentDueDate + "." : ".") +
+        " Please let me know if you need the payment details again. Thank you.";
+      return buildWhatsAppUrl(message, international);
     },
     async onFollowUp(index, quote, businessName) {
       const message = "Hi " + quote.client + ", just checking if you had a chance to look at your quote of " +
