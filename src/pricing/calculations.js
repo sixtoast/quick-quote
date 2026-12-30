@@ -85,11 +85,13 @@ export function calculateQuote({
   };
 }
 
-export function assessBudget({ budget, extras = 0, itemCost = 0, quotedTotal = 0 } = {}) {
+export function assessBudget({ budget, extras = 0, itemCost = 0, quotedTotal = 0, vatRate = 0 } = {}) {
   const amount = toNonNegativeNumber(budget);
   const extraTotal = toNonNegativeNumber(extras);
   const costs = toNonNegativeNumber(itemCost);
   const quote = toNonNegativeNumber(quotedTotal);
+  const rate = Number.isFinite(Number(vatRate)) ? Math.min(100, Math.max(0, Number(vatRate))) : 0;
+  const preVatBudget = amount / (1 + rate / 100);
 
   if (amount <= 0) {
     return { valid: false, fitsQuote: false, profitable: false, grossProfit: null };
@@ -98,8 +100,8 @@ export function assessBudget({ budget, extras = 0, itemCost = 0, quotedTotal = 0
   return {
     valid: true,
     fitsQuote: amount >= quote,
-    profitable: amount - extraTotal - costs >= 0,
-    grossProfit: amount - extraTotal - costs
+    profitable: preVatBudget - extraTotal - costs >= 0,
+    grossProfit: preVatBudget - extraTotal - costs
   };
 }
 
