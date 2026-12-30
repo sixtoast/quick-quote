@@ -469,3 +469,13 @@ nav button[aria-current=true] span { opacity: 1; }
   .customer-card { grid-template-columns: minmax(0, 1fr); }
   .customer-metrics { min-width: 0; }
 }
+
+
+.customer-history { grid-column: 1 / -1; padding-top: 10px; border-top: 1px solid var(--line); }
+.customer-history summary { color: var(--forest-2); font-size: 10px; }
+.customer-history-list { display: grid; gap: 7px; margin-top: 10px; }
+.customer-history-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 10px; border-radius: 7px; background: var(--surface-soft); }
+.customer-history-description { display: grid; min-width: 0; gap: 2px; }
+.customer-history-description b { font-size: 10px; overflow-wrap: anywhere; }
+.customer-history-description small { color: var(--muted); font-size: 9px; }
+.customer-history-row > b { flex: none; color: var(--forest); font-size: 10px; }
