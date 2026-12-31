@@ -100,3 +100,31 @@ a:focus-visible, button:focus-visible { outline: 3px solid #9bb79e; outline-offs
 @media (prefers-reduced-motion: reduce) {
   .feature, .steps article, .business-tags span, .header-cta, .desktop-nav a::after { transition: none; }
 }
+
+
+.mobile-menu { display: none; }
+.preview-disclaimer {
+  position: absolute; z-index: 2; right: 10px; bottom: 10px;
+  margin: 0; color: #87948a; font-size: 8px; letter-spacing: .02em;
+}
+@media (max-width: 760px) {
+  .mobile-menu { position: relative; display: block; }
+  .mobile-menu summary {
+    display: flex; min-height: 38px; align-items: center; gap: 8px;
+    padding: 8px 10px; border: 1px solid #cbd6ce; border-radius: 6px;
+    color: var(--green); cursor: pointer; font-size: 10px; font-weight: 700;
+    list-style: none;
+  }
+  .mobile-menu summary::-webkit-details-marker { display: none; }
+  .mobile-menu summary span { font-size: 15px; line-height: 1; }
+  .mobile-menu[open] summary span { transform: rotate(45deg); }
+  .mobile-menu-links {
+    position: absolute; z-index: 30; top: calc(100% + 9px); right: 0;
+    display: grid; min-width: 180px; gap: 2px; padding: 7px;
+    border: 1px solid var(--line); border-radius: 9px; background: #fff;
+    box-shadow: 0 16px 36px rgba(23,59,48,.14);
+  }
+  .mobile-menu-links a { padding: 10px 11px; border-radius: 5px; color: #40564a; font-size: 11px; font-weight: 650; }
+  .mobile-menu-links a:hover, .mobile-menu-links a:focus-visible { background: #eff4ee; }
+  .preview-disclaimer { right: 4px; bottom: 3px; font-size: 7px; }
+}
