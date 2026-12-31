@@ -188,11 +188,14 @@ create or replace function public.save_workspace_document(
 )
 returns table (saved_revision bigint)
 language plpgsql
-security invoker
+security definer
 set search_path = ''
-as $$
+as $
 declare current_revision bigint;
 begin
+  if not public.has_workspace_role(target_workspace, array['owner','admin','member']) then
+    raise exception 'Workspace edit permission required';
+  end if;
   if jsonb_typeof(next_payload) is distinct from 'object' then
     raise exception 'Workspace document must be a JSON object';
   end if;
@@ -231,3 +234,8 @@ end;
 $$;
 revoke all on function public.save_workspace_document(uuid, jsonb, bigint) from public, anon;
 grant execute on function public.save_workspace_document(uuid, jsonb, bigint) to authenticated;
+
+-- All document writes go through the revision-checking RPC. Direct table
+-- mutation would otherwise allow clients to bypass optimistic concurrency.
+revoke insert, update, delete on public.workspace_documents from anon, authenticated;
+grant select on public.workspace_documents to authenticated;
