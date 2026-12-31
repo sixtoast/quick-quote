@@ -124,3 +124,110 @@ create policy "members read expenses" on public.expenses for select to authentic
 create policy "members manage expenses" on public.expenses for all to authenticated using(public.has_workspace_role(workspace_id,array['owner','admin','member'])) with check(public.has_workspace_role(workspace_id,array['owner','admin','member']));
 create policy "members read audit" on public.audit_events for select to authenticated using(public.is_workspace_member(workspace_id));
 create policy "members append audit" on public.audit_events for insert to authenticated with check(public.is_workspace_member(workspace_id) and actor_user_id=(select auth.uid()));
+
+
+-- Prevent an administrator from transferring ownership by changing owner_user_id.
+create or replace function public.prevent_workspace_owner_change()
+returns trigger
+language plpgsql
+set search_path = ''
+as $$
+begin
+  if new.owner_user_id is distinct from old.owner_user_id then
+    raise exception 'Workspace ownership cannot be changed through this operation';
+  end if;
+  return new;
+end;
+$$;
+create trigger workspaces_owner_immutable
+before update on public.workspaces
+for each row execute function public.prevent_workspace_owner_change();
+
+-- Restrict helper execution to authenticated sessions. Policies invoke these
+-- functions as authenticated users; anonymous callers do not need them.
+revoke all on function public.is_workspace_member(uuid) from public, anon;
+revoke all on function public.has_workspace_role(uuid, text[]) from public, anon;
+grant execute on function public.is_workspace_member(uuid) to authenticated;
+grant execute on function public.has_workspace_role(uuid, text[]) to authenticated;
+revoke all on function public.add_workspace_owner_membership() from public, anon, authenticated;
+revoke all on function public.set_updated_at() from public, anon, authenticated;
+revoke all on function public.prevent_workspace_owner_change() from public, anon, authenticated;
+
+-- A single versioned document stores the existing application state during
+-- the first cloud-sync release. Normalized tables remain available for later
+-- staged migration; no browser record is uploaded without explicit consent.
+create table public.workspace_documents (
+  workspace_id uuid primary key references public.workspaces(id) on delete cascade,
+  payload jsonb not null check (jsonb_typeof(payload) = 'object'),
+  revision bigint not null default 1 check (revision > 0),
+  updated_by uuid not null references auth.users(id) on delete restrict,
+  updated_at timestamptz not null default now()
+);
+alter table public.workspace_documents enable row level security;
+create policy "members read workspace document"
+on public.workspace_documents for select to authenticated
+using (public.is_workspace_member(workspace_id));
+create policy "editors create workspace document"
+on public.workspace_documents for insert to authenticated
+with check (
+  updated_by = (select auth.uid())
+  and public.has_workspace_role(workspace_id, array['owner','admin','member'])
+);
+create policy "editors update workspace document"
+on public.workspace_documents for update to authenticated
+using (public.has_workspace_role(workspace_id, array['owner','admin','member']))
+with check (
+  updated_by = (select auth.uid())
+  and public.has_workspace_role(workspace_id, array['owner','admin','member'])
+);
+
+create or replace function public.save_workspace_document(
+  target_workspace uuid,
+  next_payload jsonb,
+  expected_revision bigint
+)
+returns table (saved_revision bigint)
+language plpgsql
+security invoker
+set search_path = ''
+as $$
+declare current_revision bigint;
+begin
+  if jsonb_typeof(next_payload) is distinct from 'object' then
+    raise exception 'Workspace document must be a JSON object';
+  end if;
+  if octet_length(next_payload::text) > 5000000 then
+    raise exception 'Workspace document exceeds the 5 MB limit';
+  end if;
+
+  select d.revision into current_revision
+  from public.workspace_documents d
+  where d.workspace_id = target_workspace
+  for update;
+
+  if not found then
+    if expected_revision <> 0 then
+      raise exception 'Workspace document revision conflict';
+    end if;
+    insert into public.workspace_documents(workspace_id, payload, revision, updated_by)
+    values(target_workspace, next_payload, 1, (select auth.uid()));
+    return query select 1::bigint;
+    return;
+  end if;
+
+  if current_revision <> expected_revision then
+    raise exception 'Workspace document revision conflict';
+  end if;
+
+  update public.workspace_documents
+  set payload = next_payload,
+      revision = current_revision + 1,
+      updated_by = (select auth.uid()),
+      updated_at = now()
+  where workspace_id = target_workspace;
+
+  return query select (current_revision + 1);
+end;
+$$;
+revoke all on function public.save_workspace_document(uuid, jsonb, bigint) from public, anon;
+grant execute on function public.save_workspace_document(uuid, jsonb, bigint) to authenticated;
