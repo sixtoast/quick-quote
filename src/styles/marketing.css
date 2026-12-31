@@ -128,3 +128,41 @@ a:focus-visible, button:focus-visible { outline: 3px solid #9bb79e; outline-offs
   .mobile-menu-links a:hover, .mobile-menu-links a:focus-visible { background: #eff4ee; }
   .preview-disclaimer { right: 4px; bottom: 3px; font-size: 7px; }
 }
+
+
+/* FAQ and footer system */
+.faq-section { display:grid; grid-template-columns:.85fr 1.15fr; gap:70px; align-items:start; }
+.faq-heading { position:sticky; top:118px; }
+.faq-heading h2 { margin-top:18px; }
+.faq-heading>p { max-width:310px; margin:20px 0 0; color:#68766d; font-size:13px; line-height:1.85; }
+.faq-list { border-top:1px solid #dfe6df; }
+.faq-item { border-bottom:1px solid #dfe6df; }
+.faq-item summary { position:relative; display:flex; align-items:center; justify-content:space-between; gap:20px; padding:21px 2px; color:#26392e; cursor:pointer; list-style:none; font:700 14px/1.45 var(--display); }
+.faq-item summary::-webkit-details-marker { display:none; }
+.faq-item summary span { position:relative; width:22px; height:22px; flex:none; border:1px solid #dbe4db; border-radius:50%; }
+.faq-item summary span::before,.faq-item summary span::after { content:""; position:absolute; top:10px; left:6px; width:8px; height:1px; background:#45634e; transition:transform .2s ease; }
+.faq-item summary span::after { transform:rotate(90deg); }
+.faq-item[open] summary span::after { transform:rotate(0); }
+.faq-item p { max-width:590px; margin:-3px 38px 22px 2px; color:#718077; font-size:12px; line-height:1.85; }
+.faq-item summary:focus-visible { outline:2px solid #9bb79e; outline-offset:4px; }
+.footer-main { display:grid; grid-template-columns:1.5fr 1fr .8fr; align-items:start; gap:45px; padding-block:36px; }
+.footer-identity p { max-width:260px; margin:13px 0 0; color:#839087; font-size:10px; }
+.footer-links { display:grid; justify-items:start; gap:10px; }
+.footer-links>span { margin-bottom:4px; color:#89958c; font-size:8px; font-weight:800; letter-spacing:.13em; }
+.footer-links a { color:#526258; font-size:10px; font-weight:600; }
+.footer-links a:hover { color:#1c4b38; }
+.footer-bottom { min-height:54px; }
+@media(max-width:760px) {
+  .faq-section { grid-template-columns:1fr; gap:30px; }
+  .faq-heading { position:static; }
+  .faq-heading>p { max-width:440px; margin-top:12px; }
+  .faq-item summary { padding-block:18px; font-size:12px; }
+  .faq-item p { margin-right:28px; font-size:11px; }
+  .footer-main { grid-template-columns:1fr 1fr; gap:28px 20px; padding-block:30px; }
+  .footer-identity { grid-column:1/-1; }
+  .footer-links { gap:9px; }
+}
+@media(max-width:420px) {
+  .faq-item summary { font-size:11px; }
+  .footer-main { grid-template-columns:1fr 1fr; }
+}
