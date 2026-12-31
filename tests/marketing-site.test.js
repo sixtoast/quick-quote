@@ -15,6 +15,9 @@ test("public website has clear product sections and links into the workspace", (
   assert.ok(landing.split('href="./app.html"').length - 1 >= 3);
   assert.ok(landing.includes('href="./src/styles/marketing.css"'));
   assert.ok(existsSync(new URL("../src/styles/marketing.css", import.meta.url)));
+  assert.ok(landing.includes('class="mobile-menu"'));
+  assert.ok(landing.includes("Illustrative workspace preview"));
+  assert.ok(!landing.includes("MONDAY, 30 DECEMBER"));
 });
 
 test("workspace is a separate app entry and keeps its application module", () => {
