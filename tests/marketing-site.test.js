@@ -30,6 +30,7 @@ test("workspace is a separate app entry and keeps its application module", () =>
   assert.ok(workspace.includes('href="./">Visit website</a>'));
   assert.ok(workspace.includes('id="list"'));
   assert.ok(workspace.includes('id="setup"'));
+  assert.doesNotMatch(landing + workspace, /[⚙✳♙]/u);
 });
 
 test("PWA opens the workspace and caches both public routes for offline use", () => {
