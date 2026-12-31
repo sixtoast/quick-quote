@@ -17,6 +17,9 @@ test("public website has clear product sections and links into the workspace", (
   assert.ok(existsSync(new URL("../src/styles/marketing.css", import.meta.url)));
   assert.ok(landing.includes('class="mobile-menu"'));
   assert.ok(landing.includes("Illustrative workspace preview"));
+  const marketingStyles = readFileSync(new URL("../src/styles/marketing.css", import.meta.url), "utf8");
+  assert.ok(marketingStyles.includes(".dashboard-window .preview-disclaimer {\n  position: static;"));
+  assert.ok(marketingStyles.includes("text-align: right;"));
   assert.ok(landing.includes('class="section-title"><div class="eyebrow">THE PLATFORM / 02</div>'));
   assert.ok(!landing.includes("MONDAY, 30 DECEMBER"));
   assert.equal((landing.match(/class="faq-item"/g) || []).length, 5);
