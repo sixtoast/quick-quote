@@ -258,3 +258,12 @@ a:focus-visible, button:focus-visible { outline: 3px solid #9bb79e; outline-offs
 @media (max-width: 420px) {
   .platform-section .section-title h2 { font-size: 44px; }
 }
+
+/* Workflow markers use one typographic system rather than platform-dependent glyphs. */
+.step-icon {
+  display: grid; place-items: center; width: 42px; height: 42px;
+  margin: 22px 0 18px; border: 1px solid #d8e2d8; border-radius: 7px;
+  background: #edf2ec; color: var(--green);
+  font: 800 11px/1 var(--display); letter-spacing: .08em;
+}
+@media (max-width: 760px) { .step-icon { margin: 16px 0 13px; } }
