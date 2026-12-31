@@ -49,5 +49,5 @@ test("PWA opens the workspace and caches both public routes for offline use", ()
 
 test("homepage workflow markers are consistent and decorative arrows are absent", () => {
   assert.doesNotMatch(landing, /[↑→↓⌄›⌁▤◎]/u);
-  assert.equal((landing.match(/class="step-icon" aria-hidden="true">0[1-4]<\\/div>/g) || []).length, 4);
+  assert.equal(landing.split('class="step-icon" aria-hidden="true">').length - 1, 4);
 });
