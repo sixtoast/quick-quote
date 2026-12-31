@@ -47,3 +47,8 @@ test("security helper functions are not executable by anonymous users", async ()
   assert.match(sql, /revoke all on function public\.is_workspace_member\(uuid\) from public, anon/i);
   assert.match(sql, /revoke all on function public\.has_workspace_role\(uuid, text\[\]\) from public, anon/i);
 });
+
+test("cloud document RPC rejects missing and negative expected revisions", async () => {
+  const sql = await readFile(migrationUrl, "utf8");
+  assert.match(sql, /expected_revision is null or expected_revision < 0/i);
+});
