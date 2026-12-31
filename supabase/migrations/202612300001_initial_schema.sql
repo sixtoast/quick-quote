@@ -193,6 +193,9 @@ set search_path = ''
 as $
 declare current_revision bigint;
 begin
+  if expected_revision is null or expected_revision < 0 then
+    raise exception 'A non-negative expected revision is required';
+  end if;
   if not public.has_workspace_role(target_workspace, array['owner','admin','member']) then
     raise exception 'Workspace edit permission required';
   end if;
