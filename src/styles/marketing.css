@@ -287,3 +287,13 @@ a:focus-visible, button:focus-visible { outline: 3px solid #9bb79e; outline-offs
 @media (max-width: 760px) {
   .dashboard-window .preview-disclaimer { padding: 8px 10px; font-size: 7px; }
 }
+
+
+/* Compact phones: prioritise the brand and menu without forcing the header to overflow. */
+@media (max-width: 420px) {
+  .site-header .header-cta { display: none; }
+}
+.mobile-menu summary:focus-visible {
+  outline: 3px solid #9bb79e;
+  outline-offset: 4px;
+}
