@@ -8,7 +8,7 @@ const serviceWorker = readFileSync(new URL("../sw.js", import.meta.url), "utf8")
 const manifest = JSON.parse(readFileSync(new URL("../manifest.webmanifest", import.meta.url), "utf8"));
 
 test("public website has clear product sections and links into the workspace", () => {
-  for (const id of ["platform", "how-it-works", "businesses", "about"]) {
+  for (const id of ["platform", "how-it-works", "businesses", "about", "faq"]) {
     assert.ok(landing.includes('id="' + id + '"'));
     assert.ok(landing.includes('href="#' + id + '"'));
   }
@@ -18,6 +18,10 @@ test("public website has clear product sections and links into the workspace", (
   assert.ok(landing.includes('class="mobile-menu"'));
   assert.ok(landing.includes("Illustrative workspace preview"));
   assert.ok(!landing.includes("MONDAY, 30 DECEMBER"));
+  assert.equal((landing.match(/class="faq-item"/g) || []).length, 5);
+  assert.ok(landing.includes('class="footer-links"'));
+  assert.ok(existsSync(new URL("../src/styles/marketing.css", import.meta.url)));
+  assert.ok(readFileSync(new URL("../src/styles/marketing.css", import.meta.url), "utf8").includes(".faq-item"));
 });
 
 test("workspace is a separate app entry and keeps its application module", () => {
