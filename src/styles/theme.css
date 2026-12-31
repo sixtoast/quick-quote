@@ -527,3 +527,64 @@ nav button[aria-current=true] span { opacity: 1; }
 .workspace-site-link { color: var(--muted); font-size: 10px; font-weight: 700; text-decoration: none; }
 .workspace-site-link:hover { color: var(--forest-2); text-decoration: underline; }
 @media (max-width: 680px) { .workspace-site-link { display: none; } }
+
+/* Alignment pass: shared workspace rails and consistent control geometry. */
+.app-shell {
+  width: min(100%, 1360px);
+  padding-inline: clamp(18px, 3.2vw, 48px);
+}
+.app-header {
+  display: grid;
+  grid-template-columns: minmax(220px, 1fr) auto;
+  align-items: center;
+  gap: 24px;
+}
+.header-context {
+  min-width: 0;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 12px 22px;
+}
+.workspace {
+  grid-template-columns: minmax(0, 1fr) minmax(260px, 304px);
+  align-items: start;
+  gap: clamp(18px, 2.2vw, 30px);
+}
+.workspace-panel { min-width: 0; }
+.field-grid { align-items: end; }
+.field { min-width: 0; }
+.field label { min-height: 1.4em; }
+.field input, .field select { min-height: 46px; }
+.form-block > .field { max-width: 100%; }
+.section-actions { align-items: center; }
+.section-actions > small { flex: 1; }
+.section-actions > button { flex: 0 0 auto; min-width: 210px; }
+#edit .card { align-items: end; }
+#edit .card > label { min-width: 0; }
+#edit .card > button { justify-self: end; }
+.side-panel { width: 100%; }
+.quote-paper, .send-actions { width: 100%; }
+#quotes .card { min-width: 0; }
+#quotes .card > * { min-width: 0; }
+@media (max-width: 1120px) {
+  .app-shell { padding-inline: 28px; }
+  .workspace { grid-template-columns: minmax(0, 1fr); }
+  .side-panel { display: none; }
+}
+@media (max-width: 680px) {
+  .app-shell { padding-inline: 14px; }
+  .app-header { grid-template-columns: minmax(0, 1fr) auto; gap: 12px; }
+  .header-context { display: flex; flex-direction: column; align-items: flex-end; gap: 5px; }
+  .workspace { gap: 16px; }
+  .workspace-panel { width: 100%; }
+  .section-actions { align-items: stretch; }
+  .section-actions > button { width: 100%; min-width: 0; }
+  #edit .card > button { justify-self: start; }
+}
+@media (max-width: 420px) {
+  .app-header { align-items: start; }
+  .brand-lockup { gap: 8px; }
+  .header-context { max-width: 145px; }
+  .section-heading { align-items: flex-start; }
+  .field-grid { grid-template-columns: minmax(0, 1fr); }
+}
