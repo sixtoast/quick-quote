@@ -228,3 +228,33 @@ a:focus-visible, button:focus-visible { outline: 3px solid #9bb79e; outline-offs
   .footer-main { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
   .footer-bottom { overflow-wrap: anywhere; }
 }
+
+/* Final homepage composition: keep each section heading and its supporting copy on shared rails. */
+.platform-section .section-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(280px, .82fr);
+  align-items: end;
+  gap: clamp(28px, 5vw, 72px);
+}
+.section-title { min-width: 0; }
+.platform-section .section-title h2 { margin: 18px 0 0; }
+.platform-section .section-aside {
+  width: 100%;
+  max-width: 460px;
+  justify-self: end;
+  align-self: end;
+}
+.platform-section .section-aside p { margin: 0 0 18px; }
+@media (max-width: 760px) {
+  .platform-section .section-intro {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+  }
+  .platform-section .section-aside {
+    justify-self: start;
+    max-width: 520px;
+  }
+}
+@media (max-width: 420px) {
+  .platform-section .section-title h2 { font-size: 44px; }
+}
