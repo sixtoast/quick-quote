@@ -31,6 +31,12 @@ test("workspace is a separate app entry and keeps its application module", () =>
   assert.ok(workspace.includes('id="list"'));
   assert.ok(workspace.includes('id="setup"'));
   assert.doesNotMatch(landing + workspace, /[\p{Emoji_Presentation}\p{Regional_Indicator}\uFE0F\u200D⚙✳♙↗]/u);
+  const marketingCss = readFileSync(new URL("../src/styles/marketing.css", import.meta.url), "utf8");
+  const workspaceCss = readFileSync(new URL("../src/styles/theme.css", import.meta.url), "utf8");
+  assert.ok(marketingCss.includes("Alignment pass: consistent page rails"));
+  assert.ok(marketingCss.includes(".feature-visual, .feature-large .feature-visual { height: 260px;"));
+  assert.ok(workspaceCss.includes("Alignment pass: shared workspace rails"));
+  assert.ok(workspaceCss.includes(".field-grid { align-items: end; }"));
 });
 
 test("PWA opens the workspace and caches both public routes for offline use", () => {
