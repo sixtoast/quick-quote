@@ -25,3 +25,25 @@ test("browser files do not contain privileged backend credentials", async () => 
     assert.doesNotMatch(source, /service_role|SUPABASE_SERVICE_ROLE_KEY|postgres(?:ql)?:\/\//i);
   }
 });
+
+test("workspace ownership cannot be reassigned by an administrator", async () => {
+  const sql = await readFile(migrationUrl, "utf8");
+  assert.match(sql, /prevent_workspace_owner_change/i);
+  assert.match(sql, /new\.owner_user_id is distinct from old\.owner_user_id/i);
+});
+
+test("cloud document writes require revision-checked RPC and editor role", async () => {
+  const sql = await readFile(migrationUrl, "utf8");
+  assert.match(sql, /create table public\.workspace_documents/i);
+  assert.match(sql, /alter table public\.workspace_documents enable row level security/i);
+  assert.match(sql, /save_workspace_document/i);
+  assert.match(sql, /current_revision <> expected_revision/i);
+  assert.match(sql, /has_workspace_role\(target_workspace, array\['owner','admin','member'\]\)/i);
+  assert.match(sql, /revoke insert, update, delete on public\.workspace_documents from anon, authenticated/i);
+});
+
+test("security helper functions are not executable by anonymous users", async () => {
+  const sql = await readFile(migrationUrl, "utf8");
+  assert.match(sql, /revoke all on function public\.is_workspace_member\(uuid\) from public, anon/i);
+  assert.match(sql, /revoke all on function public\.has_workspace_role\(uuid, text\[\]\) from public, anon/i);
+});
