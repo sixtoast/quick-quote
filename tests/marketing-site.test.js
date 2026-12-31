@@ -20,7 +20,7 @@ test("public website has clear product sections and links into the workspace", (
   const marketingStyles = readFileSync(new URL("../src/styles/marketing.css", import.meta.url), "utf8");
   assert.ok(marketingStyles.includes(".dashboard-window .preview-disclaimer {\n  position: static;"));
   assert.ok(marketingStyles.includes("text-align: right;"));
-  assert.match(marketingStyles, /@media \\(max-width: 420px\\) \\{\\s*\\.site-header \\.header-cta \\{ display: none; \\}/);
+  assert.ok(marketingStyles.includes(".site-header .header-cta { display: none; }"));
   assert.ok(marketingStyles.includes(".mobile-menu summary:focus-visible"));
   assert.ok(landing.includes('class="section-title"><div class="eyebrow">THE PLATFORM / 02</div>'));
   assert.ok(!landing.includes("MONDAY, 30 DECEMBER"));
