@@ -47,3 +47,10 @@ test("business pilot materials consistently describe a three-day evaluation", as
   assert.match(invitation, /72 hours from the first time you sign in/i);
   assert.doesNotMatch(guide + invitation, /14-day|14 days/i);
 });
+
+test("founders can revoke a trial using the protected administration endpoint", async () => {
+  const source = await read("../api/pilot/revoke.js");
+  assert.match(source, /PILOT_ADMIN_SECRET/);
+  assert.match(source, /timingSafeEqual/);
+  assert.match(source, /revoked_at: new Date\(\)\.toISOString\(\)/);
+});
