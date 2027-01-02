@@ -16,8 +16,9 @@ function showGate(title, message, mode = "login") {
   $("pilotGateError").textContent = "";
 }
 
-function showApp(session, access) {
-  window.QuickQuotePilot = { userId: session.user.id, email: session.user.email, expiresAt: access.expiresAt };
+async function showApp(session, access) {
+  const alreadyStarted = Boolean(window.QuickQuotePilot?.started);
+  window.QuickQuotePilot = { userId: session.user.id, email: session.user.email, expiresAt: access.expiresAt, started: alreadyStarted };
   gate.hidden = true;
   appShell.hidden = false;
   const notice = $("pilotNotice");
@@ -32,6 +33,10 @@ function showApp(session, access) {
     button.textContent = "Sign out";
     button.addEventListener("click", signOut);
     context.append(button);
+  }
+  if (!alreadyStarted) {
+    window.QuickQuotePilot.started = true;
+    await import("../main.js");
   }
 }
 
@@ -175,9 +180,11 @@ $("pilotPasswordForm").addEventListener("submit", handlePasswordSetup);
 window.addEventListener("pagehide", persistScopedData);
 
 if (LOCAL_HOSTS.has(location.hostname)) {
-  window.QuickQuotePilot = { userId: "local-development", email: "local-development", expiresAt: null };
+  window.QuickQuotePilot = { userId: "local-development", email: "local-development", expiresAt: null, started: false };
   gate.hidden = true;
   appShell.hidden = false;
+  window.QuickQuotePilot.started = true;
+  await import("../main.js");
 } else {
   try {
     config = await loadConfig();
