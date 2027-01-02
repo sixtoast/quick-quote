@@ -18,7 +18,7 @@ These are proposed pilot rules for participant communication, not technical acce
 
 ## Important technical limitations
 
-The current pilot build stores business data in the browser on the device being used. It does not provide account sign-in, cloud synchronisation, shared workspaces, or reliable cross-device recovery. Clearing browser data, changing devices, or browser storage failure may result in loss of test data. Exported backups are sensitive and should not contain real customer data during this pilot.
+The pilot build now requires an invited Supabase account to enter the workspace. Business records are still stored locally in that tester's browser and are namespaced by invited account on that device. There is no cloud synchronisation, shared workspace, or reliable cross-device recovery. Clearing browser data, changing devices, or browser storage failure may result in loss of test data. Exported backups are sensitive and should not contain real customer data during this pilot.
 
 The cloud database work in the repository is groundwork only. It is not connected to the PWA. Do not describe the product as cloud-backed, secure for live customer records, or production-ready.
 
