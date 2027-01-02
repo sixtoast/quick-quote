@@ -18,7 +18,7 @@ Quick Quote is being developed to help businesses prepare professional quotes, o
 
 **Please note**
 - This is an early evaluation build, not a finished commercial product.
-- The evaluation period is 3 days from [start date] to [end date].
+- The evaluation lasts 72 hours from the first time you sign in.
 - The current version stores data in the browser on the device. It does not sync between devices or provide cloud recovery.
 - Please use fictional/sample information only. Do not enter real customer details, banking information or confidential business records.
 - The link is for the invited participant only. Please do not forward it or redistribute the product, its code or assets.
