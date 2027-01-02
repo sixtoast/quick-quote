@@ -4,7 +4,7 @@
 
 Hi [Name],
 
-We are inviting a small group of South African small businesses to take part in a 14-day evaluation of Quick Quote.
+We are inviting a small group of South African small businesses to take part in a 3-day evaluation of Quick Quote.
 
 Quick Quote is being developed to help businesses prepare professional quotes, organise customer records, track payments and review expenses. We would value your feedback on whether the workflow is useful and what should improve before a wider release.
 
@@ -18,7 +18,7 @@ Quick Quote is being developed to help businesses prepare professional quotes, o
 
 **Please note**
 - This is an early evaluation build, not a finished commercial product.
-- The evaluation period is 14 days from [start date] to [end date].
+- The evaluation period is 3 days from [start date] to [end date].
 - The current version stores data in the browser on the device. It does not sync between devices or provide cloud recovery.
 - Please use fictional/sample information only. Do not enter real customer details, banking information or confidential business records.
 - The link is for the invited participant only. Please do not forward it or redistribute the product, its code or assets.
