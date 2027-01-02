@@ -10,6 +10,8 @@ on:
       - "product/**"
       - "qa/**"
       - "platform/**"
+      - "platform/**"
+      - "pilot/**"
   pull_request:
     branches:
       - main

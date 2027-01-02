@@ -19,7 +19,9 @@ test("public website has clear product sections and links into the workspace", (
 
 test("workspace is a separate app entry and keeps its application module", () => {
   assert.ok(workspace.includes("<title>Workspace | Quick Quote</title>"));
-  assert.ok(workspace.includes('src/main.js'));
+  assert.ok(workspace.includes('src/pilot/access.js'));
+  const pilotAccess = readFileSync(new URL("../src/pilot/access.js", import.meta.url), "utf8");
+  assert.ok(pilotAccess.includes('await import("../main.js")'));
   assert.ok(workspace.includes('href="./">Visit website</a>'));
   assert.ok(workspace.includes('id="list"'));
   assert.ok(workspace.includes('id="setup"'));

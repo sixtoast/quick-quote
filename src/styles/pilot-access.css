@@ -1,0 +1,19 @@
+/* Invitation-only pilot gate */
+.pilot-gate{min-height:100vh;display:grid;place-items:center;padding:28px 18px;background:#f4f6f2}
+.pilot-gate[hidden]{display:none}
+.pilot-gate-card{width:min(100%,460px);padding:clamp(26px,5vw,42px);border:1px solid #e1e7df;border-radius:18px;background:#fff;box-shadow:0 18px 60px rgba(25,45,33,.08)}
+.pilot-gate-brand{margin:0 0 28px;color:#244d3e;font:800 14px/1 Manrope,sans-serif;letter-spacing:-.3px}
+.pilot-gate-eyebrow{margin:0 0 10px;color:#68766d;font-size:10px;font-weight:800;letter-spacing:.14em;text-transform:uppercase}
+.pilot-gate-card h1{margin:0 0 12px;color:#18251f;font:750 clamp(25px,5vw,32px)/1.15 Manrope,sans-serif;letter-spacing:-1px}
+.pilot-gate-description{margin:0 0 24px;color:#65736b;font-size:14px;line-height:1.65}
+.pilot-gate-form{display:grid;gap:13px}
+.pilot-gate-form[hidden]{display:none}
+.pilot-gate-form label{display:grid;gap:7px;color:#35453b;font-size:12px;font-weight:700}
+.pilot-gate-form input{width:100%;min-height:46px;padding:11px 13px;border:1px solid #dce3dc;border-radius:8px;background:#fff;color:#18251f;font:inherit}
+.pilot-gate-form button{min-height:47px;margin-top:5px;border:0;border-radius:8px;background:#244d3e;color:#fff;font:700 13px Manrope,sans-serif;cursor:pointer}
+.pilot-gate-form button:disabled{opacity:.65;cursor:wait}
+.pilot-gate-error{min-height:20px;margin:12px 0 0;color:#a13d32;font-size:12px;line-height:1.5}
+.pilot-gate-foot{margin:18px 0 0;padding-top:16px;border-top:1px solid #edf0eb;color:#7a857e;font-size:11px;line-height:1.6}
+.pilot-notice{margin:0 0 16px;padding:10px 14px;border:1px solid #dbe6dc;border-radius:8px;background:#edf4ed;color:#31513e;font-size:12px;font-weight:650}
+.pilot-notice[hidden]{display:none}
+.pilot-signout{padding:8px 12px;border:1px solid #e1e7df;border-radius:8px;background:#fff;color:#405047;font-size:11px;font-weight:700;cursor:pointer}

@@ -15,10 +15,31 @@
   <link rel="stylesheet" href="./src/styles/base.css">
   <link rel="stylesheet" href="./src/styles/theme.css">
   <link rel="stylesheet" href="./src/styles/saas-shell.css">
-  <script type="module" src="./src/main.js"></script>
+  <link rel="stylesheet" href="./src/styles/pilot-access.css">
+  <script type="module" src="./src/pilot/access.js"></script>
 </head>
 <body>
-  <div class="app-shell">
+  <section id="pilotGate" class="pilot-gate" aria-labelledby="pilotGateTitle">
+    <div class="pilot-gate-card">
+      <p class="pilot-gate-brand">quickquote</p>
+      <p class="pilot-gate-eyebrow">INVITATION-ONLY BUSINESS PILOT</p>
+      <h1 id="pilotGateTitle">Sign in to Quick Quote</h1>
+      <p id="pilotGateMessage" class="pilot-gate-description">This workspace is available to invited pilot businesses only.</p>
+      <form id="pilotLoginForm" class="pilot-gate-form">
+        <label>Email address<input id="pilotEmail" type="email" autocomplete="email" required></label>
+        <label>Password<input id="pilotPassword" type="password" autocomplete="current-password" required></label>
+        <button id="pilotLoginButton" type="submit">Sign in</button>
+      </form>
+      <form id="pilotPasswordForm" class="pilot-gate-form" hidden>
+        <label>Create password<input id="pilotNewPassword" type="password" autocomplete="new-password" minlength="10" required></label>
+        <button type="submit">Set password and continue</button>
+      </form>
+      <p id="pilotGateError" class="pilot-gate-error" role="status" aria-live="polite"></p>
+      <p class="pilot-gate-foot">This is a limited 3-day evaluation. Use sample information only. Your workspace data is stored in this browser and is not cloud-synchronised.</p>
+    </div>
+  </section>
+  <div class="app-shell" hidden>
+    <div id="pilotNotice" class="pilot-notice" role="status" hidden></div>
     <header class="app-header">
       <div class="brand-lockup">
         <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>

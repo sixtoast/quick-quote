@@ -29,7 +29,16 @@ const $ = id => {
 };
 
 let browserStorage = null;
-try { browserStorage = globalThis.localStorage; } catch { /* Storage can be disabled by the browser. */ }
+try {
+  const nativeStorage = globalThis.localStorage;
+  const pilotUserId = globalThis.QuickQuotePilot?.userId;
+  browserStorage = pilotUserId
+    ? {
+        getItem: key => nativeStorage.getItem("qq_pilot_workspace_" + pilotUserId),
+        setItem: (key, value) => nativeStorage.setItem("qq_pilot_workspace_" + pilotUserId, value)
+      }
+    : nativeStorage;
+} catch { /* Storage can be disabled by the browser. */ }
 const app = createAppState(browserStorage);
 const business = app.business;
 const draft = app.quote;
