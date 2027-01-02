@@ -57,8 +57,22 @@ Ask participants not to send customer lists, invoices, banking details, password
 - [ ] Send one midpoint check-in and one closing feedback request.
 - [ ] Revoke/stop sharing access after the agreed period where technically possible.
 
-## Access-control caveat
+## Access-control implementation
 
-The current application has no authentication or invitation system. Anyone who obtains the preview URL may be able to open it, and the founders cannot technically enforce a 3-day expiry, one-user limit, quote limit, or prevent copying from this static preview. These limits are operational expectations only. Do not promise that the preview is access-controlled.
+The pilot branch includes invitation-based Supabase authentication and a server endpoint that checks each invited user's trial record. The 72-hour clock starts at the first successful authenticated workspace check. Access is checked again while the app is open, and the workspace is gated when the server reports expiry or revocation.
 
-For enforceable limits, implement authentication and server-side entitlements before expanding the pilot. A client-side timer or hidden button is not a security boundary.
+This is an initial access gate, not DRM or a guarantee against copying. The repository is currently public, browser code can be inspected, and local data is not stored in a server-authoritative workspace. Do not claim the trial prevents copying, screenshots, or source-code access. Before a commercial launch, make the repository private, move business data to authenticated server-side storage, add rate limiting and monitoring, and complete an independent security review.
+
+## Deployment activation required before invitations
+
+The code is not active until the owners configure these Vercel environment variables and apply the new SQL migration to their own Supabase project:
+
+- `SUPABASE_URL`
+- `SUPABASE_ANON_KEY`
+- `SUPABASE_SERVICE_ROLE_KEY` (server-side only; never add it to browser code)
+- `PILOT_ADMIN_SECRET` (long random secret used to authorise founder invitations)
+- `PILOT_REDIRECT_URL` (the exact HTTPS URL ending in `/app.html`)
+
+Apply `supabase/migrations/202701020001_pilot_trial_access.sql` after the existing initial schema. Configure Supabase Auth email delivery and allowed redirect URLs for the preview domain.
+
+To invite a business, send a POST request to `/api/pilot/invite` with JSON `{"email":"tester@example.co.za"}` and header `x-pilot-admin-secret: [PILOT_ADMIN_SECRET]`. The endpoint creates an email invitation and a pending trial record. The clock starts when the invited user first completes authentication and enters the workspace. The invite endpoint must only be used by the founders; never put the admin secret in the browser or send it to testers.
