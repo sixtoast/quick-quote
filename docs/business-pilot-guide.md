@@ -6,7 +6,7 @@ This is a limited evaluation of an unfinished product. The pilot exists to colle
 
 ## Pilot limits
 
-- **Duration:** 14 calendar days from the date access is provided.
+- **Duration:** 3 calendar days from the date access is provided.
 - **Participants:** invited businesses only; one business and one nominated tester per invitation.
 - **Use:** evaluation and feedback only. Do not rely on Quick Quote to run live business operations.
 - **Data:** use fictional/sample data only. Do not enter real customer personal information, banking/EFT details, confidential business records or commercially sensitive information.
@@ -59,6 +59,6 @@ Ask participants not to send customer lists, invoices, banking details, password
 
 ## Access-control caveat
 
-The current application has no authentication or invitation system. Anyone who obtains the preview URL may be able to open it, and the founders cannot technically enforce a 14-day expiry, one-user limit, quote limit, or prevent copying from this static preview. These limits are operational expectations only. Do not promise that the preview is access-controlled.
+The current application has no authentication or invitation system. Anyone who obtains the preview URL may be able to open it, and the founders cannot technically enforce a 3-day expiry, one-user limit, quote limit, or prevent copying from this static preview. These limits are operational expectations only. Do not promise that the preview is access-controlled.
 
 For enforceable limits, implement authentication and server-side entitlements before expanding the pilot. A client-side timer or hidden button is not a security boundary.
