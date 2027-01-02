@@ -180,7 +180,7 @@ $("pilotPasswordForm").addEventListener("submit", handlePasswordSetup);
 window.addEventListener("pagehide", persistScopedData);
 
 if (LOCAL_HOSTS.has(location.hostname)) {
-  window.QuickQuotePilot = { userId: "local-development", email: "local-development", expiresAt: null, started: false };
+  window.QuickQuotePilot = { userId: null, email: "local-development", expiresAt: null, started: false };
   gate.hidden = true;
   appShell.hidden = false;
   window.QuickQuotePilot.started = true;
@@ -220,5 +220,6 @@ if (LOCAL_HOSTS.has(location.hostname)) {
     window.setInterval(() => { if (session?.user) verifyAccess(); }, 60000);
   } catch (error) {
     showGate("Pilot access is not ready", error.message || "Please contact the Quick Quote team.");
+    $("pilotLoginForm").hidden = true;
   }
 }
