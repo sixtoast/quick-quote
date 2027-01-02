@@ -6,7 +6,7 @@ This is a limited evaluation of an unfinished product. The pilot exists to colle
 
 ## Pilot limits
 
-- **Duration:** 3 calendar days from the date access is provided.
+- **Duration:** 72 hours from the first successful sign-in.
 - **Participants:** invited businesses only; one business and one nominated tester per invitation.
 - **Use:** evaluation and feedback only. Do not rely on Quick Quote to run live business operations.
 - **Data:** use fictional/sample data only. Do not enter real customer personal information, banking/EFT details, confidential business records or commercially sensitive information.
