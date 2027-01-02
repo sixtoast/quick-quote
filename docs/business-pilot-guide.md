@@ -14,7 +14,7 @@ This is a limited evaluation of an unfinished product. The pilot exists to colle
 - **No onward access:** do not create accounts or access for other people on behalf of the founders.
 - **End of pilot:** access may be withdrawn when the evaluation period ends. Participants should not expect their locally stored data to be retained or transferred.
 
-These are proposed pilot rules for participant communication, not technical access controls or a substitute for a reviewed legal agreement.
+These are participant rules supported by an invitation and trial-expiry gate. They do not prevent copying or redistribution, and they are not a substitute for a reviewed legal agreement.
 
 ## Important technical limitations
 
