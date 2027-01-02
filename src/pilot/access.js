@@ -95,10 +95,16 @@ async function ensureFreshSession() {
 
 async function verifyAccess() {
   if (!await ensureFreshSession()) return false;
-  const response = await fetch("/api/pilot/access", {
-    headers: { Authorization: "Bearer " + session.access_token },
-    cache: "no-store"
-  });
+  let response;
+  try {
+    response = await fetch("/api/pilot/access", {
+      headers: { Authorization: "Bearer " + session.access_token },
+      cache: "no-store"
+    });
+  } catch {
+    showGate("Access check unavailable", "Quick Quote could not verify your pilot access. Reconnect to the internet and sign in again.");
+    return false;
+  }
   const result = await response.json().catch(() => ({}));
   if (!response.ok) {
     if (response.status === 401) {
@@ -217,7 +223,7 @@ if (LOCAL_HOSTS.has(location.hostname)) {
     } else {
       showGate("Sign in to Quick Quote", "This workspace is available to invited pilot businesses only.");
     }
-    window.setInterval(() => { if (session?.user) verifyAccess(); }, 60000);
+    window.setInterval(() => { if (session?.user) verifyAccess(); }, 15000);
   } catch (error) {
     showGate("Pilot access is not ready", error.message || "Please contact the Quick Quote team.");
     $("pilotLoginForm").hidden = true;
